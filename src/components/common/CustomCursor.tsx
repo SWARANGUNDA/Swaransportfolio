@@ -1,92 +1,70 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { isTouchDevice, prefersReducedMotion } from '../../animations/animationUtils';
 
 export const CustomCursor: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    // Check if device supports fine hover pointer
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch) return;
+    if (isTouchDevice() || prefersReducedMotion()) {
+      setEnabled(false);
+      return;
+    }
+    setEnabled(true);
 
     const onMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
+
+      const target = e.target as HTMLElement | null;
+      const interactive = Boolean(
+        target?.closest('a, button, input, textarea, select, [role="button"], [data-interactive="true"]')
+      );
+      setIsHovered(interactive);
     };
 
     const onMouseDown = () => setIsClicked(true);
     const onMouseUp = () => setIsClicked(false);
+    const onMouseLeaveWindow = () => setIsVisible(false);
 
-    const onMouseEnterInteractive = () => setIsHovered(true);
-    const onMouseLeaveInteractive = () => setIsHovered(false);
-
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mousedown', onMouseDown);
-    window.addEventListener('mouseup', onMouseUp);
-
-    // Attach listeners to interactive elements
-    const attachHoverListeners = () => {
-      const targets = document.querySelectorAll('a, button, input, textarea, select, [data-interactive="true"]');
-      targets.forEach((target) => {
-        target.addEventListener('mouseenter', onMouseEnterInteractive);
-        target.addEventListener('mouseleave', onMouseLeaveInteractive);
-      });
-    };
-
-    attachHoverListeners();
-    const observer = new MutationObserver(attachHoverListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
+    document.addEventListener('mouseleave', onMouseLeaveWindow);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
-      observer.disconnect();
+      document.removeEventListener('mouseleave', onMouseLeaveWindow);
     };
-  }, [isVisible]);
+  }, []);
 
-  if (!isVisible) return null;
+  if (!enabled || !isVisible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 hidden md:block overflow-hidden">
-      {/* Outer subtle following ring */}
+    <div className="pointer-events-none fixed inset-0 z-50 hidden lg:block overflow-hidden" aria-hidden="true">
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-lime-brand/50 pointer-events-none"
+        className="fixed top-0 left-0 rounded-full border border-lime-brand/45 pointer-events-none"
         animate={{
-          x: mousePosition.x - (isHovered ? 24 : 16),
-          y: mousePosition.y - (isHovered ? 24 : 16),
-          width: isHovered ? 48 : 32,
-          height: isHovered ? 48 : 32,
-          backgroundColor: isHovered ? 'rgba(212, 255, 50, 0.12)' : 'transparent',
-          borderColor: isHovered ? '#d4ff32' : 'rgba(212, 255, 50, 0.4)',
-          scale: isClicked ? 0.8 : 1,
+          x: mousePosition.x - (isHovered ? 20 : 14),
+          y: mousePosition.y - (isHovered ? 20 : 14),
+          width: isHovered ? 40 : 28,
+          height: isHovered ? 40 : 28,
+          backgroundColor: isHovered ? 'rgba(216, 255, 88, 0.08)' : 'transparent',
+          scale: isClicked ? 0.85 : 1,
         }}
         transition={{
           type: 'spring',
-          damping: 28,
-          stiffness: 400,
-          mass: 0.4,
-        }}
-      />
-      {/* Center pinpoint */}
-      <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-lime-brand rounded-full pointer-events-none"
-        animate={{
-          x: mousePosition.x - 3,
-          y: mousePosition.y - 3,
-          scale: isHovered ? 0 : 1,
-        }}
-        transition={{
-          type: 'spring',
-          damping: 35,
-          stiffness: 600,
-          mass: 0.1,
+          damping: 32,
+          stiffness: 450,
+          mass: 0.35,
         }}
       />
     </div>
   );
 };
-

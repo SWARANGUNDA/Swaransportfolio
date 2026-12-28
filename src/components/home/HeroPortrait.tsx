@@ -3,128 +3,107 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { OrbitalRings } from './OrbitalRings';
 import { FloatingBadges } from './FloatingBadges';
 import { portfolioData } from '../../data/portfolioData';
-import { isTouchDevice } from '../../animations/animationUtils';
+import { isTouchDevice, prefersReducedMotion } from '../../animations/animationUtils';
 
-interface HeroPortraitProps {
-  onHoverStateChange?: (hovered: boolean) => void;
-}
-
-export const HeroPortrait: React.FC<HeroPortraitProps> = ({ onHoverStateChange }) => {
+export const HeroPortrait: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [parallaxOffset, setParallaxOffset] = useState({ x: 0, y: 0 });
+  const disableMotion = isTouchDevice() || prefersReducedMotion();
 
-  // Spring physics for smooth cursor parallax without jitter
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springX = useSpring(x, { stiffness: 100, damping: 20 });
-  const springY = useSpring(y, { stiffness: 100, damping: 20 });
+  const springX = useSpring(x, { stiffness: 100, damping: 22 });
+  const springY = useSpring(y, { stiffness: 100, damping: 22 });
 
   const rotateX = useTransform(springY, [-0.5, 0.5], ['3deg', '-3deg']);
   const rotateY = useTransform(springX, [-0.5, 0.5], ['-3deg', '3deg']);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isTouchDevice() || !containerRef.current) return;
+    if (disableMotion || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const normX = (e.clientX - rect.left) / rect.width - 0.5;
     const normY = (e.clientY - rect.top) / rect.height - 0.5;
 
     x.set(normX);
     y.set(normY);
-    setParallaxOffset({ x: normX * 14, y: normY * 14 });
-  };
-
-  const handleMouseEnter = () => {
-    onHoverStateChange?.(true);
+    setParallaxOffset({ x: normX * 10, y: normY * 10 });
   };
 
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
     setParallaxOffset({ x: 0, y: 0 });
-    onHoverStateChange?.(false);
   };
 
   return (
     <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      // Lifted upward slightly so shoulders and chest are framed above the wave
-      className="relative flex items-center justify-center select-none perspective-1200 z-[15] -translate-y-4 sm:-translate-y-6 lg:-translate-y-8"
-      style={{
-        width: 'clamp(400px, 40vw, 600px)',
-        maxWidth: '100%',
-      }}
+      className="relative flex items-center justify-center select-none perspective-1200 z-[15] w-full max-w-[250px] sm:max-w-[360px] lg:max-w-[490px] mx-auto"
     >
-      {/* LAYER 3: Symmetrical Circular Crimson Ambient Halo (Directly behind head optical center) */}
+      {/* Positioning wrapper separates centering translate from halo-pulse scale animation */}
       <div
-        className="portrait-red-halo absolute rounded-full pointer-events-none z-[10]"
+        className="absolute pointer-events-none z-[10]"
         style={{
-          width: 'clamp(460px, 46vw, 620px)',
-          height: 'clamp(460px, 46vw, 620px)',
-          top: '28%',
+          top: '30%',
           left: '50%',
-          transform: `translate(calc(-50% + ${parallaxOffset.x * -0.2}px), calc(-50% + ${parallaxOffset.y * -0.2}px))`,
+          transform: `translate(calc(-50% + ${parallaxOffset.x * -0.15}px), calc(-50% + ${parallaxOffset.y * -0.15}px))`,
+          width: 'clamp(220px, 36vw, 480px)',
+          height: 'clamp(220px, 36vw, 480px)',
         }}
-      />
+        aria-hidden="true"
+      >
+        <div className="portrait-red-halo w-full h-full rounded-full" />
+      </div>
 
-      {/* LAYER 4: SVG Concentric Orbital Rings (Directly centered around head) */}
+      {/* Orbital Rings (subtle, tablet & desktop only) */}
       <div
-        className="absolute pointer-events-none z-[12] flex items-center justify-center"
+        className="hidden sm:flex absolute pointer-events-none z-[12] items-center justify-center opacity-50"
         style={{
-          top: '28%',
+          top: '30%',
           left: '50%',
-          transform: `translate(calc(-50% + ${parallaxOffset.x * 0.25}px), calc(-50% + ${parallaxOffset.y * 0.25}px))`,
+          transform: `translate(calc(-50% + ${parallaxOffset.x * 0.18}px), calc(-50% + ${parallaxOffset.y * 0.18}px))`,
         }}
+        aria-hidden="true"
       >
         <OrbitalRings parallaxOffset={parallaxOffset} />
       </div>
 
-      {/* LAYER 5: Authentic Portrait with Seamless Zero-Artifact Background */}
+      {/* Authentic Portrait with soft elliptical + bottom feather mask (zero rectangular edge) */}
       <motion.div
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
+        style={
+          disableMotion
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
+        }
         className="relative w-full flex items-center justify-center z-[15]"
       >
-        <div className="relative w-full flex items-center justify-center">
-          <motion.img
-            src={portfolioData.personal.avatarUrl || '/swaran-transparent.png'}
-            alt={portfolioData.personal.name}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full h-auto object-contain object-top filter brightness-100 contrast-105 pointer-events-none"
-            style={{
-              maxHeight: 'min(76vh, 620px)',
-              // Clean linear fade at the bottom allows suit to integrate naturally into digital wave
-              WebkitMaskImage:
-                'linear-gradient(to bottom, black 80%, rgba(0, 0, 0, 0.7) 90%, transparent 100%)',
-              maskImage:
-                'linear-gradient(to bottom, black 80%, rgba(0, 0, 0, 0.7) 90%, transparent 100%)',
-              transform: `translate(${parallaxOffset.x * 0.12}px, ${parallaxOffset.y * 0.12}px)`,
-            }}
-          />
-
-          {/* Subtle Specular Lighting Sweep */}
-          <div
-            className="lighting-sweep"
-            style={{
-              WebkitMaskImage:
-                'linear-gradient(to bottom, black 80%, rgba(0, 0, 0, 0.7) 90%, transparent 100%)',
-              maskImage:
-                'linear-gradient(to bottom, black 80%, rgba(0, 0, 0, 0.7) 90%, transparent 100%)',
-            }}
-          />
-        </div>
+        <img
+          src={portfolioData.personal.avatarUrl}
+          alt={`Portrait of ${portfolioData.personal.name}, AI/ML and Full-Stack Engineer`}
+          width={490}
+          height={580}
+          fetchPriority="high"
+          className="w-full h-auto object-contain object-top pointer-events-none max-h-[255px] sm:max-h-[400px] lg:max-h-[540px]"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse 68% 72% at 50% 42%, black 58%, rgba(0, 0, 0, 0.72) 76%, transparent 98%), linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.45) 86%, transparent 100%)',
+            WebkitMaskComposite: 'source-in',
+            maskImage:
+              'radial-gradient(ellipse 68% 72% at 50% 42%, black 58%, rgba(0, 0, 0, 0.72) 76%, transparent 98%), linear-gradient(to bottom, black 72%, rgba(0, 0, 0, 0.45) 86%, transparent 100%)',
+            maskComposite: 'intersect',
+          }}
+        />
       </motion.div>
 
-      {/* LAYER 6: Floating Technology Badges (Clean negative space positioning) */}
-      <FloatingBadges parallaxOffset={parallaxOffset} />
+      {/* Two clean floating badges (hidden on small mobile) */}
+      <FloatingBadges parallaxOffset={disableMotion ? { x: 0, y: 0 } : parallaxOffset} />
     </div>
   );
 };

@@ -1,1062 +1,1325 @@
 import { PortfolioConfig } from '../types/portfolio';
+import { manuscripts } from './manuscripts';
+
+const contactEndpoint = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || '';
+const contactEnabledFlag = import.meta.env.VITE_CONTACT_ENABLED === 'true';
+const resumeEnabledFlag = import.meta.env.VITE_RESUME_ENABLED !== 'false';
+const lightThemeEnabledFlag = import.meta.env.VITE_LIGHT_THEME_ENABLED !== 'false';
+const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined) || '';
+const availabilityMode = (import.meta.env.VITE_AVAILABILITY_MODE as string | undefined) || 'campus';
+
+const CAMPUS_AVAILABILITY = 'Open to AI/ML & Software Engineering Internships';
+const REMOTE_AVAILABILITY = 'Open to Paid Remote Internships';
 
 export const portfolioData: PortfolioConfig = {
+  site: {
+    siteUrl,
+    contactEndpoint,
+    contactEnabled: contactEnabledFlag && Boolean(contactEndpoint),
+    resumeEnabled: resumeEnabledFlag,
+    resumePdfUrl: '/resume/Swaran_Gunda_Resume.pdf',
+    lightThemeEnabled: lightThemeEnabledFlag,
+  },
+
   personal: {
     name: 'Swaran Gunda',
     initials: 'SG',
     avatarUrl: '/swaran-transparent.png',
-    titles: [
-      'AI/ML Engineer',
-      'Full-Stack Developer',
-      'Software Engineer',
-      'Research & Innovation Enthusiast'
-    ],
-    tagline: 'AI/ML ENGINEER · FULL-STACK DEVELOPER · INNOVATOR',
-    heroHeadline: 'Building Intelligence.\nCreating Impact.',
+    eyebrow: 'SWARAN GUNDA • AI/ML & FULL-STACK ENGINEERING',
+    heroHeadlineLine1: 'I build intelligent systems.',
+    heroHeadlineLine2: 'From research to reality.',
     heroSubheadline:
-      'I turn complex ideas into intelligent experiences, meaningful products, and scalable solutions.',
+      "I'm a Computer Science student at KMIT working on multimodal machine learning, explainable AI and full-stack applications for healthcare and business operations.",
+    heroInterests: ['Multimodal ML', 'Explainable AI', 'Full-Stack Engineering'],
     availability: {
-      status: 'Open for Opportunities',
       isAvailable: true,
-      detail: 'Open to High-Impact AI/ML & Engineering Roles, Internships, & Research Collaborations'
+      status: availabilityMode === 'remote' ? REMOTE_AVAILABILITY : CAMPUS_AVAILABILITY,
+      remoteStatus: REMOTE_AVAILABILITY,
+      detail:
+        "I'm open to internship opportunities, software engineering projects and relevant research collaborations.",
     },
-    bio: {
-      lead: 'Curiosity drives me. Creation defines me.',
-      paragraphs: [
-        'I am a Computer Science and Engineering undergraduate at Keshav Memorial Institute of Technology (KMIT) driven by an obsession with how machine intelligence and full-stack software converge to solve tangible human challenges.',
-        'Rather than treating AI as an isolated mathematical model or web development as static interfaces, I build complete end-to-end intelligent systems: from fine-tuning generative models on specialized domains and training ensemble predictive pipelines to architecting resilient backends and intuitive user interfaces.',
-        'My journey is fueled by disciplined engineering foundations, research-oriented problem solving, and an eagerness to explore bleeding-edge paradigms—whether investigating semantic cybersecurity threats with transformer architectures or transforming multi-modal clinical signals into personalized healthcare insights.'
+    aboutParagraphs: [
+      "I'm Swaran Gunda, a Computer Science and Engineering student at Keshav Memorial Institute of Technology, Hyderabad (Class of 2028, 8.7/10 CGPA). My interests lie in applied machine learning, explainable AI and full-stack software development.",
+      "My research spans explainable multimodal machine learning and computational engineering, with manuscripts submitted to SN Computer Science and Health and Technology.",
+      "One of my most personal projects is SVH 360, a management platform inspired by the everyday challenges of running my family's nutrition centre. Working on it has given me experience translating business requirements into software features, database structures and user workflows.",
+      "I'm currently looking for internship opportunities where I can contribute to AI and software engineering projects while learning from experienced engineering teams.",
+    ],
+    beyondCode: {
+      title: 'How I Work',
+      items: [
+        {
+          title: 'Evidence-First Engineering',
+          description:
+            'Prefer clear benchmarks, honest disclosures, and reproducible pipelines—whether evaluating synthetic cohorts in TeleMed-M3 or auditing multiphysics models in LUMOVITA V3.',
+          icon: 'Compass',
+        },
+        {
+          title: 'Practical Product Building',
+          description:
+            'Translate real operational needs into maintainable software features, normalized schemas, and straightforward interfaces.',
+          icon: 'Zap',
+        },
+        {
+          title: 'Applied Impact',
+          description:
+            'Drawn to projects spanning healthcare AI, defensive cybersecurity research, and small-business operations software.',
+          icon: 'ShieldCheck',
+        },
       ],
-      values: [
-        {
-          title: 'Rigorous Foundations',
-          desc: 'Deep grounding in algorithms, systems thinking, C, Python, and data structures.'
-        },
-        {
-          title: 'Full-Cycle Ownership',
-          desc: 'From data ingestion and model experimentation to production APIs and client interfaces.'
-        },
-        {
-          title: 'Human-Centered Utility',
-          desc: 'Developing technology that tackles meaningful problems in health, security, and connectivity.'
-        },
-        {
-          title: 'Relentless Exploration',
-          desc: 'Constantly dissecting state-of-the-art research papers, novel architectures, and modern tooling.'
-        }
-      ]
     },
     education: {
       degree: 'Bachelor of Technology (B.Tech)',
-      field: 'Computer Science and Engineering',
+      field: 'Computer Science and Engineering (CSE)',
       institution: 'Keshav Memorial Institute of Technology (KMIT)',
       institutionShort: 'KMIT, Hyderabad',
+      cohort: 'Project School Cohort',
       location: 'Hyderabad, India',
       cgpa: '8.7',
-      cgpaScale: '10.0',
-      period: '2024 — 2028'
+      cgpaScale: '10',
+      period: 'Aug 2024 – May 2028',
+      expectedGraduation: '2028',
+      previousEducation: {
+        level: 'Intermediate (MPC)',
+        institution: 'Sri Chaitanya College of Education',
+        period: 'Jun 2022 – May 2024',
+        score: '97.1%',
+        location: 'Hyderabad, India',
+      },
     },
     contact: {
       email: 'swarangunda023@gmail.com',
       github: 'https://github.com/SWARANGUNDA',
-      linkedinPlaceholder: 'https://linkedin.com/in/swaran-gunda',
+      linkedin: 'https://www.linkedin.com/in/swarangunda023/',
       location: 'Hyderabad, India',
-      timezone: 'IST (UTC+5:30)'
-    }
+      timezone: 'IST (UTC+5:30)',
+    },
   },
 
   navigation: [
-    { label: 'About', href: '#about' },
+    { label: 'Home', href: '#hero' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
     { label: 'Research', href: '#research' },
-    { label: 'Journey', href: '#journey' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'Beyond Code', href: '#beyond-code' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Experience', href: '#experience' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
   ],
 
   projects: [
     {
-      id: 'telemedicine-microbiome',
+      id: 'telemed-m3',
+      slug: 'telemed-m3',
       number: '01',
-      title: 'Generative AI Assisted Telemedicine Platform',
-      subtitle: 'Personalized Gut Microbiome & Clinical Health Intelligence',
+      title: 'TeleMed-M3 — Explainable Multimodal Healthcare AI',
+      shortTitle: 'TeleMed-M3',
+      subtitle: 'Dynamic multimodal learning for metabolic disease risk stratification.',
+      cardCategory: '01 / AI RESEARCH',
+      cardDescription:
+        'Explainable multimodal machine learning for metabolic disease risk estimation with incomplete health data.',
+      cardStatus: 'Research Prototype',
+      filterCategories: ['AI / ML', 'Research'],
+      visual: {
+        type: 'telemed',
+        accent: '#21E6D2',
+        secondaryAccent: '#00BFB3',
+        glow: 'rgba(33, 230, 210, 0.22)',
+        asset: '/images/projects/telemed/telemed-visual.png',
+        visualLabel: 'Conceptual AI Visualization',
+        visualKind: 'conceptual-render',
+        primaryTechnologies: ['Python', 'CatBoost', 'LightGBM', 'TreeSHAP'],
+        enableParallax: true,
+        enableAnimation: true,
+      },
       category: 'AI / Healthcare',
-      badge: 'Healthcare Intelligence System',
-      shortDescription:
-        'An intelligent healthcare platform integrating clinical biomarkers, gut microbiome sequencing, and wearable telemetry to generate personalized health insights using ensemble machine learning and Generative AI.',
-      overview:
-        'An end-to-end multi-modal diagnostic assistant conceptualized and engineered to unify three traditionally disparate medical data modalities: high-throughput gut microbiome taxonomic sequencing (16S rRNA OTU distributions), continuous wearable biometric time-series (resting heart rate, HRV, circadian sleep stages), and standardized clinical electronic health records (EHR blood panels). By feeding these multi-stream features through an ensemble gradient-boosted decision tree architecture interpreted via SHAP attribution values, the platform synthesizes structured clinical observations translated into clear physician narratives using a domain-tailored Generative AI LLM synthesizer.',
-      problemStatement:
-        'Preventative health systems and primary care telemedicine platforms routinely analyze patient vitals and blood chemistry in isolation. They lack mechanisms to incorporate high-dimensional gut microbiome metagenomics and continuous wearable data. Consequently, subtle metabolic dysregulations and dysbiosis-driven risks are detected late, and practitioners lack interpretable, unified multi-modal risk scoring paired with plain-language diagnostic summaries.',
-      motivation:
-        'Emerging medical literature increasingly validates the gut-brain-metabolic axis as a cornerstone of preventative medicine. However, translating complex microbial taxonomic ratios (such as Firmicutes-to-Bacteroidetes balance and Faecalibacterium abundance) alongside ambulatory biometric data requires rigorous statistical modeling and explainability that clinicians can quickly inspect and trust without encountering black-box hallucinations.',
-      proposedSolution:
-        'Constructed a three-tier hybrid intelligence pipeline that automates dynamic schema normalization across clinical labs, wearable streams, and microbial abundance counts. An ensemble engine (blending XGBoost, Random Forest, and LightGBM) computes multi-condition risk indices, while an integrated SHAP TreeExplainer produces granular feature attribution vectors that feed into a constrained domain LLM to draft explainable, physician-ready clinical reports.',
-      architecture: {
-        overview:
-          'Three-tier hybrid intelligence architecture orchestrating multi-stream data ingestion, ensemble ML predictive inference with SHAP attribution, and an LLM-assisted clinical report synthesizer backed by relational PostgreSQL persistence.',
-        layers: [
-          {
-            name: 'Layer 01: Multi-Stream Data Ingestion & Normalization',
-            description:
-              'Dynamic schema normalization for 16S rRNA microbiome OTU abundance counts, continuous wearable telemetry (HRV, resting heart rate, sleep duration), and clinical EHR lab values.',
-            tech: ['Python', 'Pandas', 'NumPy', 'FastAPI']
-          },
-          {
-            name: 'Layer 02: Multi-Modal Ensemble Inference & Dynamic Anomaly Detection',
-            description:
-              'Cross-validated ensemble combining XGBoost, Random Forest, and LightGBM models trained for metabolic and gastrointestinal risk stratification with dynamic anomaly detection against historical baselines.',
-            tech: ['XGBoost', 'LightGBM', 'Scikit-learn', 'Ensemble Fusion']
-          },
-          {
-            name: 'Layer 03: Interpretability & Generative Clinical Report Engine',
-            description:
-              'Granular feature contribution extraction via SHAP TreeExplainer coupled with a structured LLM synthesis pipeline that translates numeric weights into physician-friendly clinical summaries.',
-            tech: ['SHAP', 'Hugging Face Transformers', 'FastAPI', 'PostgreSQL', 'Docker']
-          }
-        ],
-        pipelineNodes: [
-          {
-            step: '01',
-            name: 'Data Ingestion & Quality Gates',
-            role: 'Clinical, Microbiome & Wearable Input',
-            details: 'Extracts lab EHR values, 16S rRNA microbial relative abundance tables, and wearable JSON telemetry with strict schema validation.',
-            tech: ['FastAPI', 'Pydantic', 'NumPy'],
-            status: 'Implemented'
-          },
-          {
-            step: '02',
-            name: 'Feature Engineering & Normalization',
-            role: 'Cross-Modal Taxonomic Alignment',
-            details: 'Calculates Firmicutes/Bacteroidetes ratios, Shannon alpha-diversity indices, and z-score normalized continuous biometric metrics.',
-            tech: ['Bioinformatics Pipeline', 'Pandas'],
-            status: 'Implemented'
-          },
-          {
-            step: '03',
-            name: 'Ensemble Predictive Core',
-            role: 'Risk Stratification Engine',
-            details: 'Weighted probability voting across calibrated XGBoost, LightGBM, and Random Forest classification heads.',
-            tech: ['XGBoost', 'LightGBM', 'Scikit-learn'],
-            status: 'Implemented'
-          },
-          {
-            step: '04',
-            name: 'SHAP Explainability Matrix',
-            role: 'Black-Box Transparency',
-            details: 'Computes TreeExplainer Shapley attribution values to pinpoint exactly which microbial strains or biometric deviations drove the risk score.',
-            tech: ['SHAP', 'TreeExplainer'],
-            status: 'Implemented'
-          },
-          {
-            step: '05',
-            name: 'Generative Clinical Synthesizer',
-            role: 'Actionable Physician Reports',
-            details: 'Grounds prompt-engineered LLM outputs strictly in the computed SHAP factors to generate evidence-backed clinical summaries.',
-            tech: ['Generative LLM', 'PostgreSQL Audit Store'],
-            status: 'Implemented'
-          }
-        ]
-      },
-      technologies: [
-        'Generative AI',
-        'XGBoost',
-        'Random Forest',
-        'LightGBM',
-        'SHAP Explainability',
-        'Python',
-        'FastAPI',
-        'PostgreSQL',
-        'Scikit-learn',
-        'Pandas',
-        'NumPy',
-        'Docker'
-      ],
-      keyFeatures: [
-        'Multi-Stream Ingestion: Unifies clinical blood panels, gut microbiome taxonomic abundance, and wearable biometrics',
-        'Ensemble Risk Classifier: Blended XGBoost, Random Forest, and LightGBM algorithms with weighted probability outputs',
-        'Interpretable AI with SHAP: Granular feature attribution explaining why specific risk indices were flagged',
-        'LLM Clinical Report Generation: Automated synthesis of concise clinical summaries translating raw features into plain insights',
-        'Dynamic Anomaly Detection: Flags biometric deviations against personalized historical baselines',
-        'PostgreSQL Data Persistence: Secure relational storage for structured biometric records and audit trails'
-      ],
-      swaranContribution: [
-        'Designed the modular multi-modal architecture connecting data streams to the ensemble pipeline',
-        'Engineered feature pipelines for microbiome taxonomy ratios and wearable time-series aggregations',
-        'Implemented and tuned the XGBoost, Random Forest, and LightGBM ensemble classifiers',
-        'Integrated SHAP TreeExplainer to produce interpretable biomarker contribution graphs',
-        'Structured the LLM generation pipeline to ensure clinical reports remain grounded in empirical SHAP values'
-      ],
-      technicalChallenges: [
-        {
-          challenge: 'Extreme Dimensionality & Sparsity in Microbiome Metagenomics',
-          solution: 'Applied compositional data transformations and filtered low-prevalence taxonomic operational taxonomic units (OTUs) before computing alpha/beta diversity metrics.'
-        },
-        {
-          challenge: 'Preventing LLM Hallucinations in Medical Risk Reporting',
-          solution: 'Constrained generative synthesis strictly to the top SHAP-ranked features and numeric outputs, using deterministic system prompts and structured JSON guardrails.'
-        },
-        {
-          challenge: 'Multi-Modal Latency & Data Alignment',
-          solution: 'Decoupled raw batch ingestion from real-time scoring via asynchronous FastAPI endpoints and structured PostgreSQL staging tables.'
-        }
-      ],
-      engineeringDecisions: [
-        {
-          decision: 'Ensemble Gradient Boosted Trees over Monolithic Deep Neural Networks',
-          rationale: 'Tabular clinical and microbial abundance data consistently yields superior calibration and exact TreeExplainer SHAP interpretability on tree ensembles compared to opaque black-box neural networks.'
-        },
-        {
-          decision: 'FastAPI Microservice with Pydantic Data Contracts',
-          rationale: 'Provided strict compile-time and runtime validation for patient biometric payloads while maintaining sub-50ms schema parsing speeds.'
-        }
-      ],
-      implementationNotes: {
-        implemented: [
-          'Multi-modal feature ingestion and normalization pipelines (Python/Pandas)',
-          'Ensemble model training and cross-validation scripts (XGBoost, LightGBM, Random Forest)',
-          'SHAP feature attribution calculation modules',
-          'Prompt-engineered report generation pipeline integrating SHAP vectors',
-          'Interactive prototype telemetry dashboard interface'
-        ],
-        proposed: [
-          'Direct EHR interoperability via FHIR/HL7 standard endpoints',
-          'Clinical hospital validation and IRB-approved longitudinal human trials',
-          'Decentralized federated learning protocol for privacy-preserving inter-hospital training'
-        ]
-      },
-      demoNotice: 'All data displayed in the live dashboard preview is illustrative synthetic demo data for research and demonstration purposes. This system is an academic engineering prototype and is not clinically validated for medical diagnosis.',
-      futureImprovements: [
-        'Federated learning protocols for privacy-preserving clinical hospital data sharing',
-        'Longitudinal time-series transformer models (PatchTST) for predictive symptom forecasting',
-        'Direct FHIR (Fast Healthcare Interoperability Resources) HL7 API compliance',
-        'Prospective observational cohort validation in collaboration with healthcare researchers'
-      ],
-      githubUrl: 'https://github.com/SWARANGUNDA/telemedicine-microbiome-ai',
-      githubStatus: 'Repository Code Available on Request',
-      liveDemoUrl: 'https://github.com/SWARANGUNDA/telemedicine-microbiome-ai',
-      liveDemoStatus: 'Interactive Architecture Demonstration',
-      status: 'Active Research',
+      badge: 'Research Prototype · Team Lead',
+      role: 'First-Listed Author & Team Lead (5-member student team)',
+      featured: true,
+      developmentPeriod: 'Aug 2024 – Present',
+      status: 'Research Prototype',
       accentColor: '#35E6B0',
-      metricsOrHighlights: [
-        { label: 'Architecture', value: 'Multi-Modal Ensemble' },
-        { label: 'Explainability', value: 'Granular SHAP' },
-        { label: 'Core Models', value: 'XGBoost · RF · LightGBM' },
-        { label: 'Report Engine', value: 'Domain LLM Synthesis' }
-      ]
-    },
-    {
-      id: 'srdc-ransomware-nlp',
-      number: '02',
-      title: 'SRDC: Semantics-Based Ransomware Detection',
-      subtitle: 'LLM-Assisted Pre-Training & Semantic Behavioral Classification',
-      category: 'Cybersecurity / NLP',
-      badge: 'Cybersecurity Research Project',
+      researchId: 'telemed-m3-manuscript',
+      repositoryUrl: 'https://github.com/SWARANGUNDA/TeleMed-M3',
+      repositoryStatus: 'Public GitHub Repository',
+      demoUrl: 'https://tele-med-omega.vercel.app',
+      demoStatus: 'Live Interactive Research Demo (cold-start ~30–45s)',
       shortDescription:
-        'A cybersecurity research project exploring deep semantic program understanding and GPT-2 fine-tuning on assembly opcode sequences and system-call patterns for zero-day ransomware detection and classification.',
+        'Co-developed a multimodal machine learning research framework that combines clinical, wearable and gut microbiome data to estimate metabolic disease risk. The framework dynamically selects available data modalities and combines specialized classifiers without artificially reconstructing missing modalities.',
       overview:
-        'A cybersecurity research architecture exploring whether autoregressive language models can decipher malicious executable intent from raw disassembly traces. Rather than relying on fragile byte signatures or static heuristics that fail when binaries are packed or polymorphic, SRDC models execution flow as structured natural language. By adapting and fine-tuning a GPT-2 transformer over tokenized assembly opcode n-grams, API call invocations, and semantic control-flow sequences, the system constructs dense contextual embeddings that enable high-precision classification of novel ransomware strains and family lineage attribution.',
+        'TeleMed-M3 (paired with the !healthprism interactive portal) investigates metabolic disease risk stratification across five conditions: Type 2 Diabetes (T2D), Prediabetes, High Adiposity Risk, Metabolic Syndrome, and NAFLD. It deploys 15 modality-specific expert classifiers across Clinical (18 features), Wearable/CGM (15 features), and Gut Microbiome (49 features) blocks, fusing available probability outputs via an L2-regularized logistic regression meta-learner trained on five-fold stratified out-of-fold predictions.',
       problemStatement:
-        'Traditional signature-based and static heuristic antivirus solutions fail against obfuscated, polymorphic, and newly compiled zero-day ransomware variants. Syntactic analysis alone misses the contextual semantic intent of malicious execution flows, while dynamic sandbox analysis is computationally expensive and frequently circumvented by sandbox-evasive malware.',
+        'Metabolic disease risk models often assume complete clinical, wearable, and microbiome records. When a modality is absent, median or mean imputation can distort risk signals, and opaque predictions lack interpretable feature-level context for reviewers.',
+      targetAudience:
+        'Machine learning researchers and evaluators studying imputation-free multimodal risk modeling and explainable decision-support interfaces.',
       motivation:
-        'Modern ransomware attacks exploit the lag between zero-day binary compilation and antivirus signature distribution. Because assembly instructions possess grammatical structure and semantic flow analogous to natural language, pre-trained transformer architectures hold the potential to recognize structural encryption maneuvers, privilege escalation, and shadow-copy deletion patterns even when the surface code has been deliberately altered.',
+        'Investigate dynamic modality routing across incomplete multimodal inputs while pairing predictions with polynomial-time TreeSHAP attributions and retrieval-augmented clinical guideline summaries.',
       proposedSolution:
-        'Formulated a multi-stage NLP-assisted malware analysis pipeline: raw binaries undergo static disassembly to isolate linear basic blocks and API call sequences. These sequences are converted into normalized semantic tokens via custom tokenizers, ingested by a domain-adapted GPT-2 model to extract context-rich instruction embeddings, and fed into an evaluation classifier for benign vs. ransomware identification and family taxonomy.',
+        'Designed a deterministic 7-pathway routing layer covering all non-empty modality combinations (2³ − 1), 15 specialized expert classifiers (CatBoost for Clinical and Wearable/CGM; LightGBM for Gut Microbiome), L2-regularized logistic regression stacking, TreeSHAP explanations, and a FAISS + LLM Medical RAG module evaluated on a 100,000-record synthetic cohort.',
       architecture: {
         overview:
-          'Static disassembly and opcode extraction pipeline feeding domain-tokenized instruction sequences into a fine-tuned GPT-2 transformer backbone for contextual embedding extraction and classification.',
+          'Three input blocks (Clinical 18, Wearable/CGM 15, Gut Microbiome 49 = 82 features) → 7-pathway dynamic modality router → 15 expert classifiers (CatBoost & LightGBM) → L2 logistic regression stacking meta-learner → TreeSHAP attributions & FAISS-grounded Medical RAG.',
         layers: [
           {
-            name: 'Layer 01: Disassembly & Domain Tokenization',
+            name: 'Synthetic Cohort & Intake Validation',
             description:
-              'Static extraction of opcode instruction sequences, API invocation vectors, and behavioral traces mapped into normalized domain vocabulary tokens.',
-            tech: ['Python', 'PEfile', 'Capstone Engine', 'Binary Analysis']
+              'De-clamped Gaussian Copula generator producing 100,000 synthetic records (70k train / 15k validation / 15k held-out test) with physiological boundary and schema checks.',
+            tech: ['Python', 'Pandas', 'NumPy', 'Pydantic'],
           },
           {
-            name: 'Layer 02: Transformer Fine-Tuning & Representation Learning',
+            name: '7-Pathway Routing & 15 Expert Classifiers',
             description:
-              'Fine-tuning of GPT-2 architecture on specialized cybersecurity execution corpora to capture long-range semantic dependencies in malicious sequences.',
-            tech: ['PyTorch', 'Hugging Face Transformers', 'GPT-2', 'CUDA']
+              'Clinical (18) and Wearable/CGM (15) CatBoost experts alongside Gut Microbiome (49) LightGBM experts fused via 5-fold stratified out-of-fold L2 logistic regression stacking across 5 metabolic targets.',
+            tech: ['CatBoost', 'LightGBM', 'Scikit-learn'],
           },
           {
-            name: 'Layer 03: Classification & Threat Attribution Head',
+            name: 'Explainability & Medical RAG',
             description:
-              'Dense classification head classifying benign vs. ransomware samples and categorizing identified strains into known malware lineage families.',
-            tech: ['Scikit-learn', 'PyTorch', 'Evaluation Metrics']
-          }
+              'Polynomial-time TreeSHAP feature attributions paired with a FAISS retrieval-augmented generation service grounded in clinical guideline references, surfaced via the !healthprism web demo.',
+            tech: ['TreeSHAP', 'FAISS', 'LangChain', 'RAG'],
+          },
         ],
         pipelineNodes: [
           {
             step: '01',
-            name: 'Binary Ingestion & Disassembly',
-            role: 'Static Feature Extraction',
-            details: 'Parses Portable Executable (PE) headers, extracts code sections, and disassembles byte sequences into symbolic assembly instructions.',
-            tech: ['PEfile', 'Capstone Disassembler'],
-            status: 'Implemented'
+            name: 'Multimodal Intake',
+            role: '82 Features Across 3 Modalities',
+            details: 'Validates Clinical (18), Wearable/CGM (15), and Gut Microbiome (49) inputs with physiological bounds.',
+            tech: ['Python', 'Pydantic'],
+            status: 'Implemented',
           },
           {
             step: '02',
-            name: 'Semantic Opcode Tokenization',
-            role: 'Corpus Vocabulary Encoding',
-            details: 'Normalizes operands, replaces volatile memory addresses with abstract register tokens, and generates structured execution tokens.',
-            tech: ['Custom Tokenizer', 'NLP Preprocessing'],
-            status: 'Implemented'
+            name: '7-Pathway Router',
+            role: 'Imputation-Free Selection',
+            details: 'Routes each record to the exact non-empty modality subset (2³ − 1 = 7 pathways) without imputing absent blocks.',
+            tech: ['v3_scientific_router.py'],
+            status: 'Implemented',
           },
           {
             step: '03',
-            name: 'GPT-2 Fine-Tuning Core',
-            role: 'Self-Attention Context Modeling',
-            details: 'Trains multi-head attention weights to capture sequential dependencies between cryptographic API calls and file traversal loops.',
-            tech: ['PyTorch', 'Hugging Face', 'CUDA'],
-            status: 'Implemented'
+            name: '15 Expert Classifiers',
+            role: '5 Targets × 3 Modalities',
+            details: 'CatBoost experts for Clinical & Wearable/CGM; LightGBM experts for Gut Microbiome.',
+            tech: ['CatBoost', 'LightGBM'],
+            status: 'Implemented',
           },
           {
             step: '04',
-            name: 'Contextual Embedding Pooling',
-            role: 'Semantic Feature Vectorization',
-            details: 'Extracts dense hidden-state representations from the transformer backbone summarizing end-to-end binary execution intent.',
-            tech: ['PyTorch Tensor Operations'],
-            status: 'Implemented'
+            name: 'Stacking Meta-Learner',
+            role: '5-Fold OOF Probability Fusion',
+            details: 'Combines available expert probabilities using L2-regularized logistic regression stacking.',
+            tech: ['Scikit-learn'],
+            status: 'Implemented',
           },
           {
             step: '05',
-            name: 'Taxonomy & Threat Classification',
-            role: 'Malware Lineage Detection',
-            details: 'Discriminates benign executables from ransomware families (e.g. locker vs. crypto-ransomware) via downstream classification heads.',
-            tech: ['Classification Head', 'ROC-AUC Analysis'],
-            status: 'Implemented'
-          }
-        ]
+            name: 'TreeSHAP & Medical RAG',
+            role: 'Explanations & Reporting',
+            details: 'Computes TreeSHAP attributions and retrieves clinical guideline context via FAISS for structured reporting.',
+            tech: ['TreeSHAP', 'FAISS', 'RAG'],
+            status: 'Research Prototype',
+          },
+        ],
       },
       technologies: [
-        'GPT-2',
-        'PyTorch',
-        'Hugging Face',
-        'Transformers',
-        'NLP',
-        'Cybersecurity Corpus',
-        'Semantic Feature Extraction',
         'Python',
-        'Binary Analysis',
-        'PEfile',
-        'Scikit-learn'
+        'CatBoost',
+        'LightGBM',
+        'Scikit-learn',
+        'TreeSHAP',
+        'FAISS',
+        'Retrieval-Augmented Generation',
+        'LangChain',
+        'Pydantic',
+        'pytest',
       ],
       keyFeatures: [
-        'Semantic Sequence Modeling: Treats executable behavior as a structured language to decipher malicious intent',
-        'GPT-2 Domain Fine-Tuning: Adapted attention mechanisms for disassembly tokens and API call n-grams',
-        'Obfuscation Invariance: Distinguishes core payload execution logic despite string obfuscation or packing',
-        'Multi-Family Taxonomy: Evaluates classification performance across diverse ransomware families and benign software',
-        'Attention Map Inspection: Visualizes which instruction blocks trigger malicious classification weights'
+        'Imputation-free dynamic routing across all 7 non-empty combinations of Clinical (18), Wearable/CGM (15), and Gut Microbiome (49) features',
+        '15 specialized expert classifiers (CatBoost & LightGBM) predicting 5 metabolic risk targets',
+        'Five-fold stratified out-of-fold L2-regularized logistic regression probability stacking',
+        'Polynomial-time TreeSHAP attributions explaining individual feature contributions',
+        'FAISS-backed Retrieval-Augmented Generation grounded in clinical guideline references',
+        'Reproducible scripts (test_reproducibility.py, test_fusion_reproducibility.py) for the 15,000-record held-out synthetic test split',
       ],
       swaranContribution: [
-        'Formulated the research methodology bridging NLP language modeling and binary behavioral analytics',
-        'Built preprocessing scripts to tokenize assembly sequences into structured training vocabularies',
-        'Conducted fine-tuning experiments using PyTorch and Hugging Face on custom hardware',
-        'Evaluated classification metrics across distinct threat corpora and analyzed attention weights'
+        'First-listed author leading architecture design, dynamic routing formulation, and manuscript preparation',
+        'Built and coordinated the 5-member student engineering team across ML pipeline integration and the !healthprism portal',
+        'Implemented reproducibility benchmarks verifying the 7-pathway stacker across the 15,000 held-out synthetic test split',
+        'Integrated TreeSHAP explainability and FAISS guideline-grounded reporting services',
       ],
       technicalChallenges: [
         {
-          challenge: 'Massive Context Length of Raw Disassembled Binaries',
-          solution: 'Filtered non-executable data segments and abstracted repetitive register operands, focusing token sequences on control-flow branch points and system API calls.'
+          challenge: 'Handling Incomplete Modalities Without Imputation Bias',
+          solution: 'Implemented deterministic 7-pathway routing so predictions rely strictly on observed modality experts rather than median-filled placeholders.',
         },
         {
-          challenge: 'Data Imbalance Between Benign Software and Ransomware Families',
-          solution: 'Applied stratified sampling across curated cybersecurity benchmark corpora to prevent minority family overfitting during transformer fine-tuning.'
+          challenge: 'Reproducing Paper Tables Across Splits',
+          solution: 'Stored explicit train/val/test partition IDs (70k / 15k / 15k) and verification scripts in the repository.',
         },
         {
-          challenge: 'Handling Compiler-Level Variations & Code Packing',
-          solution: 'Leveraged pre-trained contextual embeddings that learn semantic intent rather than literal byte offsets, preserving detection efficacy across varied compiler flags.'
-        }
+          challenge: 'Keeping Generated Narratives Grounded',
+          solution: 'Paired LLM output with TreeSHAP feature attributions and FAISS-retrieved guideline snippets.',
+        },
       ],
       engineeringDecisions: [
         {
-          decision: 'Fine-Tuned GPT-2 Architecture over Traditional Bi-LSTM / Word2Vec',
-          rationale: 'Self-attention mechanisms capture long-distance structural correlations between distant initialization and encryption routines that sequential RNNs fail to retain.'
+          decision: 'CatBoost & LightGBM Over Single Monolithic Neural Networks',
+          rationale: 'Gradient-boosted tree experts work well on structured tabular biomarkers and support exact/polynomial-time TreeSHAP attributions.',
         },
         {
-          decision: 'Static Disassembly Representation over Dynamic Sandbox Execution',
-          rationale: 'Ensures instantaneous evaluation without incurring the computational overhead, timeout vulnerabilities, or VM-detection evasions of sandbox environments.'
-        }
+          decision: 'L2-Regularized Logistic Stacking on Out-of-Fold Probabilities',
+          rationale: 'Prevents target leakage while calibrating probability fusion across whichever subset of the 3 modalities is available.',
+        },
       ],
       implementationNotes: {
         implemented: [
-          'Assembly opcode extraction and PE parsing pipeline (PEfile/Python)',
-          'Domain-adapted tokenization scripts mapping assembly tokens to vocabulary IDs',
-          'PyTorch training scripts for GPT-2 fine-tuning on malware opcode sequences',
-          'Attention weight extraction for inspection of high-activation instruction blocks'
+          '100,000-record de-clamped Gaussian Copula synthetic cohort generator with saved 70k/15k/15k split IDs',
+          '15 modality-specific CatBoost/LightGBM experts and 7-pathway L2 logistic regression stackers',
+          'Polynomial-time TreeSHAP explainability engine (unified_xai_engine.py)',
+          'FAISS + LLM guideline-grounded Medical RAG module',
+          'Reproducibility scripts and live !healthprism research demo hosted on Vercel',
         ],
-        proposed: [
-          'Integration with dynamic behavioral execution traces captured from Cuckoo sandbox',
-          'Quantized 8-bit model export for edge firewall and gateway appliance deployment',
-          'Adversarial perturbation testing to evaluate model resilience against polymorphic obfuscators'
-        ]
+        planned: [
+          'Clinical validation on real-world, IRB-approved patient cohorts',
+          'Prospective external calibration studies beyond synthetic data',
+        ],
       },
-      demoNotice: 'All classifications and threat signatures reflect an academic research exploration and experimental benchmark datasets. Live telemetry metrics shown in previews represent illustrative test evaluation runs.',
+      evaluationSummary: {
+        metrics: [
+          { label: 'T2D · AUROC', value: '0.7834', note: 'Full C+W+G · 15k synthetic test' },
+          { label: 'NAFLD · AUROC', value: '0.7772', note: 'Full C+W+G · 15k synthetic test' },
+          { label: 'Metabolic Syndrome · AUROC', value: '0.7586', note: 'Full C+W+G · 15k synthetic test' },
+          { label: 'High Adiposity · AUROC', value: '0.7547', note: 'Full C+W+G · 15k synthetic test' },
+          { label: 'Prediabetes · AUROC', value: '0.5875', note: 'Full C+W+G · 15k synthetic test' },
+          { label: 'T2D · 30% Missingness', value: '0.7743 vs 0.7722', note: 'Dynamic routing vs median imputation' },
+        ],
+        methodology:
+          'Reported directly from TeleMed-M3 Table 1 and Table 3 on the 15,000 held-out synthetic test cohort (split from 100,000 synthetic records generated via Gaussian Copula). Values are AUROC (not accuracy) for fused multi-modality pathways.',
+        limitations: [
+          'Evaluated using synthetic cohorts. Clinical validation on real-world patient data remains future work.',
+          'AUROC reflects discrimination on synthetic distributions, not real-world clinical sensitivity or specificity.',
+          'Live demo backend sleeps when idle; expect a 30–45 second cold start on the first request.',
+        ],
+      },
+      demoNotice:
+        'Evaluated using synthetic cohorts. Clinical validation on real-world patient data remains future work. Demo login credentials for evaluators are documented in the GitHub repository README.',
+      mockupIsIllustrative: true,
       futureImprovements: [
-        'Extending model evaluation to dynamic sandbox runtime API streams',
-        'Benchmarking lightweight quantized models for edge gateway deployment',
-        'Adversarial robustness testing against deliberate evasion perturbations',
-        'Publication of findings in academic cybersecurity peer-reviewed conferences'
+        'Validation on real, de-identified hospital cohorts under ethical review',
+        'Interoperability exploration using HL7/FHIR schemas',
       ],
-      githubUrl: 'https://github.com/SWARANGUNDA/srdc-ransomware-nlp',
-      githubStatus: 'Research Code Available on Request',
-      liveDemoUrl: 'https://github.com/SWARANGUNDA/srdc-ransomware-nlp',
-      liveDemoStatus: 'Research Benchmark Preview',
-      status: 'Active Research',
-      accentColor: '#36D9F5',
       metricsOrHighlights: [
-        { label: 'Foundation Model', value: 'Fine-Tuned GPT-2' },
-        { label: 'Domain', value: 'Cybersecurity NLP' },
-        { label: 'Core Focus', value: 'Semantic Feature Analysis' },
-        { label: 'Target', value: 'Zero-Day Ransomware' }
-      ]
+        { label: 'T2D AUROC (Synthetic)', value: '0.7834' },
+        { label: 'NAFLD AUROC (Synthetic)', value: '0.7772' },
+        { label: 'Architecture', value: '7 Pathways · 15 Experts' },
+        { label: 'Evaluation Split', value: '15k Held-Out Test' },
+      ],
     },
     {
-      id: 'samvaad-social-platform',
-      number: '03',
-      title: 'SAMVAAD: Modern Social Networking Platform',
-      subtitle: 'Real-Time Interactive Communication & Scalable Full-Stack Architecture',
-      category: 'Full-Stack Web',
-      badge: 'Full-Stack Web Application',
+      id: 'svh360',
+      slug: 'svh360',
+      number: '02',
+      title: 'SVH 360 — Nutrition Centre Management Platform',
+      shortTitle: 'SVH 360',
+      subtitle: 'Operations software for a family-run nutrition centre.',
+      cardCategory: '02 / BUSINESS SOFTWARE',
+      cardDescription:
+        'A management platform for customer records, attendance, inventory and daily nutrition centre operations.',
+      cardStatus: 'In Development',
+      filterCategories: ['Full-Stack'],
+      visual: {
+        type: 'svh360',
+        accent: '#A3F635',
+        secondaryAccent: '#35E6B0',
+        glow: 'rgba(163, 246, 53, 0.2)',
+        asset: '/images/projects/svh360/svh360-visual.jpg',
+        visualLabel: 'Illustrative Product Interface',
+        visualKind: 'conceptual-render',
+        previewImages: [
+          {
+            src: '/images/projects/svh360/svh360-visual.jpg',
+            alt: 'Illustrative dark-mode laptop and smartphone interface showcasing SVH 360',
+            caption: 'Illustrative dark-mode laptop and mobile interface for SVH 360. No real customer data or revenue figures are shown.',
+            disclosureLabel: 'Illustrative Product Interface',
+          },
+        ],
+        primaryTechnologies: ['React', 'TypeScript', 'Supabase', 'PostgreSQL'],
+        enableParallax: true,
+        enableAnimation: true,
+      },
+      category: 'Full-Stack Product',
+      badge: 'In Development · Real Business Use Case',
+      role: 'Solo Full-Stack Developer',
+      featured: true,
+      developmentPeriod: '2025 – Present',
+      status: 'In Development',
+      accentColor: '#36D9F5',
+      repositoryUrl: 'https://github.com/SWARANGUNDA/nutriclub',
+      repositoryStatus: 'Public GitHub Repository',
       shortDescription:
-        'A full-stack social networking application focused on interactive communication, rich media feeds, threaded discussions, and responsive modern user experiences built with React, Vite, Tailwind CSS, Node.js, and relational database persistence.',
+        "I began developing SVH 360 after observing the manual processes involved in running my family's nutrition centre. The platform brings customer management, attendance, membership tracking, inventory and financial reporting into a unified application designed around real operational requirements.",
       overview:
-        'A full-stack social networking application engineered to provide a responsive, clutter-free communication platform. Designed from first principles to overcome the sluggish rendering and inconsistent state updates common in bloated social apps, SAMVAAD pairs a lightweight React + Vite Single Page Application (SPA) with a modular Node.js/Express REST backend. The system incorporates optimistic client updates, structured JWT authentication, relational database modeling for user connections and threaded conversations, and an adaptive dark-mode interface system.',
+        'Designed around SVH Nutrition Centre operations and structured as a multi-tenant SaaS architecture built with React, TypeScript, Supabase, and PostgreSQL (row-level security and composite foreign keys). Covers core club workflows, role-based access control (Customer, Coach, Club Admin, Super Admin), attendance, wellness records, inventory batches, and integer-paise financial ledgers.',
       problemStatement:
-        'Modern social networking platforms often suffer from heavy client bundles, slow feed interactions, poor accessibility on constrained network connections, and unoptimized relational query bottlenecks that degrade the user experience during multi-user interactions.',
+        'Small, family-run nutrition centres often manage attendance, membership renewals, wellness check-ins, product stock, and daily accounts across paper logs, spreadsheets, and chat messages—making reconciliation slow and error-prone.',
+      targetAudience:
+        'Nutrition centre owners, coaches, and staff running daily member and inventory operations.',
       motivation:
-        'Building a full-stack social platform is the ultimate test of end-to-end software engineering rigor: it demands mastery over asynchronous client-server protocols, relational database schema normalization, real-time optimistic UI synchronizations, and bulletproof user authentication security.',
+        'Solve an actual operational problem inside my family business while gaining hands-on experience in TypeScript, PostgreSQL RLS, role-based access control, and automated testing.',
       proposedSolution:
-        'Engineered an end-to-end application architecture: an ultra-fast frontend built with Vite and React using modular state hooks and Tailwind CSS styling; an Express.js backend exposing RESTful endpoints with JWT session management, input validation middleware, and parameterized SQL queries; and a normalized database schema designed for efficient social graph indexing and threaded conversation retrieval.',
+        'Built a modular React + TypeScript application backed by Supabase and PostgreSQL with row-level security policies for tenant isolation, dedicated operational services for customers, attendance, memberships, inventory, and ledgers, plus Vitest and Playwright test configurations.',
       architecture: {
         overview:
-          'Client-server architecture featuring an optimized Single Page Application (SPA), RESTful API microservices, authenticated session handling, and persistent relational data storage.',
+          'React + TypeScript SPA → Modular domain services (`src/services/p1/*`) → Supabase Auth & PostgreSQL database with multi-tenant RLS policies and composite foreign keys.',
         layers: [
           {
-            name: 'Layer 01: Client Presentation Layer',
+            name: 'React + TypeScript Interface',
             description:
-              'Modular component architecture with client-side routing, optimistic UI updates, and atomic design tokens using Tailwind CSS.',
-            tech: ['React.js', 'Vite', 'Tailwind CSS', 'Lucide Icons']
+              'Responsive web application styled with Tailwind CSS supporting role-scoped views for Customer, Coach, Club Admin, and Super Admin workflows.',
+            tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
           },
           {
-            name: 'Layer 02: API & Business Logic Server',
+            name: 'Auth, RBAC & Multi-Tenant Policies',
             description:
-              'Express-driven RESTful architecture with JWT authentication, input sanitization middleware, and structured route controllers.',
-            tech: ['Node.js', 'Express.js', 'REST APIs', 'Middleware']
+              'Supabase Auth with role-based access control, tenant isolation via PostgreSQL RLS and composite foreign keys, and audit logging.',
+            tech: ['Supabase', 'PostgreSQL', 'SQL', 'PL/pgSQL'],
           },
           {
-            name: 'Layer 03: Data Persistence & Relational Schema',
+            name: 'Automated Testing & CI',
             description:
-              'Normalized relational data modeling for user relationships, threaded discussions, likes, and timeline feed queries.',
-            tech: ['PostgreSQL / SQL', 'Database Indexing', 'ORM / Query Builders']
-          }
+              'Configured unit and multi-viewport end-to-end test tooling using Vitest and Playwright alongside GitHub Actions CI.',
+            tech: ['Vitest', 'Playwright', 'GitHub Actions'],
+          },
         ],
         pipelineNodes: [
           {
             step: '01',
-            name: 'Vite + React SPA Client',
-            role: 'High-Performance UI Engine',
-            details: 'Sub-millisecond Hot Module Replacement (HMR) and optimized code-split bundles for instantaneous client navigation.',
-            tech: ['React 18', 'Vite', 'Tailwind CSS'],
-            status: 'Implemented'
+            name: 'Operations UI',
+            role: 'React + TypeScript Client',
+            details: 'Covers customer records, QR/manual attendance, memberships, wellness entries, and staff actions.',
+            tech: ['React', 'TypeScript'],
+            status: 'In Development',
           },
           {
             step: '02',
-            name: 'Optimistic State Layer',
-            role: 'Zero-Perceived Latency',
-            details: 'Locally reflects user likes, posts, and replies instantly before receiving backend network acknowledgement.',
-            tech: ['React Hooks', 'State Management'],
-            status: 'Implemented'
+            name: 'Inventory & Ledgers',
+            role: 'Domain Service Modules',
+            details: 'Tracks product batches, FEFO deductions, and integer-paise financial ledger entries.',
+            tech: ['TypeScript', 'SQL'],
+            status: 'In Development',
           },
           {
             step: '03',
-            name: 'Node.js & Express REST Core',
-            role: 'Business Logic & Security Gateway',
-            details: 'Validates payloads, enforces route-level JWT authentication, and coordinates transactional business logic.',
-            tech: ['Node.js', 'Express.js', 'JWT'],
-            status: 'Implemented'
+            name: 'Supabase & RLS',
+            role: 'Multi-Tenant Isolation',
+            details: 'PostgreSQL row-level security policies and composite foreign keys enforcing tenant separation.',
+            tech: ['Supabase', 'PostgreSQL'],
+            status: 'Implemented',
           },
           {
             step: '04',
-            name: 'Relational Social Graph Schema',
-            role: 'Structured Data Persistence',
-            details: 'Normalized tables for users, posts, media assets, follows, and nested comment trees with foreign key constraints.',
-            tech: ['PostgreSQL', 'SQL Indexing'],
-            status: 'Implemented'
+            name: 'Test Suites',
+            role: 'Vitest & Playwright Config',
+            details: 'Unit and E2E verification configurations included in the repository.',
+            tech: ['Vitest', 'Playwright'],
+            status: 'In Development',
+          },
+        ],
+      },
+      technologies: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'SQL', 'Tailwind CSS', 'Playwright', 'Vitest'],
+      keyFeatures: [
+        'Customer, coach, membership, and QR/manual attendance workflows',
+        'Wellness record tracking with body analysis revisions',
+        'Product inventory, batch tracking, and integer-paise financial ledgers',
+        'Role-based access (Customer, Coach, Club Admin, Super Admin) with PostgreSQL RLS tenant isolation',
+        'TypeScript codebase with Vitest and Playwright testing setup',
+      ],
+      swaranContribution: [
+        'Gathered real operational requirements directly from the family-run nutrition centre',
+        'Architected the multi-tenant Supabase/PostgreSQL schema, RLS policies, and modular TypeScript services',
+        'Built responsive staff and customer interfaces and configured Playwright/Vitest verification',
+      ],
+      technicalChallenges: [
+        {
+          challenge: 'Multi-Tenant Data Isolation Without Custom Middleware Servers',
+          solution: 'Enforced tenant boundaries directly in PostgreSQL using Row-Level Security (RLS) and composite foreign keys.',
+        },
+        {
+          challenge: 'Avoiding Floating-Point Errors in Billing Ledgers',
+          solution: 'Modeled financial amounts as integer paise across ledger tables.',
+        },
+      ],
+      engineeringDecisions: [
+        {
+          decision: 'TypeScript + Supabase/PostgreSQL',
+          rationale: 'Strong type checking across operational modules paired with managed Postgres auth and RLS on a zero-cost initial tier.',
+        },
+      ],
+      implementationNotes: {
+        implemented: [
+          'Supabase Auth, RBAC roles, and PostgreSQL RLS schema in the public nutriclub repo',
+          'Modular TypeScript service layers for customer, attendance, membership, inventory, and ledger operations',
+          'Playwright and Vitest test configurations with GitHub Actions workflow',
+        ],
+        inProgress: [
+          'End-to-end production validation with centre staff before claiming active multi-centre adoption',
+        ],
+      },
+      evaluationSummary: {
+        metrics: [
+          { label: 'Development Status', value: 'In Development' },
+          { label: 'Primary Stack', value: 'React · TypeScript' },
+          { label: 'Database', value: 'Supabase / PostgreSQL' },
+          { label: 'Test Tooling', value: 'Vitest · Playwright' },
+        ],
+        methodology:
+          'Active development validated against real family-run centre workflows. Active customer counts, revenue, and operational savings claims are intentionally omitted until verified in production.',
+        limitations: [
+          'No production customer count, revenue, or cost-savings metrics are claimed at this stage.',
+          'Demo and live services are distinguished during rollout; inspect the repository for current module maturity.',
+        ],
+      },
+      demoNotice:
+        'Application Preview uses neutral module cards without real customer data, revenue figures, or medical records.',
+      mockupIsIllustrative: true,
+      futureImprovements: [
+        'Complete rollout verification for daily centre operations',
+        'Expand automated E2E coverage across billing and attendance flows',
+      ],
+      metricsOrHighlights: [
+        { label: 'Stack', value: 'React · TypeScript' },
+        { label: 'Backend / DB', value: 'Supabase · PostgreSQL' },
+        { label: 'Testing', value: 'Playwright · Vitest' },
+        { label: 'Status', value: 'In Development' },
+      ],
+    },
+    {
+      id: 'samvaad',
+      slug: 'samvaad',
+      number: '03',
+      title: 'SAMVAAD — Real-Time Social Networking Platform',
+      shortTitle: 'SAMVAAD',
+      subtitle: 'Multimedia publishing, real-time communication and creator tools.',
+      cardCategory: '03 / SOCIAL PLATFORM',
+      cardDescription:
+        'A real-time social networking platform for multimedia sharing, messaging and group conversations.',
+      cardStatus: 'Completed',
+      filterCategories: ['Full-Stack'],
+      visual: {
+        type: 'samvaad',
+        accent: '#C084FC',
+        secondaryAccent: '#D946EF',
+        glow: 'rgba(217, 70, 239, 0.24)',
+        asset: '/images/projects/samvaad/samvaad-visual.jpg',
+        visualLabel: 'Illustrative Product Interface',
+        visualKind: 'conceptual-render',
+        primaryTechnologies: ['React', 'Node.js', 'Socket.IO', 'PostgreSQL'],
+        enableParallax: true,
+        enableAnimation: true,
+      },
+      category: 'Full-Stack Web',
+      badge: 'Full-Stack Web App',
+      role: 'Full-Stack Developer',
+      featured: true,
+      developmentPeriod: '2025',
+      status: 'Completed',
+      accentColor: '#D8FF58',
+      repositoryUrl: 'https://github.com/SWARANGUNDA/Samvaad',
+      repositoryStatus: 'Public GitHub Repository',
+      shortDescription:
+        'Developed a full-stack social networking platform supporting multimedia publishing, real-time messaging, group conversations and interactive social feeds. The application integrates a React frontend with a Node.js backend, PostgreSQL persistence and Socket.IO-based communication.',
+      overview:
+        'Built with React 19, Vite 7, and Tailwind CSS v4 on the frontend, paired with Node.js, Express 4, PostgreSQL, Sequelize 6, and Socket.IO 4 on the backend. Features unified social feeds (photos, vertical Reels, audio, blogs), 1:1 DMs and group chats with typing indicators, read receipts, and online presence (optional Redis adapter with in-memory fallback), creator analytics, JWT tokenVersion revocation, and Docker Compose orchestration.',
+      problemStatement:
+        'Implementing a full-stack social app requires coordinating REST persistence, authenticated WebSocket rooms, multimedia uploads, and responsive feed state updates while handling optional services gracefully.',
+      targetAudience:
+        'Users sharing multimedia posts and developers reviewing real-time full-stack architecture.',
+      motivation:
+        'Apply full-stack engineering patterns across REST APIs, relational modeling with Sequelize, WebSocket event routing via Socket.IO, security middleware, and Docker Compose.',
+      proposedSolution:
+        'Separated client SPA and Express/Socket.IO API services with parameterized SQL/Sequelize models, JWT `tokenVersion` revocation, membership checks on WebSocket rooms, rate limiting, Helmet headers, optional Redis presence with in-memory fallback, and Cloudinary/local upload fallback.',
+      architecture: {
+        overview:
+          'React 19 + Vite 7 SPA (Socket.IO Client, Recharts) → Node.js / Express 4 + Socket.IO 4 + Sequelize 6 → PostgreSQL persistence, optional Redis adapter for presence, and Docker Compose setup.',
+        layers: [
+          {
+            name: 'Frontend (React 19 + Vite 7)',
+            description:
+              'Responsive social feed, vertical Reels player, Explore, messaging UI, creator analytics with Recharts, and lazy-loaded route code splitting.',
+            tech: ['React', 'JavaScript', 'Vite', 'Tailwind CSS'],
+          },
+          {
+            name: 'API & Real-Time Layer',
+            description:
+              'Express 4 REST controllers and Socket.IO 4 rooms supporting 1:1 DMs, group chats, typing indicators, read receipts, and JWT tokenVersion revocation.',
+            tech: ['Node.js', 'Express.js', 'Socket.IO', 'JWT'],
+          },
+          {
+            name: 'Data, Optional Redis & Containers',
+            description:
+              'PostgreSQL via Sequelize 6, optional Redis presence/Socket.IO adapter with automatic in-memory fallback, Prometheus client metrics, and Docker Compose.',
+            tech: ['PostgreSQL', 'Sequelize', 'Redis', 'Docker'],
+          },
+        ],
+        pipelineNodes: [
+          {
+            step: '01',
+            name: 'React 19 SPA',
+            role: 'Feed, Reels & Messaging UI',
+            details: 'Supports photos, video Reels, audio, blogs, optimistic interface updates, and creator analytics.',
+            tech: ['React', 'Vite', 'Tailwind CSS'],
+            status: 'Implemented',
+          },
+          {
+            step: '02',
+            name: 'Express REST API',
+            role: 'Auth, Feeds & Security',
+            details: 'Helmet, rate limiting, express-validator, bcryptjs, JWT tokenVersion revocation, and upload limits.',
+            tech: ['Node.js', 'Express.js', 'JWT'],
+            status: 'Implemented',
+          },
+          {
+            step: '03',
+            name: 'Socket.IO Real-Time',
+            role: 'DMs, Groups & Presence',
+            details: '1:1 and group messaging with typing indicators, read receipts, live engagement updates, and membership checks.',
+            tech: ['Socket.IO', 'Redis (optional)'],
+            status: 'Implemented',
+          },
+          {
+            step: '04',
+            name: 'PostgreSQL & Sequelize',
+            role: 'Relational Persistence',
+            details: 'Normalized tables managed through Sequelize 6 with parameterized queries and seed data.',
+            tech: ['PostgreSQL', 'Sequelize'],
+            status: 'Implemented',
           },
           {
             step: '05',
-            name: 'Caching & Feed Aggregator',
-            role: 'Timeline Query Optimization',
-            details: 'Indexed chronological query execution delivering low-latency timeline feed assembly.',
-            tech: ['Query Optimization', 'REST Endpoints'],
-            status: 'Implemented'
-          }
-        ]
+            name: 'Docker Compose',
+            role: 'Containerized Local Stack',
+            details: 'Full-stack compose configuration running frontend and backend with health endpoints.',
+            tech: ['Docker'],
+            status: 'Implemented',
+          },
+        ],
       },
       technologies: [
-        'React.js',
+        'React',
+        'JavaScript',
         'Vite',
         'Tailwind CSS',
         'Node.js',
         'Express.js',
         'PostgreSQL',
-        'REST APIs',
-        'JavaScript',
-        'JWT Auth',
-        'SQL'
+        'Sequelize',
+        'Socket.IO',
+        'JWT',
+        'Redis',
+        'Docker',
       ],
       keyFeatures: [
-        'Fluid Responsive Interface: Polished across all screen dimensions with adaptive dark mode aesthetics',
-        'Real-Time Interaction Feed: Dynamic post creation, threaded replies, and interactive engagement states',
-        'Secure Authentication: Token-based session management with protected routes and role permissions',
-        'Optimistic Client Updates: Instantaneous UI reactions before server round-trips for high perceived responsiveness',
-        'Efficient Database Queries: Structured indexes and relational joins for high-throughput social graph access'
+        'Unified social feed & Explore supporting photos, vertical Reels video, audio tracks, and written blogs',
+        'Real-time communication through Socket.IO: 1:1 DMs, group chats, typing indicators, read receipts, and online presence',
+        'Optional Redis presence & Socket.IO adapter with automatic in-memory fallback',
+        'Creator analytics dashboard (Recharts) and Activity History (liked, commented, saved)',
+        'AI Studio integration (Mistral AI companion & content ideas) with offline fallback mode',
+        'Security controls: JWT tokenVersion revocation, Helmet, rate limiting, CORS allowlist, and MIME/size upload checks',
       ],
       swaranContribution: [
-        'Architected the entire full-stack application lifecycle from database schemas to client components',
-        'Implemented responsive, accessible frontend layouts using Tailwind CSS and modular React state',
-        'Developed REST API endpoints with middleware validation and error handling in Node.js/Express',
-        'Configured Vite tooling and optimized build performance for seamless loading'
+        'Built the full-stack application end to end across React 19 frontend, Express 4 API, Sequelize/PostgreSQL schema, and Socket.IO messaging',
+        'Implemented authentication hardening (JWT tokenVersion revocation, rate limiting, WebSocket room membership checks)',
+        'Added graceful fallback modes for Redis, Cloudinary media uploads, and Mistral AI API',
+        'Packaged the full stack with Docker Compose',
       ],
       technicalChallenges: [
         {
-          challenge: 'Managing Deeply Nested Threaded Replies Without UI Stutter',
-          solution: 'Modeled hierarchical comments using parent-pointer adjacency trees with recursive React components memoized via React.memo.'
+          challenge: 'Running Real-Time Presence Without Mandatory External Services',
+          solution: 'Configured Redis as an optional Socket.IO adapter with an automatic in-memory presence fallback for local setups.',
         },
         {
-          challenge: 'State Synchronization During Network Drops',
-          solution: 'Implemented optimistic client updates paired with automatic rollback handlers and user toast alerts whenever API round-trips failed.'
+          challenge: 'Securing Both REST Endpoints and WebSocket Rooms',
+          solution: 'Enforced JWT tokenVersion revocation and explicit conversation membership checks on REST and Socket.IO handlers.',
         },
-        {
-          challenge: 'Secure Session Handling in Single-Page Applications',
-          solution: 'Configured httpOnly cookie storage for refresh tokens with short-lived JWT access tokens passed via authorization headers.'
-        }
       ],
       engineeringDecisions: [
         {
-          decision: 'React with Vite over Traditional Webpack Configurations',
-          rationale: 'Vite leverages native ES modules in development, reducing dev-server cold start times from 30+ seconds to sub-200ms and producing tighter production bundles.'
+          decision: 'PostgreSQL + Sequelize 6',
+          rationale: 'Structured relational constraints fit user relationships, conversations, memberships, and saved/liked activity history.',
         },
         {
-          decision: 'Relational SQL Database over Document Stores for Social Graph',
-          rationale: 'Social graphs and comment hierarchies require strict referential integrity, foreign key cascades, and transactional consistency that relational schemas guarantee.'
-        }
+          decision: 'Optional External Integrations With Fallbacks',
+          rationale: 'Local development works cleanly without requiring Redis, Cloudinary, or Mistral API keys.',
+        },
       ],
       implementationNotes: {
         implemented: [
-          'Full-featured frontend interface with dark-mode design system (React/Vite/Tailwind)',
-          'JWT authentication flow with register, login, and protected route handlers',
-          'Post creation, like toggles, and threaded reply interaction components',
-          'RESTful API server with Express route controllers and validation middleware',
-          'Database schema definition scripts with foreign key relationship modeling'
+          'Social feed, Explore, vertical Reels player, and optimistic interface updates',
+          'Real-time 1:1 DMs & group chats via Socket.IO with typing indicators, read receipts, and presence',
+          'Optional Redis presence adapter with in-memory fallback',
+          'Creator analytics (Recharts) and AI Studio (Mistral AI with fallback)',
+          'JWT tokenVersion revocation, Helmet, rate limiting, and Docker Compose setup',
         ],
-        proposed: [
-          'WebSocket / WebRTC integration for instantaneous real-time messaging and audio rooms',
-          'Redis caching layer for trending hashtags and global feed caching',
-          'AWS S3 / Supabase Storage integration for rich media video uploads'
-        ]
+        planned: [
+          'Automated CI test suite covering REST and WebSocket integration paths',
+          'Load benchmarking under concurrent Socket.IO connections before claiming throughput metrics',
+        ],
       },
-      demoNotice: 'Demonstration mockups reflect functional application components. Live deployment connects to active local and cloud development databases with sanitized test user accounts.',
+      evaluationSummary: {
+        metrics: [
+          { label: 'Real-Time Layer', value: 'Socket.IO 4' },
+          { label: 'ORM / Database', value: 'Sequelize 6 · PostgreSQL' },
+          { label: 'Optional Presence', value: 'Redis (w/ fallback)' },
+          { label: 'Packaging', value: 'Docker Compose' },
+        ],
+        methodology:
+          'Verified against the public SAMVAAD repository README and source layout. No synthetic latency, impression, or production-traffic claims are published.',
+        limitations: [
+          'No measured concurrent-user or API latency benchmark is published; throughput is not claimed without load tests.',
+        ],
+      },
+      demoNotice:
+        'Illustrative Interface card preview without fabricated engagement counts, user conversations, or latency numbers.',
+      mockupIsIllustrative: true,
       futureImprovements: [
-        'WebSocket / WebRTC integration for instant direct messaging and live audio spaces',
-        'Content recommendation engine utilizing collaborative filtering algorithms',
-        'Redis caching layer for trending hashtags and timeline feed acceleration',
-        'End-to-end encrypted direct messaging protocol'
+        'Add automated end-to-end tests in CI for messaging and media upload paths',
+        'Run reproducible load testing for Socket.IO room concurrency',
       ],
-      githubUrl: 'https://github.com/SWARANGUNDA/samvaad-social-platform',
-      githubStatus: 'Public Code Repository Available',
-      liveDemoUrl: 'https://github.com/SWARANGUNDA/samvaad-social-platform',
-      liveDemoStatus: 'Full-Stack Source Repository',
-      status: 'Completed',
-      accentColor: '#35E6B0',
       metricsOrHighlights: [
-        { label: 'Client Stack', value: 'React.js · Vite · Tailwind' },
-        { label: 'Backend Stack', value: 'Node.js · Express.js' },
-        { label: 'Database', value: 'PostgreSQL / SQL' },
-        { label: 'Architecture', value: 'RESTful Full-Stack' }
-      ]
+        { label: 'Real-Time', value: 'Socket.IO · DMs & Groups' },
+        { label: 'Backend', value: 'Node.js · Express · Sequelize' },
+        { label: 'Database', value: 'PostgreSQL · Optional Redis' },
+        { label: 'Frontend', value: 'React 19 · Vite 7' },
+      ],
     },
     {
-      id: 'lumovita-wound-healing',
+      id: 'lumovita',
+      slug: 'lumovita',
       number: '04',
-      title: 'LUMOVITA: Solar-Powered Wound Healing Device',
-      subtitle: 'Photobiomodulation Hardware Innovation & Smart Interface',
-      category: 'Hardware & MedTech',
-      badge: 'Healthcare Hardware Innovation',
+      title: 'LUMOVITA V3 — Computational Multiphysics Simulation Platform',
+      shortTitle: 'LUMOVITA',
+      subtitle: 'Virtual engineering of a solar-powered photobiomodulation system.',
+      cardCategory: '04 / COMPUTATIONAL ENGINEERING',
+      cardDescription:
+        'A virtual multiphysics platform for simulating optical, thermal and energy behaviour in solar-powered LED systems.',
+      cardStatus: 'Virtual Prototype',
+      filterCategories: ['Research', 'Engineering'],
+      visual: {
+        type: 'lumovita',
+        accent: '#FBBF24',
+        secondaryAccent: '#F97316',
+        glow: 'rgba(249, 115, 22, 0.24)',
+        asset: '/images/projects/lumovita/lumovita-visual.png',
+        fallbackAsset: '/lumovita.jpg',
+        visualLabel: 'Conceptual Render · Virtual Prototype',
+        visualKind: 'conceptual-render',
+        previewImages: [
+          {
+            src: '/lumovita.jpg',
+            alt: 'Conceptual device render of the LUMOVITA solar-powered multi-wavelength LED system',
+            caption: 'Conceptual device render for the LUMOVITA system. V3.0 is a computational simulation study; physical fabrication has not been performed.',
+            disclosureLabel: 'Conceptual Device Render',
+          },
+        ],
+        primaryTechnologies: ['Python', 'Scientific Computing', 'Simulation'],
+        enableParallax: true,
+        enableAnimation: true,
+      },
+      category: 'Computational Simulation',
+      badge: 'Virtual Prototype · Computational Research',
+      role: 'Author & Computational Modeling Developer',
+      featured: false,
+      developmentPeriod: '2025 – 2026',
+      status: 'Computational Research · Virtual Prototype',
+      accentColor: '#FBBF24',
+      researchId: 'lumovita-manuscript',
+      repositoryUrl: 'https://github.com/SWARANGUNDA/Lumovita',
+      repositoryStatus: 'Public GitHub Repository',
+      previewImage: '/lumovita.jpg',
+      previewImageAlt: 'Conceptual device render of the LUMOVITA solar-powered photobiomodulation system',
       shortDescription:
-        'An innovation-focused medical technology project exploring the integration of off-grid solar energy harvesting with targeted photobiomodulation therapy to accelerate tissue regeneration in resource-constrained environments.',
+        'Developed a computational research platform integrating electrical, optical, thermal and energy-system models to investigate the engineering feasibility of a solar-powered LED photobiomodulation system. The project uses parameterized simulations and a virtual laboratory to study system behaviour before physical fabrication.',
       overview:
-        'A humanitarian medical device engineering concept designed to address chronic, non-healing wounds (such as diabetic foot ulcers and trauma in rural clinics lacking dependable electrical infrastructure). LUMOVITA couples autonomous solar energy harvesting with calibrated dual-spectrum photobiomodulation (PBM) therapy. The physical device integrates a monocrystalline photovoltaic solar panel, a high-safety lithium-iron charge management circuit, an adjustable articulating gooseneck conduit, and a calibrated therapeutic optical emitter array governing dual-wavelength (660nm red & 850nm near-infrared) illumination routines.',
+        'LUMOVITA V3.0 coordinates four coupled Python simulation models derived from a centralized parameter registry (`config/parameters.json`, 122 documented parameters): electrical/battery storage, Lambertian optical arrays, dynamic 3-node predictive thermal ODEs, and hourly solar energy dispatch for Hyderabad, surfaced through an 8-page Streamlit virtual research laboratory.',
       problemStatement:
-        'Chronic wound healing requires regular, sustained clinical therapy sessions. In rural, remote, and disaster-affected regions across developing nations, power grid instability, lack of clinical equipment, and transportation barriers leave millions of patients without accessible wound care, leading to severe infection, tissue necrosis, and preventable amputations.',
+        'Before fabricating solar-powered optical hardware, engineers need consistent, coupled electrical, thermal, optical, and energy-budget simulations to identify design conflicts early.',
+      targetAudience:
+        'Engineering reviewers evaluating computational reproducibility, multiphysics modeling, and solar-energy simulation.',
       motivation:
-        'Peer-reviewed biomedical literature demonstrates that specific optical wavelengths—notably 660nm red light and 850nm near-infrared light—penetrate dermal and subcutaneous tissue layers to stimulate mitochondrial cytochrome c oxidase, boosting ATP production and accelerating tissue regeneration. Engineering this therapeutic modality into an autonomous, solar-powered form factor can bridge critical healthcare gaps in off-grid environments.',
+        'Resolve mathematical and version-control inconsistencies identified during an internal V2.0 audit by building a unified, reproducible V3.0 virtual prototype.',
       proposedSolution:
-        'Engineered the physical architecture and technical blueprints for an autonomous medical device: an integrated photovoltaic solar panel charges an internal lithium battery via Maximum Power Point Tracking (MPPT) regulation. A low-power microcontroller manages precision therapeutic duty cycles, toggling the dual-wavelength LED matrix to deliver exact energy densities (Joules/cm²) while preventing thermal accumulation, backed by an accessible hardware control interface.',
+        'Centralized 122 documented parameters across electrical/battery (`INR18650-25R`, `TPS61165`), optical (`6×6` Red/NIR/Blue array), 3-node thermal (`SLSQP` receding-horizon control), and solar dispatch (`5.0 Wp` PV over 8,784 hourly records) models, paired with an interactive Streamlit dashboard.',
+      versionHistory: [
+        {
+          version: 'V1.0 (2025)',
+          summary: 'Preliminary qualitative physical LED illumination demonstrator presented at KMIT Prakalp Project Expo (Consolation Prize). Does not validate V3.0.',
+        },
+        {
+          version: 'V2.0',
+          summary: 'Computational engineering iteration followed by an independent scientific and engineering audit documenting numerical/figure discrepancies.',
+        },
+        {
+          version: 'V3.0 (Primary)',
+          summary: 'Integrated computational multiphysics simulation and virtual prototype study. Not physically manufactured or clinically tested.',
+        },
+      ],
       architecture: {
         overview:
-          'Energy-harvesting subsystem connected to lithium storage, controlled via low-power microcontroller governing dual-band LED photobiomodulation arrays and telemetry logging.',
+          'Centralized parameter registry (122 parameters) feeding coupled Electrical, Battery, Optical, Thermal, and Solar/Energy simulation modules inside a Python + Streamlit Virtual Laboratory.',
         layers: [
           {
-            name: 'Layer 01: Photovoltaic & Power Management',
-            description:
-              'High-efficiency micro solar panel array with MPPT charge regulation and power distribution for continuous day/night operation.',
-            tech: ['Solar Photovoltaics', 'MPPT Charge Circuitry', 'Power Management']
+            name: 'Electrical & Battery Models',
+            description: 'Models 1S2P battery storage, protection circuitry, and constant-current boost conversion limits (`models/electrical.py`, `models/battery.py`).',
+            tech: ['Python', 'Scientific Computing'],
           },
           {
-            name: 'Layer 02: Therapeutic Optical Module',
-            description:
-              'Calibrated dual-wavelength (660nm red & 850nm near-infrared) photobiomodulation emission matrix optimized for cellular ATP stimulation.',
-            tech: ['Photobiomodulation', 'Optical Calibration', 'Duty Cycle Timing']
+            name: 'Optical & Thermal Models',
+            description: '6×6 Lambertian array (`660 nm`, `850 nm`, `451 nm`) with droop modeling and dynamic 3-node thermal ODEs with SLSQP receding-horizon control.',
+            tech: ['Numerical Simulation', 'Thermal Modelling', 'Optical Modelling'],
           },
           {
-            name: 'Layer 03: Device Telemetry & Interface',
-            description:
-              'Embedded controller regulating dosage sessions, skin contact sensors, and simple operational state displays.',
-            tech: ['Microcontroller Logic', 'Embedded C', 'Hardware Prototyping']
-          }
+            name: 'Energy Dispatch & Virtual Lab',
+            description: 'Simulates 5.0 Wp PV charging over 8,784 hourly records for Hyderabad (2024) with an 8-page Streamlit virtual research laboratory.',
+            tech: ['Energy Systems', 'Python', 'Streamlit'],
+          },
         ],
         pipelineNodes: [
           {
             step: '01',
-            name: 'Photovoltaic Solar Harvesting',
-            role: 'Off-Grid Renewable Energy',
-            details: 'Monocrystalline solar cell capturing ambient sunlight to provide uninterrupted power independent of electrical grid availability.',
-            tech: ['Photovoltaic Array', 'Solar Energy'],
-            status: 'Architecture Blueprint'
+            name: 'Electrical & Battery Model',
+            role: '1S2P Storage & Boost Driver',
+            details: 'Models voltage, current, and boost-converter limits computationally.',
+            tech: ['Python'],
+            status: 'Simulated',
           },
           {
             step: '02',
-            name: 'Power Regulation & Storage Core',
-            role: 'Battery Management System',
-            details: 'Regulates energy delivery to lithium storage cells with overcharge, under-voltage, and thermal safety cut-offs.',
-            tech: ['Charge Controller', 'Power Electronics'],
-            status: 'Architecture Blueprint'
+            name: 'Optical Array Model',
+            role: '6×6 Multi-Wavelength Grid',
+            details: 'Simulates 660 nm Red, 850 nm NIR, and 451 nm Blue Lambertian irradiance.',
+            tech: ['Optical Modelling'],
+            status: 'Simulated',
           },
           {
             step: '03',
-            name: 'Microcontroller Timing Circuit',
-            role: 'Therapeutic Cadence Control',
-            details: 'Executes timed dosage cycles governing optical duty frequencies and session cut-offs to eliminate thermal risk.',
-            tech: ['Microcontroller Logic', 'Firmware Timer'],
-            status: 'Architecture Blueprint'
+            name: 'Thermal ODE Model',
+            role: '3-Node Thermal Control',
+            details: 'Simulates junction, heatsink, and ambient nodes with SLSQP receding-horizon control.',
+            tech: ['Thermal Modelling'],
+            status: 'Simulated',
           },
           {
             step: '04',
-            name: 'Dual-Band Optical Array',
-            role: 'Tissue Stimulation (660/850nm)',
-            details: 'Emits calibrated 660nm visible red light for dermal epithelialization and 850nm near-infrared for deeper tissue ATP synthesis.',
-            tech: ['Photobiomodulation LEDs', 'Optical Filters'],
-            status: 'Architecture Blueprint'
+            name: 'Solar Energy Dispatch',
+            role: '8,784 Hourly Records (2024)',
+            details: 'Evaluates energy-dispatch policies for Hyderabad solar irradiance data.',
+            tech: ['Energy Systems'],
+            status: 'Simulated',
           },
           {
             step: '05',
-            name: 'Ergonomic Delivery Form Factor',
-            role: 'Targeted Clinical Application',
-            details: 'Adjustable articulating gooseneck arm enabling stable, hands-free positioning over complex patient wound sites.',
-            tech: ['Physical Product Design', 'Ergonomics'],
-            status: 'Architecture Blueprint'
-          }
-        ]
+            name: 'Virtual Laboratory',
+            role: '8-Page Streamlit Dashboard',
+            details: 'Interactive software interface running parameterized simulations live.',
+            tech: ['Python', 'Streamlit'],
+            status: 'Software Implementation',
+          },
+        ],
       },
       technologies: [
-        'Medical Device Design',
-        'Photobiomodulation',
-        'Solar Energy Harvesting',
-        'Embedded Systems',
-        'Hardware Prototyping',
-        'Low-Power Electronics',
-        'Circuit Design',
-        'C / Firmware'
+        'Python',
+        'Scientific Computing',
+        'Numerical Simulation',
+        'Thermal Modelling',
+        'Optical Modelling',
+        'Energy Systems',
+        'Streamlit',
       ],
       keyFeatures: [
-        'Dual-Spectrum Phototherapy: Combines 660nm red and 850nm near-infrared wavelengths for dermal and deep tissue stimulation',
-        'Autonomous Solar Recharging: Designed for operational resilience in rural, off-grid healthcare settings',
-        'Controlled Dosage Regimen: Automated timing circuits prevent photothermal damage and maintain therapeutic efficacy',
-        'Ergonomic Wearable Form Factor: Flexible substrate considerations for anatomical conformity to complex wound sites',
-        'Affordable Bill of Materials: Prioritizes accessible hardware components to maximize humanitarian impact'
+        'Centralized registry with 122 documented parameters (`config/parameters.json`)',
+        'Coupled electrical, battery, optical, thermal ODE, and solar dispatch simulations',
+        'Parameterized 8-page interactive Streamlit virtual laboratory',
+        'Explicit version lineage separating V1.0 demonstrator from V3.0 simulation study',
       ],
       swaranContribution: [
-        'Researched clinical photobiomodulation parameters (joules/cm² dosage, optical depth penetration)',
-        'Formulated system architecture integrating energy harvesting with therapeutic duty cycles',
-        'Drafted schematic concepts for microcontroller logic and session-state feedback',
-        'Prepared engineering design documentation and physical device CAD product models'
+        'Audited V2.0 mathematical and figure discrepancies and built the reproducible V3.0 simulation codebase',
+        'Implemented electrical, battery, optical, thermal, energy-dispatch modules, and the virtual lab interface',
+        'Co-developed the preliminary V1.0 qualitative LED demonstrator recognized at KMIT Prakalp Project Expo',
       ],
       technicalChallenges: [
         {
-          challenge: 'Balancing Optical Power Output with Solar Energy Limits',
-          solution: 'Engineered pulsed duty-cycle modulation (pulsed illumination rather than continuous wave) to achieve therapeutic peak irradiance while reducing power consumption by 40%.'
+          challenge: 'Eliminating Parameter Drift Across Figures and Modules',
+          solution: 'Centralized 122 documented parameters in `config/parameters.json` sourced across all simulation scripts.',
         },
         {
-          challenge: 'Preventing Localized Thermal Accumulation on Fragile Wound Beds',
-          solution: 'Calibrated optical energy flux below 50mW/cm² and integrated automatic timeout safety shut-offs.'
+          challenge: 'Enforcing Energy Conservation in Thermal Simulations',
+          solution: 'Coupled optical output droop and thermal ODE power terms (`Q_total = P_in − Phi_e`).',
         },
-        {
-          challenge: 'Designing for Ultra-Low Manufacturing Costs in Developing Markets',
-          solution: 'Specified standardized commodity monocrystalline panels and readily available microcontroller components to keep projected unit costs affordable.'
-        }
       ],
       engineeringDecisions: [
         {
-          decision: 'Dual-Wavelength Combination (660nm + 850nm) Over Single-Spectrum',
-          rationale: '660nm stimulates superficial dermal fibroblast proliferation, while 850nm near-infrared penetrates up to 3-5cm into deeper subcutaneous collagen beds, addressing multifaceted wound depths simultaneously.'
+          decision: 'Simulate Fully Before Any V3.0 Fabrication',
+          rationale: 'Identifies electrical, thermal, and autonomy constraints computationally without misrepresenting virtual results as hardware validation.',
         },
-        {
-          decision: 'Dedicated Solar-Integrated Base Station with Articulating Arm',
-          rationale: 'Eliminates reliance on fragile external wires or wall chargers and allows non-technical caregivers in rural clinics to set up hands-free therapy sessions safely.'
-        }
       ],
       implementationNotes: {
         implemented: [
-          'Therapeutic dosage and optical parameter engineering specification',
-          'Physical device CAD product concept and 3D architectural rendering models',
-          'System architecture blueprint for solar power regulation and microcontroller logic',
-          'Feasibility documentation and component bill-of-materials analysis'
+          'LUMOVITA V3.0 Python computational models and centralized 122-parameter registry',
+          'Interactive 8-page Streamlit Virtual Research Laboratory (software implementation)',
+          'Historical V1.0 (2025) qualitative LED illumination demonstrator (KMIT Prakalp Expo)',
         ],
-        proposed: [
-          'Fabrication of physical injection-molded prototype units for laboratory bench testing',
-          'Spectroradiometer validation of optical emission wavelengths and irradiance uniformity',
-          'Clinical collaborative partnerships for controlled in-vitro and dermatological observational trials'
-        ]
+        planned: [
+          'Physical fabrication, bench measurement, and formal regulatory/biological evaluation of V3.0',
+        ],
       },
-      previewImage: '/lumovita.jpg',
-      demoNotice: 'LUMOVITA is an engineering innovation and product design concept. Clinical validation and therapeutic claims require formal institutional review board approval and controlled dermatological clinical trials prior to medical deployment.',
+      evaluationSummary: {
+        metrics: [
+          { label: 'Parameter Registry', value: '122 Parameters', note: 'Centralized V3.0 config' },
+          { label: 'Solar Time Series', value: '8,784 Hours', note: 'Hyderabad 2024 dataset' },
+          { label: 'Virtual Lab', value: '8 Streamlit Pages', note: 'Software implementation' },
+          { label: 'V1.0 Expo Award', value: 'Prakalp Consolation', note: 'Preliminary LED demo' },
+        ],
+        methodology:
+          'All V3.0 outputs are computational simulations. No measured hardware performance, biological testing, or clinical efficacy claims are made.',
+        limitations: [
+          'V3 is a computational simulation study. Physical fabrication, biological testing and clinical evaluation of this version have not been performed.',
+          'The V1.0 (2025) physical LED demonstrator does not validate the V3.0 design.',
+          'The displayed image is a conceptual device render.',
+        ],
+      },
+      demoNotice:
+        'V3 is a computational simulation study. Physical fabrication, biological testing and clinical evaluation of this version have not been performed. Image shown is a Conceptual Device Render.',
+      mockupIsIllustrative: true,
       futureImprovements: [
-        'Closed-loop colorimetric camera sensing to adapt dosage based on wound epithelialization stages',
-        'Bluetooth Low Energy (BLE) sync to mobile clinician records for telehealth tracking',
-        'Clinical trial partnership exploration for empirical medical validation',
-        'Field-testing prototype units in rural healthcare training clinics'
+        'Bench-level electrical and thermal prototyping of V3.0 hardware',
+        'Instrument-calibrated optical irradiance validation',
       ],
-      githubUrl: 'https://github.com/SWARANGUNDA/lumovita-wound-healing',
-      githubStatus: 'Engineering Documentation & Specs',
-      liveDemoUrl: 'https://github.com/SWARANGUNDA/lumovita-wound-healing',
-      liveDemoStatus: 'Project Showcase & Blueprints',
-      status: 'Prototype Developed',
-      accentColor: '#D8FF58',
       metricsOrHighlights: [
-        { label: 'Energy Source', value: 'Autonomous Solar' },
-        { label: 'Therapy Type', value: 'Dual-Band PBM (660/850nm)' },
-        { label: 'Primary Focus', value: 'Remote & Resource-Constrained' },
-        { label: 'Stage', value: 'Hardware Innovation' }
-      ]
-    }
+        { label: 'Parameters', value: '122 Documented' },
+        { label: 'Coupled Models', value: 'Elec · Opt · Therm · Solar' },
+        { label: 'Status', value: 'Virtual Prototype (V3.0)' },
+        { label: 'V1.0 Award', value: 'Prakalp Consolation' },
+      ],
+    },
+    {
+      id: 'srdc',
+      slug: 'srdc',
+      number: '05',
+      title: 'SRDC — Semantic Machine Learning for Ransomware Classification',
+      shortTitle: 'SRDC',
+      subtitle: 'Defensive cybersecurity research using language models.',
+      cardCategory: '05 / CYBERSECURITY RESEARCH',
+      cardDescription:
+        'Exploring transformer-based language models for ransomware classification and defensive cybersecurity research.',
+      cardStatus: 'Research Project',
+      filterCategories: ['AI / ML', 'Research'],
+      visual: {
+        type: 'srdc',
+        accent: '#38BDF8',
+        secondaryAccent: '#2563EB',
+        glow: 'rgba(56, 189, 248, 0.22)',
+        asset: '/images/projects/srdc/srdc-visual.png',
+        visualLabel: 'Conceptual Security Visualization',
+        visualKind: 'conceptual-render',
+        primaryTechnologies: ['NLP', 'Transformers', 'PyTorch'],
+        enableParallax: true,
+        enableAnimation: true,
+      },
+      category: 'Cybersecurity / NLP',
+      badge: 'Research Prototype · Defensive ML',
+      role: 'Student Researcher & Web Demo Developer',
+      featured: false,
+      developmentPeriod: '2024 – Present',
+      status: 'Research Prototype',
+      accentColor: '#38BDF8',
+      repositoryStatus: 'Code Available on Request',
+      shortDescription:
+        'A cybersecurity research project exploring the application of transformer-based language models to ransomware classification. The research investigates whether learned representations can support the identification and differentiation of malware families.',
+      overview:
+        'Developed within KMIT Project School, SRDC investigates semantic representations for defensive ransomware classification using transformer-based language models (GPT-2 and DistilGPT-2) trained on LATAP behavioral representations, alongside an interactive web demo.',
+      problemStatement:
+        'Signature-based classification approaches can be brittle when code structure varies. This project explores whether learned semantic representations can assist defensive family differentiation.',
+      targetAudience:
+        'Academic cybersecurity researchers and evaluators reviewing defensive ML methodology.',
+      motivation:
+        'Explore applied NLP and transformer fine-tuning in a defensive software-classification setting.',
+      proposedSolution:
+        'Prepared LATAP behavioral sequence representations, addressed class imbalance during model training, compared GPT-2 and DistilGPT-2 classifiers using PyTorch and Hugging Face Transformers, and wrapped the pipeline in a high-level demonstration UI.',
+      architecture: {
+        overview:
+          'Defensive behavioral representations (LATAP) → Tokenization → GPT-2 / DistilGPT-2 language-model research (PyTorch, Hugging Face) → Classification & experimental evaluation.',
+        layers: [
+          {
+            name: 'Behavioral Representation',
+            description: 'High-level LATAP sequence preprocessing and class-imbalance mitigation prior to training.',
+            tech: ['Python', 'Pandas', 'NumPy'],
+          },
+          {
+            name: 'Language-Model Research',
+            description: 'Explores fine-tuned GPT-2 and DistilGPT-2 representations in PyTorch and Hugging Face Transformers.',
+            tech: ['PyTorch', 'Transformers', 'GPT-2', 'DistilGPT-2'],
+          },
+          {
+            name: 'Experimental Evaluation & Demo',
+            description: 'Evaluates family differentiation at a defensive research level with an internal web demo.',
+            tech: ['Scikit-learn', 'Python'],
+          },
+        ],
+        pipelineNodes: [
+          {
+            step: '01',
+            name: 'Behavioral Representations',
+            role: 'Input Preparation',
+            details: 'Constructs high-level LATAP sequence representations for downstream modeling.',
+            tech: ['Python', 'Pandas', 'NumPy'],
+            status: 'Research Prototype',
+          },
+          {
+            step: '02',
+            name: 'Language-Model Training',
+            role: 'GPT-2 & DistilGPT-2',
+            details: 'Explores semantic classification with class-imbalance mitigation using PyTorch and Hugging Face.',
+            tech: ['PyTorch', 'Hugging Face'],
+            status: 'Experimental',
+          },
+          {
+            step: '03',
+            name: 'Evaluation & Demo',
+            role: 'Defensive Research Review',
+            details: 'Assesses classification behaviour conceptually without exposing operational malware artifacts.',
+            tech: ['Scikit-learn'],
+            status: 'Research Prototype',
+          },
+        ],
+      },
+      technologies: ['Python', 'PyTorch', 'Transformers', 'GPT-2', 'DistilGPT-2', 'Scikit-learn', 'Pandas', 'NumPy'],
+      keyFeatures: [
+        'Compares GPT-2 and DistilGPT-2 transformer representations for defensive classification',
+        'Includes class-imbalance mitigation during experimental training',
+        'Maintains strict defensive framing with no operational malware samples or instructions',
+      ],
+      swaranContribution: [
+        'Conducted transformer fine-tuning experiments on LATAP behavioral representations using PyTorch and Hugging Face',
+        'Developed the preprocessing pipeline and internal web demo for KMIT Project School',
+      ],
+      technicalChallenges: [
+        {
+          challenge: 'Class Imbalance in Academic Malware Corpora',
+          solution: 'Applied imbalance-mitigation strategies during training and evaluation splits.',
+        },
+        {
+          challenge: 'Model Size vs. Interactive Demo Responsiveness',
+          solution: 'Evaluated DistilGPT-2 alongside GPT-2 to examine lighter-weight representations.',
+        },
+      ],
+      engineeringDecisions: [
+        {
+          decision: 'Keep Public Presentation High-Level & Defensive',
+          rationale: 'Focuses on ML methodology and representation learning without disclosing sensitive operational details.',
+        },
+      ],
+      implementationNotes: {
+        implemented: [
+          'Experimental GPT-2 and DistilGPT-2 training workflow on LATAP representations (per academic resume documentation)',
+        ],
+        planned: [
+          'Sanitized public benchmark repository and reproducible evaluation write-up',
+        ],
+      },
+      evaluationSummary: {
+        metrics: [
+          { label: 'Models Explored', value: 'GPT-2 · DistilGPT-2' },
+          { label: 'Representation', value: 'LATAP' },
+          { label: 'Repository', value: 'Available on Request' },
+          { label: 'Scope', value: 'Defensive Research' },
+        ],
+        methodology:
+          'Quantitative scores and dataset counts are intentionally withheld from the public site until finalized in a public, reproducible report.',
+        limitations: [
+          'No public code repository or verified benchmark table is attached yet; no claims about detecting unseen threats are made.',
+        ],
+      },
+      demoNotice:
+        'Conceptual Research Workflow preview only. No operational malware code, arbitrary attention scores, or unverified metrics are shown.',
+      mockupIsIllustrative: true,
+      futureImprovements: [
+        'Publish sanitized evaluation artifacts and reproducible split definitions',
+      ],
+      metricsOrHighlights: [
+        { label: 'Models', value: 'GPT-2 · DistilGPT-2' },
+        { label: 'Focus', value: 'Defensive ML Research' },
+        { label: 'Status', value: 'Research Prototype' },
+        { label: 'Source', value: 'Available on Request' },
+      ],
+    },
   ],
 
-  skillCategories: [
-    {
-      category: 'AI & Machine Learning',
-      iconName: 'BrainCircuit',
-      description: 'Architectures, training pipelines, fine-tuning, and statistical learning models',
-      skills: [
-        { name: 'Machine Learning', focus: 'Statistical models, feature engineering, classification & regression', level: 'Core Expertise', highlight: true },
-        { name: 'Deep Learning', focus: 'Multi-layer neural nets, backpropagation, representation learning', level: 'Advanced', highlight: true },
-        { name: 'Generative AI', focus: 'LLM application architecture, prompt engineering, fine-tuning', level: 'Core Expertise', highlight: true },
-        { name: 'NLP & Transformers', focus: 'Tokenization, attention mechanisms, semantic embeddings', level: 'Advanced', highlight: true },
-        { name: 'GPT-2', focus: 'Domain adaptation, specialized fine-tuning, execution trace modeling', level: 'Advanced', highlight: true },
-        { name: 'PyTorch', focus: 'Tensor computation, custom training loops, model evaluation', level: 'Core Expertise', highlight: true },
-        { name: 'TensorFlow & Keras', focus: 'Deep neural networks, model deployment pipelines', level: 'Advanced' },
-        { name: 'Scikit-learn', focus: 'Ensemble methods, cross-validation, dimensionality reduction', level: 'Core Expertise', highlight: true },
-        { name: 'Hugging Face', focus: 'Model hub, tokenizers, transformers pipeline orchestration', level: 'Advanced' },
-        { name: 'SHAP Explainability', focus: 'Feature attribution, TreeExplainer, model interpretability', level: 'Advanced' },
-        { name: 'XGBoost & LightGBM', focus: 'Gradient boosting optimization, multi-modal tabular modeling', level: 'Core Expertise' }
-      ]
-    },
-    {
-      category: 'Programming Languages',
-      iconName: 'CodeXml',
-      description: 'Core languages utilized for systems programming, data pipelines, and web engineering',
-      skills: [
-        { name: 'Python', focus: 'AI/ML development, FastAPI, scientific computing, automation', level: 'Core Expertise', highlight: true },
-        { name: 'C', focus: 'Systems programming, low-level memory concepts, algorithms', level: 'Core Expertise', highlight: true },
-        { name: 'Java', focus: 'Object-oriented architecture, enterprise logic, design patterns', level: 'Advanced' },
-        { name: 'JavaScript', focus: 'Modern ES6+, asynchronous patterns, event loop mechanics', level: 'Core Expertise', highlight: true },
-        { name: 'SQL', focus: 'Relational querying, schema normalization, indexing, joins', level: 'Core Expertise', highlight: true }
-      ]
-    },
-    {
-      category: 'Frontend Engineering',
-      iconName: 'Layout',
-      description: 'Building responsive, accessible, motion-rich, and high-performance digital interfaces',
-      skills: [
-        { name: 'React.js', focus: 'Component lifecycle, hooks, state management, virtual DOM', level: 'Core Expertise', highlight: true },
-        { name: 'Vite', focus: 'Ultra-fast HMR, modern bundling, ES module development', level: 'Core Expertise', highlight: true },
-        { name: 'Tailwind CSS', focus: 'Utility-first styling, design token systems, responsive fluid layouts', level: 'Core Expertise', highlight: true },
-        { name: 'HTML5 & Semantic Web', focus: 'Accessible DOM structures, SEO metadata, ARIA standards', level: 'Core Expertise' },
-        { name: 'CSS3 & Modern Motion', focus: 'Keyframes, transitions, flexbox, CSS grid, SVG manipulation', level: 'Core Expertise' },
-        { name: 'Framer Motion', focus: 'Spring physics, layout animations, scroll-triggered reveals', level: 'Advanced', highlight: true }
-      ]
-    },
-    {
-      category: 'Backend & APIs',
-      iconName: 'Server',
-      description: 'Constructing robust server backends, microservices, and secure communication endpoints',
-      skills: [
-        { name: 'Node.js', focus: 'Event-driven I/O, server-side runtime, npm ecosystem', level: 'Core Expertise', highlight: true },
-        { name: 'Express.js', focus: 'REST API routing, middleware chaining, authentication handlers', level: 'Core Expertise', highlight: true },
-        { name: 'FastAPI', focus: 'Asynchronous Python microservices, Pydantic validation, OpenAPI', level: 'Advanced', highlight: true },
-        { name: 'REST APIs', focus: 'Stateless architecture, status code discipline, resource contracts', level: 'Core Expertise' }
-      ]
-    },
-    {
-      category: 'Databases & Storage',
-      iconName: 'Database',
-      description: 'Structuring, persisting, and querying transactional and unstructured application data',
-      skills: [
-        { name: 'PostgreSQL', focus: 'Relational integrity, complex analytical joins, ACID compliance', level: 'Core Expertise', highlight: true },
-        { name: 'MySQL', focus: 'Relational schemas, query optimization, indexing strategies', level: 'Advanced' },
-        { name: 'SQLite', focus: 'Embedded lightweight relational storage for rapid local prototyping', level: 'Core Expertise' },
-        { name: 'Supabase', focus: 'Postgres backend-as-a-service, row-level security, auth integration', level: 'Advanced' },
-        { name: 'Redis', focus: 'In-memory caching, key-value structures, rate-limiting concepts', level: 'Foundational' }
-      ]
-    },
-    {
-      category: 'Tools & Infrastructure',
-      iconName: 'Cpu',
-      description: 'DevOps, version control, telemetry, and collaborative development tools',
-      skills: [
-        { name: 'Git & GitHub', focus: 'Branching workflows, versioning, pull request reviews, CI/CD', level: 'Core Expertise', highlight: true },
-        { name: 'Docker', focus: 'Containerization, reproducible environments, Dockerfiles', level: 'Advanced', highlight: true },
-        { name: 'Google Colab', focus: 'Cloud GPU accelerated machine learning experimentation', level: 'Core Expertise' },
-        { name: 'Jupyter Notebook', focus: 'Exploratory data analysis, reproducible research documentation', level: 'Core Expertise' },
-        { name: 'Prometheus', focus: 'Metrics collection, time-series telemetry monitoring', level: 'Foundational' },
-        { name: 'Grafana', focus: 'System observability dashboards and alert visualization', level: 'Foundational' }
-      ]
-    }
-  ],
+  manuscripts,
 
-  timeline: [
+  researchInterests: [
     {
-      id: 'kmit-btech',
-      period: '2022 — Present (Expected 2026)',
-      type: 'Education',
-      title: 'B.Tech in Computer Science and Engineering',
-      organization: 'Keshav Memorial Institute of Technology (KMIT)',
-      location: 'Hyderabad, India',
-      description:
-        'Maintaining an academic record of 8.7 CGPA. Deep immersion into computer systems, data structures and algorithms, object-oriented design, operating systems, and intelligent computing.',
-      tags: ['Computer Science', '8.7 CGPA', 'Algorithms', 'Software Engineering'],
-      highlights: [
-        'Core coursework: Data Structures, Algorithms, Operating Systems, DBMS, Machine Learning, Computer Networks',
-        'Academic excellence with consistent high performance (8.7 CGPA / 10)',
-        'Active participant in technical symposiums, research study circles, and project labs'
-      ],
-      isCurrent: true
-    },
-    {
-      id: 'sih-hackathons',
-      period: '2023 — 2024',
-      type: 'Hackathon / SIH',
-      title: 'Smart India Hackathon (SIH) & Collaborative Hackathons',
-      organization: 'National & Institutional Innovation Initiatives',
-      location: 'India',
-      description:
-        'Participated in Smart India Hackathon internal and regional development rounds, collaborating in agile multidisciplinary teams to tackle real-world problem statements under strict time constraints.',
-      tags: ['Smart India Hackathon', 'Rapid Prototyping', 'Team Collaboration', 'Problem Solving'],
-      highlights: [
-        'Formulated technical solutions for national-level problem statements',
-        'Pitched architecture and feasibility to evaluation juries',
-        'Gained hands-on experience in rapid prototyping and sprint execution under pressure'
-      ]
-    },
-    {
-      id: 'research-srdc',
-      period: '2024 — Present',
-      type: 'Research',
-      title: 'Deep Learning & Cybersecurity Research (SRDC)',
-      organization: 'Independent / Academic Research Exploration',
-      location: 'KMIT Project Labs',
-      description:
-        'Initiated research into semantics-based ransomware detection. Investigating how pre-trained NLP models like GPT-2 can extract nuanced execution semantics from assembly opcodes and system-call graphs.',
-      tags: ['Cybersecurity', 'NLP', 'GPT-2', 'Malware Analysis', 'PyTorch'],
-      highlights: [
-        'Exploring zero-day malware identification beyond traditional static signatures',
-        'Experimented with tokenization of binary instruction streams',
-        'Developing reproducible evaluation benchmarks for semantic classification accuracy'
-      ],
-      isCurrent: true
-    },
-    {
-      id: 'lumovita-initiative',
-      period: '2023 — 2024',
-      type: 'Milestone',
-      title: 'LUMOVITA: Solar Wound Healing Innovation',
-      organization: 'Hardware & Healthcare Innovation Initiative',
-      location: 'Hyderabad, India',
-      description:
-        'Architected conceptual frameworks for a solar-powered photobiomodulation device aimed at providing accessible wound care for remote and off-grid populations.',
-      tags: ['Healthcare Innovation', 'Hardware Design', 'Solar Energy', 'Photobiomodulation'],
-      highlights: [
-        'Integrated solar energy harvesting with calibrated optical therapy duty cycles',
-        'Explored medical device usability in resource-constrained environments'
-      ]
-    },
-    {
-      id: 'fullstack-samvaad',
-      period: '2023 — 2024',
-      type: 'Development',
-      title: 'Full-Stack Engineering: Samvaad Platform',
-      organization: 'Independent Engineering Project',
-      location: 'Hyderabad, India',
-      description:
-        'Engineered a complete social communication platform using React, Vite, Node.js, and relational database paradigms, solidifying end-to-end web engineering practices.',
-      tags: ['Full-Stack', 'React.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-      highlights: [
-        'Implemented modern component architectures and state management',
-        'Constructed performant REST APIs with secure authentication and database persistence'
-      ]
-    }
-  ],
-
-  achievements: [
-    {
-      id: 'academic-cgpa',
-      category: 'Academic',
-      title: 'Academic Excellence: 8.7 CGPA in B.Tech CSE',
-      organization: 'Keshav Memorial Institute of Technology (KMIT)',
-      dateOrPeriod: '2022 — Present',
-      detail:
-        'Maintained a top-tier cumulative grade point average of 8.7 / 10 throughout rigorous Computer Science engineering coursework, demonstrating deep discipline across core computing subjects.',
-      verifiedStatus: 'Official Academic',
-      tag: '8.7 / 10 CGPA'
-    },
-    {
-      id: 'sih-experience',
-      category: 'Hackathon & Competitions',
-      title: 'Smart India Hackathon (SIH) Participation & Experience',
-      organization: 'Ministry of Education / Institutional Rounds',
-      dateOrPeriod: 'Academic Year 2023 — 2024',
-      detail:
-        'Engaged in collaborative problem-solving for complex national challenges during SIH competitive rounds, presenting innovative system architectures and working prototypes.',
-      verifiedStatus: 'Verified Record',
-      tag: 'Smart India Hackathon'
-    },
-    {
-      id: 'telemed-milestone',
-      category: 'Technical Milestone',
-      title: 'Multi-Modal Healthcare Intelligence Architecture',
-      organization: 'Independent Technical Research Project',
-      dateOrPeriod: '2024',
-      detail:
-        'Successfully engineered a multi-modal healthcare diagnostic pipeline synthesizing gut microbiome OTU abundance, wearable biometrics, and clinical lab values with SHAP interpretability.',
-      verifiedStatus: 'Verified Record',
-      tag: 'AI / Healthcare'
-    },
-    {
-      id: 'cybersec-milestone',
-      category: 'Technical Milestone',
-      title: 'Semantics-Based Ransomware Classification (SRDC)',
-      organization: 'Cybersecurity NLP Exploration',
-      dateOrPeriod: '2024 — Present',
-      detail:
-        'Pioneered experimentation using fine-tuned GPT-2 transformer architectures to model assembly opcode behavioral semantics for zero-day malware detection.',
-      verifiedStatus: 'Verified Record',
-      tag: 'Cybersecurity Research'
-    },
-    {
-      id: 'certifications-placeholder',
-      category: 'Certification',
-      title: 'Professional Technical Certifications & Continuous Learning',
-      organization: 'Recognized Online Platforms & Specialized Academies',
-      dateOrPeriod: 'Ongoing',
-      detail:
-        'Actively completing specialized coursework in Deep Learning, Advanced Machine Learning, and Cloud Computing. Verified certificates and credential IDs can be dynamically listed here.',
-      verifiedStatus: 'Continuous Learning',
-      tag: 'Certifications',
-      placeholderNotice: 'Editable section: Add certification credentials & verification links anytime.'
-    }
-  ],
-
-  researchAreas: [
-    {
-      id: 'generative-ai-llms',
-      title: 'Generative AI & Domain-Adapted LLMs',
-      domain: 'Foundation Models & Natural Language Processing',
-      summary:
-        'Investigating techniques to adapt large language models to specialized technical corpora (e.g., clinical healthcare records, binary disassembly syntax) while eliminating hallucinations and maintaining grounding.',
-      keyQuestions: [
-        'How can smaller parameter models (e.g. GPT-2, LLaMA-based models) be fine-tuned efficiently on domain-specific execution sequences?',
-        'What prompt and retrieval frameworks best ground generative summaries in empirical statistical explanations (e.g. SHAP values)?'
-      ],
-      associatedProject: 'SRDC & Telemedicine Platform',
-      status: 'Applied Architecture',
-      methods: ['Fine-Tuning', 'PEFT / LoRA Principles', 'Domain Tokenization', 'Contextual Grounding']
-    },
-    {
-      id: 'cybersecurity-malware',
-      title: 'Semantic-Driven Cybersecurity & Threat Modeling',
-      domain: 'Malware Analysis & Machine Learning',
-      summary:
-        'Moving beyond static hashes and heuristic antivirus rules by treating compiled binary execution patterns as semantic syntax trees, modeling intent rather than surface code structure.',
-      keyQuestions: [
-        'Can semantic sequence modeling accurately differentiate legitimate administrative encryption from polymorphic ransomware payloads?',
-        'How resilient are transformer-based binary classifiers against adversarial opcode-insertion attacks?'
-      ],
-      associatedProject: 'SRDC: Semantics-Based Ransomware Detection',
-      status: 'Active Exploration',
-      methods: ['Binary Disassembly', 'Opcode N-Grams', 'Sequence Transformers', 'Attention Weight Profiling']
-    },
-    {
-      id: 'healthcare-multi-modal',
-      title: 'Multi-Modal Healthcare AI & Microbiome Analytics',
-      domain: 'Bioinformatics & Predictive Medicine',
-      summary:
-        'Bridging the gap between high-dimensional gut microbiome taxonomic sequencing, continuous wearable time-series, and static clinical lab panels to build preventative health alert engines.',
-      keyQuestions: [
-        'How do non-linear ensemble models handle extreme sparsity in 16S rRNA taxonomic abundance data?',
-        'What explainability protocols provide both clinical credibility and patient-comprehensible guidance?'
-      ],
-      associatedProject: 'Generative AI Telemedicine Platform',
-      status: 'Active Exploration',
-      methods: ['Ensemble Stacking (XGBoost/LightGBM)', 'SHAP Explainability', 'Multi-Stream Normalization']
+      id: 'multimodal-ml',
+      title: 'Multimodal Machine Learning',
+      domain: 'Applied AI',
+      summary: 'Dynamic routing and ensemble fusion across heterogeneous data blocks with missing modalities.',
+      methods: ['Modality Routing', 'OOF Stacking'],
+      relatedProjectId: 'telemed-m3',
     },
     {
       id: 'explainable-ai',
-      title: 'Explainable AI (XAI) & Model Interpretability',
-      domain: 'Responsible Machine Learning',
-      summary:
-        'Focusing on transparency in high-stakes algorithmic decisions. Implementing game-theoretic Shapley values and attention attribution to explain why a neural or tree-based model arrived at a conclusion.',
-      keyQuestions: [
-        'How can complex mathematical attributions be rendered intuitive for non-technical domain practitioners?',
-        'What are the computational trade-offs of real-time SHAP estimation in production web services?'
-      ],
-      associatedProject: 'Telemedicine & SRDC',
-      status: 'Literature Review & Prototyping',
-      methods: ['Shapley Additive exPlanations', 'Feature Importance Attribution', 'Visual Interpretation Graphs']
-    }
+      title: 'Explainable Artificial Intelligence',
+      domain: 'Interpretability',
+      summary: 'Feature-level attributions via TreeSHAP for structured tabular risk models.',
+      methods: ['TreeSHAP'],
+      relatedProjectId: 'telemed-m3',
+    },
+    {
+      id: 'medical-rag',
+      title: 'Medical Retrieval-Augmented Generation',
+      domain: 'Healthcare AI',
+      summary: 'Grounding language-model explanations in retrieved guideline context using FAISS.',
+      methods: ['FAISS', 'RAG'],
+      relatedProjectId: 'telemed-m3',
+    },
+    {
+      id: 'computational-multiphysics',
+      title: 'Computational Multiphysics',
+      domain: 'Simulation',
+      summary: 'Coupled optical, thermal, electrical, and energy simulation frameworks.',
+      methods: ['Thermal ODEs', 'Optical Modeling'],
+      relatedProjectId: 'lumovita',
+    },
+    {
+      id: 'scientific-computing',
+      title: 'Scientific Computing',
+      domain: 'Numerical Engineering',
+      summary: 'Parameterized reproducible Python simulations and virtual research laboratories.',
+      methods: ['Numerical Simulation', 'Python'],
+      relatedProjectId: 'lumovita',
+    },
+    {
+      id: 'energy-optimization',
+      title: 'Energy Optimization',
+      domain: 'Solar Systems',
+      summary: 'Solar irradiance dispatch modeling and battery-constrained optimization.',
+      methods: ['Energy Dispatch'],
+      relatedProjectId: 'lumovita',
+    },
+    {
+      id: 'applied-cybersecurity',
+      title: 'Applied Cybersecurity Research',
+      domain: 'Defensive NLP',
+      summary: 'Investigating language-model representations for defensive malware-family classification.',
+      methods: ['GPT-2', 'DistilGPT-2'],
+      relatedProjectId: 'srdc',
+    },
   ],
 
-  personality: {
-    headline: 'Always exploring. Always evolving.',
-    quote:
-      '"True innovation happens at the intersection of deep theoretical curiosity and the relentless drive to build practical tools that solve real human problems."',
-    pillars: [
-      {
-        title: 'Curiosity-Driven Problem Solving',
-        description:
-          'I am motivated by understanding how complex systems function from first principles—whether dissecting compiler output, transformer attention mechanisms, or the human microbiome.',
-        icon: 'Compass'
-      },
-      {
-        title: 'Rapid Prototyping & Iteration',
-        description:
-          'Ideas gain value only when brought into the tangible world. I believe in taking ambitious concepts and rapidly transforming them into functional, testable codebases.',
-        icon: 'Zap'
-      },
-      {
-        title: 'Public Service & Broad Impact',
-        description:
-          'Long-term interest in technology policy, ethical AI governance, and public service leadership—applying engineering discipline to scalable social initiatives that elevate communities.',
-        icon: 'ShieldCheck'
-      },
-      {
-        title: 'Continuous Mastery',
-        description:
-          'Technology shifts rapidly. Cultivating a beginner’s mind alongside disciplined learning habits ensures readiness to tackle the emerging computing paradigms of tomorrow.',
-        icon: 'Flame'
-      }
-    ]
-  }
+  skillGroups: [
+    {
+      id: 'ai-ml',
+      number: '01',
+      category: 'AI & Machine Learning',
+      description: 'Tabular ensembles, explainability, multimodal routing, RAG, and NLP.',
+      skills: [
+        { name: 'Python', evidence: 'Research Experience', projectIds: ['telemed-m3', 'srdc', 'lumovita'] },
+        { name: 'Scikit-learn', evidence: 'Research Experience', projectIds: ['telemed-m3', 'srdc'] },
+        { name: 'CatBoost', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'LightGBM', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'Ensemble Learning', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'Multimodal Learning', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'Explainable AI', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'TreeSHAP', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'FAISS', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'RAG', evidence: 'Research Experience', projectIds: ['telemed-m3'] },
+        { name: 'PyTorch', evidence: 'Research Experience', projectIds: ['srdc'] },
+        { name: 'Transformers', evidence: 'Research Experience', projectIds: ['srdc'] },
+      ],
+    },
+    {
+      id: 'programming-fundamentals',
+      number: '02',
+      category: 'Programming & Fundamentals',
+      description: 'Core languages and computer science coursework.',
+      skills: [
+        { name: 'JavaScript', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'] },
+        { name: 'TypeScript', evidence: 'Applied in Projects', projectIds: ['svh360'], includePortfolio: true },
+        { name: 'SQL', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'] },
+        { name: 'C', evidence: 'Academic Experience', projectIds: [] },
+        { name: 'C++', evidence: 'Academic Experience', projectIds: [] },
+        { name: 'Data Structures & Algorithms', evidence: 'Academic Experience', projectIds: [] },
+        { name: 'Object-Oriented Programming', evidence: 'Academic Experience', projectIds: [] },
+      ],
+    },
+    {
+      id: 'frontend',
+      number: '03',
+      category: 'Frontend Engineering',
+      description: 'Modern component architectures, styling, routing, and interactive visuals.',
+      skills: [
+        { name: 'React', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'], includePortfolio: true },
+        { name: 'HTML5', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'], includePortfolio: true },
+        { name: 'CSS3', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'], includePortfolio: true },
+        { name: 'Tailwind CSS', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'], includePortfolio: true },
+        { name: 'Vite', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'], includePortfolio: true },
+        { name: 'Framer Motion', evidence: 'Applied in Projects', projectIds: [], includePortfolio: true },
+        { name: 'Three.js', evidence: 'Applied in Projects', projectIds: [], includePortfolio: true },
+        { name: 'GSAP', evidence: 'Applied in Projects', projectIds: [], includePortfolio: true },
+      ],
+    },
+    {
+      id: 'backend',
+      number: '04',
+      category: 'Backend Engineering',
+      description: 'REST APIs, real-time WebSockets, authentication, and ORM layers.',
+      skills: [
+        { name: 'Node.js', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'Express.js', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'Socket.IO', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'Sequelize', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'JWT', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'REST APIs', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'] },
+        { name: 'FastAPI', evidence: 'Academic Experience', projectIds: [] },
+      ],
+    },
+    {
+      id: 'databases',
+      number: '05',
+      category: 'Databases & Architecture',
+      description: 'Relational storage, tenant isolation, and optional caching/presence.',
+      skills: [
+        { name: 'PostgreSQL', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'] },
+        { name: 'Supabase', evidence: 'Applied in Projects', projectIds: ['svh360'] },
+        { name: 'Redis', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'Multi-Tenant Architecture', evidence: 'Applied in Projects', projectIds: ['svh360'] },
+        { name: 'Database Design', evidence: 'Applied in Projects', projectIds: ['samvaad', 'svh360'] },
+      ],
+    },
+    {
+      id: 'tools-research',
+      number: '06',
+      category: 'Tools, Testing & Computational Research',
+      description: 'Version control, containers, automated tests, and multiphysics simulation.',
+      skills: [
+        { name: 'Git & GitHub', evidence: 'Applied in Projects', projectIds: ['telemed-m3', 'svh360', 'samvaad', 'lumovita'], includePortfolio: true },
+        { name: 'Docker', evidence: 'Applied in Projects', projectIds: ['samvaad'] },
+        { name: 'Playwright', evidence: 'Applied in Projects', projectIds: ['svh360'] },
+        { name: 'Vitest', evidence: 'Applied in Projects', projectIds: ['svh360'] },
+        { name: 'Scientific Computing', evidence: 'Research Experience', projectIds: ['lumovita'] },
+        { name: 'Numerical Simulation', evidence: 'Research Experience', projectIds: ['lumovita'] },
+        { name: 'Streamlit', evidence: 'Applied in Projects', projectIds: ['lumovita'] },
+      ],
+    },
+  ],
+
+  milestones: [
+    {
+      id: 'lumovita-manuscript-milestone',
+      period: '17 Dec 2026',
+      type: 'Research',
+      title: 'LUMOVITA Manuscript Submitted',
+      organization: 'Health and Technology',
+      location: 'Status: With Editor (20 Dec 2026)',
+      description:
+        'Submitted "LUMOVITA: A Computational Multiphysics Framework for Adaptive Optical Dosimetry, Predictive Thermal Management, and Energy Optimization of Solar-Powered Multi-Wavelength LED Systems."',
+      tags: ['Submitted · With Editor', 'Multiphysics', 'Virtual Prototype'],
+      isCurrent: true,
+      isPrimary: true,
+      linkUrl: 'https://github.com/SWARANGUNDA/Lumovita',
+      linkLabel: 'View Repo',
+    },
+    {
+      id: 'telemed-manuscript-milestone',
+      period: '12 Nov 2026',
+      type: 'Research',
+      title: 'TeleMed-M3 Manuscript Submitted',
+      organization: 'SN Computer Science',
+      location: 'Status: Editor Assigned (14 Nov 2026)',
+      description:
+        'Submitted "TeleMed-M3: Dynamic Imputation-Free Multimodal Learning for Explainable Metabolic Disease Risk Stratification" as first-listed author.',
+      contribution: 'Led architecture design, routing experiments, TreeSHAP integration, and manuscript drafting.',
+      tags: ['Submitted · Editor Assigned', 'Multimodal ML', 'Explainable AI'],
+      isCurrent: true,
+      isPrimary: true,
+      linkUrl: 'https://github.com/SWARANGUNDA/TeleMed-M3',
+      linkLabel: 'View Repo',
+    },
+    {
+      id: 'kmit-project-school',
+      period: 'Aug 2024 – Present',
+      type: 'Product Development',
+      title: 'Project School — Applied AI & Full-Stack Development',
+      organization: 'Keshav Memorial Institute of Technology (KMIT)',
+      location: 'Hyderabad, India',
+      description:
+        'Co-developed TeleMed-M3 (!healthprism) with a 5-member student team and investigated transformer-based semantic classification in SRDC.',
+      contribution: 'Team lead and multimodal ML / full-stack contributor.',
+      tags: ['Project School', 'Team Lead', 'Applied AI'],
+      isCurrent: true,
+      isPrimary: true,
+    },
+    {
+      id: 'prakalp-award',
+      period: '2025',
+      type: 'Award',
+      title: 'Consolation Prize — Prakalp Project Expo (LUMOVITA V1.0)',
+      organization: 'Keshav Memorial Institute of Technology (KMIT)',
+      location: 'Hyderabad, India',
+      description:
+        'Awarded for the preliminary V1.0 qualitative physical LED illumination demonstrator presented at KMIT Prakalp Project Expo. (V1.0 does not validate V3.0.)',
+      tags: ['V1.0 Demonstrator', 'Prakalp'],
+      isPrimary: true,
+    },
+    {
+      id: 'kmit-btech',
+      period: 'Aug 2024 – May 2028',
+      type: 'Education',
+      title: 'B.Tech in Computer Science and Engineering (CSE)',
+      organization: 'Keshav Memorial Institute of Technology (KMIT)',
+      location: 'Hyderabad, India',
+      description:
+        'Project School Cohort with an 8.7 / 10 CGPA across core computer science and applied AI coursework.',
+      tags: ['8.7 CGPA', 'Expected 2028'],
+      isCurrent: true,
+      isPrimary: true,
+    },
+    {
+      id: 'svh360-build',
+      period: '2025 – Present',
+      type: 'Product Development',
+      title: 'SVH 360 — Nutrition Centre Operations Software',
+      organization: 'Family-Run Nutrition Centre',
+      location: 'Hyderabad, India',
+      description:
+        'Developing multi-tenant management software using React, TypeScript, Supabase, and PostgreSQL RLS to digitize manual club workflows.',
+      tags: ['TypeScript', 'Supabase', 'PostgreSQL'],
+      isCurrent: true,
+      isPrimary: false,
+      linkUrl: 'https://github.com/SWARANGUNDA/nutriclub',
+      linkLabel: 'View Repo',
+    },
+    {
+      id: 'samvaad-release',
+      period: '2025',
+      type: 'Product Development',
+      title: 'SAMVAAD — Real-Time Social Networking Platform',
+      organization: 'Independent Engineering Project',
+      location: 'Hyderabad, India',
+      description:
+        'Built a full-stack social platform with React 19, Node.js, Express 4, PostgreSQL/Sequelize, Socket.IO real-time messaging, optional Redis presence, and Docker Compose.',
+      tags: ['React', 'Socket.IO', 'PostgreSQL'],
+      isPrimary: false,
+      linkUrl: 'https://github.com/SWARANGUNDA/Samvaad',
+      linkLabel: 'View Repo',
+    },
+    {
+      id: 'intermediate-mpc',
+      period: 'Jun 2022 – May 2024',
+      type: 'Education',
+      title: 'Intermediate (MPC) — 97.1%',
+      organization: 'Sri Chaitanya College of Education',
+      location: 'Hyderabad, India',
+      description: 'Completed Mathematics, Physics, and Chemistry curriculum with a 97.1% aggregate score.',
+      tags: ['97.1%', 'MPC'],
+      isPrimary: false,
+    },
+  ],
 };

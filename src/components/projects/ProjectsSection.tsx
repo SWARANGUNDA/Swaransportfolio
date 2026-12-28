@@ -1,384 +1,275 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { SectionHeading } from '../common/SectionHeading';
+import { Pause, Play } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
-import { Project } from '../../types/portfolio';
-import { ProjectModal } from './ProjectModal';
-import { Card3D } from '../common/Card3D';
-import {
-  TelemedicineMockup,
-  SrdcMockup,
-  LumovitaMockup,
-  SamvaadMockup,
-} from './ProjectMockups';
-import {
-  ArrowUpRight,
-  Github,
-  Maximize2,
-  Layers,
-  Sparkles,
-  CheckCircle2,
-  ExternalLink,
-  Code2,
-  FileText,
-} from 'lucide-react';
+import { Project, ProjectFilterCategory } from '../../types/portfolio';
+import { ProjectFilters } from './ProjectFilters';
+import { CinematicProjectCard } from './CinematicProjectCard';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
-export const ProjectsSection: React.FC = () => {
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+
+const ProjectPreviewModal = lazy(() =>
+  import('./ProjectPreviewModal').then((m) => ({ default: m.ProjectPreviewModal }))
+);
+
+const FILTER_CATEGORIES: ProjectFilterCategory[] = [
+  'All',
+  'AI / ML',
+  'Full-Stack',
+  'Research',
+  'Engineering',
+];
+
+interface ProjectsSectionProps {
+  externalSelectedProjectId?: string | null;
+  onClearExternalSelection?: () => void;
+  onOpenResearch?: (manuscriptId: string) => void;
+}
+
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  externalSelectedProjectId,
+  onClearExternalSelection,
+  onOpenResearch,
+}) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<string>('All');
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>('All');
+  const [hasFiltered, setHasFiltered] = useState(false);
+  const [enableStickyStack, setEnableStickyStack] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
 
-  const categories = [
-    'All',
-    'AI / Healthcare',
-    'Cybersecurity / NLP',
-    'Full-Stack Web',
-    'Hardware & MedTech',
-  ];
+  const savedScrollYRef = useRef<number>(0);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  // Deep-linking hash router support for case studies
+  // Enable subtle sticky stacking only on tall desktop screens with motion enabled & unfiltered list
   useEffect(() => {
-    const handleHash = () => {
+    const evaluate = () => {
+      const eligible =
+        window.innerWidth >= 1024 &&
+        window.innerHeight >= 760 &&
+        !reducedMotion &&
+        !motionPaused &&
+        activeFilter === 'All';
+      setEnableStickyStack(eligible);
+    };
+    evaluate();
+    window.addEventListener('resize', evaluate, { passive: true });
+    return () => window.removeEventListener('resize', evaluate);
+  }, [activeFilter, reducedMotion, motionPaused]);
+
+  // External open trigger (CommandPalette, Skills, ResearchModal)
+  useEffect(() => {
+    if (!externalSelectedProjectId) return;
+    const found = portfolioData.projects.find((p) => p.id === externalSelectedProjectId);
+    if (found) {
+      savedScrollYRef.current = window.scrollY;
+      setSelectedProject(found);
+      window.history.pushState(null, '', `#project/${found.slug}`);
+    }
+    onClearExternalSelection?.();
+  }, [externalSelectedProjectId, onClearExternalSelection]);
+
+  // Direct #project/<slug> deep links + Back/Forward support
+  useEffect(() => {
+    const syncFromHash = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#project/')) {
-        const projId = hash.replace('#project/', '');
-        const found = portfolioData.projects.find((p) => p.id === projId);
+        const slug = hash.replace('#project/', '');
+        const found = portfolioData.projects.find((p) => p.slug === slug || p.id === slug);
         if (found) {
           setSelectedProject(found);
+          return;
         }
-      } else if (!hash.startsWith('#project')) {
-        setSelectedProject(null);
       }
+      setSelectedProject(null);
     };
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
   }, []);
 
-  const openProject = (project: Project) => {
+  const openCaseStudy = (project: Project, triggerEl?: HTMLElement | null) => {
+    savedScrollYRef.current = window.scrollY;
+    if (triggerEl) lastTriggerRef.current = triggerEl;
     setSelectedProject(project);
-    window.location.hash = `#project/${project.id}`;
+    window.history.pushState(null, '', `#project/${project.slug}`);
   };
 
-  const closeProject = () => {
+  const closeCaseStudy = () => {
+    const restoreY = savedScrollYRef.current;
+    const triggerEl = lastTriggerRef.current;
     setSelectedProject(null);
+
     if (window.location.hash.startsWith('#project/')) {
-      window.location.hash = '#projects';
+      window.history.replaceState(null, '', '#projects');
     }
+
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: restoreY, behavior: 'instant' as ScrollBehavior });
+      triggerEl?.focus?.();
+    });
+  };
+
+  const openPreview = (project: Project, triggerEl: HTMLElement) => {
+    savedScrollYRef.current = window.scrollY;
+    lastTriggerRef.current = triggerEl;
+    setPreviewProject(project);
+  };
+
+  const closePreview = () => {
+    const triggerEl = lastTriggerRef.current;
+    setPreviewProject(null);
+    window.requestAnimationFrame(() => {
+      triggerEl?.focus?.();
+    });
+  };
+
+  const navigatePreview = (direction: 'prev' | 'next') => {
+    if (!previewProject) return;
+    const idx = portfolioData.projects.findIndex((p) => p.id === previewProject.id);
+    if (idx === -1) return;
+    const nextIdx =
+      direction === 'next'
+        ? (idx + 1) % portfolioData.projects.length
+        : (idx - 1 + portfolioData.projects.length) % portfolioData.projects.length;
+    setPreviewProject(portfolioData.projects[nextIdx]);
   };
 
   const navigateProject = (direction: 'prev' | 'next') => {
     if (!selectedProject) return;
-    const currentIndex = portfolioData.projects.findIndex(
-      (p) => p.id === selectedProject.id
-    );
-    if (currentIndex === -1) return;
-    const nextIndex =
+    const idx = portfolioData.projects.findIndex((p) => p.id === selectedProject.id);
+    if (idx === -1) return;
+    const nextIdx =
       direction === 'next'
-        ? (currentIndex + 1) % portfolioData.projects.length
-        : (currentIndex - 1 + portfolioData.projects.length) %
-          portfolioData.projects.length;
-    openProject(portfolioData.projects[nextIndex]);
+        ? (idx + 1) % portfolioData.projects.length
+        : (idx - 1 + portfolioData.projects.length) % portfolioData.projects.length;
+    const next = portfolioData.projects[nextIdx];
+    setSelectedProject(next);
+    window.history.replaceState(null, '', `#project/${next.slug}`);
   };
 
   const filteredProjects =
-    filter === 'All'
+    activeFilter === 'All'
       ? portfolioData.projects
-      : portfolioData.projects.filter((p) => p.category === filter);
-
-  const renderMockup = (id: string) => {
-    switch (id) {
-      case 'telemedicine-microbiome':
-        return <TelemedicineMockup />;
-      case 'srdc-ransomware-nlp':
-        return <SrdcMockup />;
-      case 'samvaad-social-platform':
-        return <SamvaadMockup />;
-      case 'lumovita-wound-healing':
-        return <LumovitaMockup />;
-      default:
-        return null;
-    }
-  };
-
-  const getProjectGlowColor = (
-    id: string
-  ): 'cyan' | 'emerald' | 'lime' | 'violet' | 'slate' => {
-    switch (id) {
-      case 'telemedicine-microbiome':
-        return 'emerald'; // Emerald & Cyan clinical
-      case 'srdc-ransomware-nlp':
-        return 'cyan'; // Cyan & Deep Navy security
-      case 'samvaad-social-platform':
-        return 'cyan'; // Emerald, Cyan modern social
-      case 'lumovita-wound-healing':
-        return 'lime'; // Soft Lime & Emerald medtech
-      default:
-        return 'cyan';
-    }
-  };
-
-  const getProjectHeadingGradient = (id: string) => {
-    switch (id) {
-      case 'telemedicine-microbiome':
-        return 'group-hover:text-emerald-400';
-      case 'srdc-ransomware-nlp':
-        return 'group-hover:text-cyan-400';
-      case 'samvaad-social-platform':
-        return 'group-hover:text-emerald-400';
-      case 'lumovita-wound-healing':
-        return 'group-hover:text-lime-brand';
-      default:
-        return 'group-hover:text-cyan-400';
-    }
-  };
-
-  const getProjectBadgeClass = (id: string) => {
-    switch (id) {
-      case 'telemedicine-microbiome':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
-      case 'srdc-ransomware-nlp':
-        return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/25';
-      case 'samvaad-social-platform':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
-      case 'lumovita-wound-healing':
-        return 'bg-lime-brand/10 text-lime-brand border-lime-brand/25';
-      default:
-        return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/25';
-    }
-  };
+      : portfolioData.projects.filter((p) => p.filterCategories.includes(activeFilter));
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 bg-dark-950 tech-grid">
-      {/* Cinematic Section Top Divider */}
+    <section id="projects" className="relative py-16 sm:py-24 bg-[#080B10]">
       <div className="section-divider absolute top-0 inset-x-0" />
 
-      {/* Subtle radial emerald/cyan ambient gradients */}
-      <div className="absolute top-1/4 -left-40 w-[550px] h-[550px] bg-emerald-500/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-2/3 -right-40 w-[550px] h-[550px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <SectionHeading
-          number="// 02"
-          category="FEATURED ARCHITECTURES & WORK"
-          title="Engineered to Solve Meaningful Problems."
-          subtitle="Explore in-depth engineering case studies, interactive multi-layer architecture pipelines, and production codebases spanning AI/ML, cybersecurity NLP, scalable web systems, and hardware innovations."
-        />
-
-        {/* Filter Bar with Domain Badges */}
-        <div className="flex flex-wrap items-center gap-2 mb-16 pb-4 border-b border-white/10 font-mono text-xs">
-          <span className="text-slate-400 mr-2 tracking-widest uppercase font-semibold">
-            DOMAIN:
-          </span>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-2 rounded-xl transition-all cursor-pointer ${
-                filter === cat
-                  ? 'bg-gradient-to-r from-cyan-400 to-lime-brand text-dark-950 font-bold shadow-[0_0_20px_rgba(0,245,255,0.3)]'
-                  : 'bg-dark-900/90 text-slate-300 hover:text-white border border-white/10'
-              }`}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-10">
+        {/* Clean Header aligned with cards */}
+        <div className="space-y-4 mb-8 sm:mb-10">
+          <div className="space-y-2">
+            <span className="font-mono text-xs sm:text-[13px] tracking-[0.14em] text-lime-brand uppercase font-semibold block">
+              02 / PROJECTS
+            </span>
+            <h2
+              className="font-editorial font-bold text-white leading-[1.05]"
+              style={{
+                fontSize: 'clamp(2.4rem, 4vw, 4rem)',
+                letterSpacing: '-0.04em',
+              }}
             >
-              {cat}
-            </button>
-          ))}
-        </div>
+              Selected Work<span className="text-lime-brand">.</span>
+            </h2>
+            <p className="font-sans text-sm sm:text-base text-slate-400 max-w-xl">
+              A selection of software products, applied AI research and computational engineering projects.
+            </p>
+          </div>
 
-        {/* Immersive 3D Tilt Project Showcase List */}
-        <div className="space-y-24 sm:space-y-32">
-          {filteredProjects.map((project, index) => {
-            const isEven = index % 2 === 1;
-            const glow = getProjectGlowColor(project.id);
-            const headingGrad = getProjectHeadingGradient(project.id);
-            const badgeClass = getProjectBadgeClass(project.id);
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <ProjectFilters
+              categories={FILTER_CATEGORIES}
+              activeCategory={activeFilter}
+              onSelectCategory={(cat) => {
+                setHasFiltered(true);
+                setActiveFilter(cat);
+              }}
+            />
 
-            return (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.7 }}
-                className="group"
+            {!reducedMotion && (
+              <button
+                type="button"
+                aria-pressed={motionPaused}
+                onClick={() => setMotionPaused((p) => !p)}
+                className="projects-motion-toggle h-9 px-3.5 rounded-full border border-white/15 bg-transparent hover:border-white/35 text-slate-300 hover:text-white font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                title={motionPaused ? 'Resume decorative card motion' : 'Pause decorative card motion'}
               >
-                <Card3D glowColor={glow} depth={8}>
-                  <div className="rounded-3xl bg-dark-900/80 backdrop-blur-xl border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden">
-                    {/* Background Radial Glow */}
-                    <div
-                      className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-[130px] pointer-events-none opacity-20 transition-opacity group-hover:opacity-40"
-                      style={{ backgroundColor: project.accentColor }}
-                    />
-
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                      {/* Content Column */}
-                      <div
-                        className={`lg:col-span-6 space-y-6 ${
-                          isEven ? 'lg:order-2' : 'lg:order-1'
-                        }`}
-                      >
-                        {/* Top Meta Bar */}
-                        <div className="flex items-center justify-between font-mono text-xs">
-                          <div className="flex items-center gap-3">
-                            <span className="text-3xl font-editorial font-black text-white">
-                              {project.number}
-                            </span>
-                            <span className="h-4 w-px bg-white/20" />
-                            <span
-                              className={`px-3 py-1 rounded-full border text-xs font-semibold ${badgeClass}`}
-                            >
-                              {project.badge}
-                            </span>
-                          </div>
-                          <span className="text-slate-400 font-mono tracking-wider text-[11px]">
-                            {project.status}
-                          </span>
-                        </div>
-
-                        {/* Headline */}
-                        <div className="space-y-2">
-                          <h3
-                            className={`font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight transition-colors ${headingGrad}`}
-                          >
-                            {project.title}
-                          </h3>
-                          <p className="font-mono text-xs sm:text-sm text-cyan-300 font-medium">
-                            {project.subtitle}
-                          </p>
-                        </div>
-
-                        {/* Description */}
-                        <p className="text-slate-300 text-sm sm:text-base font-light leading-relaxed">
-                          {project.shortDescription}
-                        </p>
-
-                        {/* Architectural Highlights / Metrics */}
-                        {project.metricsOrHighlights && (
-                          <div className="grid grid-cols-2 gap-3 pt-1">
-                            {project.metricsOrHighlights.map((m, midx) => (
-                              <div
-                                key={midx}
-                                className="p-3 rounded-2xl bg-dark-950/80 border border-white/5 font-mono shadow-inner"
-                              >
-                                <span className="text-[10px] text-slate-400 block uppercase">
-                                  {m.label}
-                                </span>
-                                <span className="text-xs font-bold text-white mt-0.5 block">
-                                  {m.value}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                        {/* Swaran's Role & Contribution Preview */}
-                        <div className="p-3.5 rounded-2xl bg-dark-950/70 border border-white/5 space-y-2">
-                          <div className="flex items-center justify-between text-[11px] font-mono">
-                            <span className="text-cyan-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
-                              <span>Role & Core Contribution</span>
-                            </span>
-                            <span className="text-slate-400">Lead Engineer</span>
-                          </div>
-                          <ul className="space-y-1 text-xs text-slate-300">
-                            {project.swaranContribution.slice(0, 2).map((c, cidx) => (
-                              <li key={cidx} className="flex items-start gap-2">
-                                <span className="text-cyan-400 font-bold shrink-0">•</span>
-                                <span className="leading-snug">{c}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* Technology Stack Pills */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {project.technologies.slice(0, 6).map((tech, tidx) => (
-                            <span
-                              key={tidx}
-                              className="text-xs font-mono px-3 py-1 rounded-xl bg-dark-800 text-slate-200 border border-white/10"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                          {project.technologies.length > 6 && (
-                            <span className="text-xs font-mono px-2 py-1 text-slate-400">
-                              +{project.technologies.length - 6} more
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Interactive Actions */}
-                        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
-                          {/* Primary View Case Study Action */}
-                          <button
-                            onClick={() => openProject(project)}
-                            className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-lime-brand to-emerald-400 text-dark-950 font-bold text-xs font-mono hover:scale-105 transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(0,245,255,0.3)] cursor-pointer"
-                          >
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span>VIEW CASE STUDY</span>
-                          </button>
-
-                          {/* GitHub Repository Link */}
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-4 py-3.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-slate-200 border border-white/10 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer"
-                            >
-                              <Github className="w-4 h-4 text-cyan-400" />
-                              <span>Source Code</span>
-                            </a>
-                          )}
-
-                          {/* Live Demo or Blueprint Action */}
-                          {project.liveDemoUrl && (
-                            <button
-                              onClick={() => openProject(project)}
-                              className="px-4 py-3.5 rounded-xl bg-dark-950 hover:bg-dark-800 text-slate-300 border border-white/10 text-xs font-mono flex items-center gap-2 transition-colors cursor-pointer"
-                            >
-                              <ExternalLink className="w-4 h-4 text-emerald-400" />
-                              <span className="hidden sm:inline">Inspect Architecture</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Interactive Visual Mockup Column */}
-                      <div
-                        className={`lg:col-span-6 ${
-                          isEven ? 'lg:order-1' : 'lg:order-2'
-                        }`}
-                      >
-                        <div className="relative group/mockup">
-                          <div className="transition-transform duration-500 group-hover/mockup:scale-[1.02]">
-                            {renderMockup(project.id)}
-                          </div>
-                          <button
-                            onClick={() => openProject(project)}
-                            className="absolute top-4 right-4 p-2.5 rounded-xl bg-dark-900/90 backdrop-blur-md border border-white/15 text-slate-200 hover:text-cyan-300 hover:border-cyan-400 transition-all opacity-0 group-hover:opacity-100 flex items-center gap-1.5 text-xs font-mono shadow-xl cursor-pointer"
-                            title="Open Detailed Case Study"
-                          >
-                            <Maximize2 className="w-3.5 h-3.5" />
-                            <span>VIEW CASE STUDY</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </Card3D>
-              </motion.article>
-            );
-          })}
+                {motionPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
+                <span>{motionPaused ? 'Resume motion' : 'Pause motion'}</span>
+              </button>
+            )}
+          </div>
         </div>
+
+        {/* Ordered Cinematic Horizontal Showcase Cards */}
+        <motion.div
+          key={activeFilter}
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          className={`flex flex-col ${enableStickyStack ? 'gap-9 sm:gap-11 pb-10' : 'gap-7 sm:gap-9'}`}
+        >
+          {filteredProjects.map((project, index) => (
+            <CinematicProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              enableStickyStack={enableStickyStack}
+              motionPaused={motionPaused}
+              isFiltered={hasFiltered}
+              onViewCaseStudy={openCaseStudy}
+              onExpandPreview={openPreview}
+            />
+          ))}
+        </motion.div>
+
+        {filteredProjects.length === 0 && (
+          <p className="py-12 text-center font-mono text-sm text-slate-400">
+            No projects match the selected category.
+          </p>
+        )}
       </div>
 
-      {/* Global Interactive Project Case Study Reader */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={closeProject}
-        onNavigateProject={navigateProject}
-      />
+      {/* Lazy-loaded Full-Screen Visual Preview Modal */}
+      {previewProject && (
+        <Suspense fallback={null}>
+          <ProjectPreviewModal
+            project={previewProject}
+            totalProjects={portfolioData.projects.length}
+            currentIndex={Math.max(
+              0,
+              portfolioData.projects.findIndex((p) => p.id === previewProject.id)
+            )}
+            onClose={closePreview}
+            onNavigateProject={navigatePreview}
+            onOpenCaseStudy={(proj) => openCaseStudy(proj)}
+          />
+        </Suspense>
+      )}
+
+      {/* Lazy-loaded Existing Case Study Modal */}
+      {selectedProject && (
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            totalProjects={portfolioData.projects.length}
+            onClose={closeCaseStudy}
+            onNavigateProject={navigateProject}
+            onOpenResearch={onOpenResearch}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

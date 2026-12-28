@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "validate:content": "node scripts/validate-content.mjs",
+    "build": "npm run validate:content && tsc && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "@types/three": "^0.187.0",
-    "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "framer-motion": "^11.18.2",
     "gsap": "^3.15.1",
@@ -21,7 +21,6 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.10.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

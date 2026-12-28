@@ -1,0 +1,16 @@
+{
+  "name": "Swaran Gunda — AI/ML & Full-Stack Portfolio",
+  "short_name": "Swaran Gunda",
+  "description": "Personal portfolio of Swaran Gunda, Computer Science undergraduate at KMIT specializing in applied AI, explainable ML, and full-stack engineering.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "icons": [
+    {
+      "src": "/swaran-transparent.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

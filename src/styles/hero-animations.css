@@ -1,48 +1,47 @@
 /* ========================================================
    CINEMATIC HERO ANIMATION STYLES
-   Custom lighting sweeps, red halo, orbital rings & glows
+   Positioned via wrapper; animated via transform/opacity only
 ======================================================== */
 
-/* Crimson Red Ambient Backlight Halo */
+/* Softened Crimson Ambient Backlight Halo (subtle separation, zero transform conflict) */
 .portrait-red-halo {
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(245, 25, 35, 1) 0%,
-    rgba(235, 20, 30, 0.95) 25%,
-    rgba(205, 15, 25, 0.75) 45%,
-    rgba(150, 8, 18, 0.42) 65%,
-    rgba(80, 2, 8, 0.15) 82%,
-    transparent 94%
+    rgba(205, 34, 44, 0.44) 0%,
+    rgba(180, 24, 34, 0.32) 30%,
+    rgba(128, 14, 24, 0.18) 55%,
+    rgba(68, 4, 12, 0.06) 76%,
+    transparent 92%
   );
-  filter: blur(44px);
+  filter: blur(48px);
   will-change: transform, opacity;
-  animation: halo-pulse 5s ease-in-out infinite alternate;
+  animation: halo-pulse 7s ease-in-out infinite alternate;
 }
 
 @keyframes halo-pulse {
   0% {
     transform: scale(0.97);
-    opacity: 0.88;
+    opacity: 0.78;
   }
   100% {
     transform: scale(1.03);
-    opacity: 1;
+    opacity: 0.92;
   }
 }
 
-/* Subtle lighting sweep across portrait */
+/* Subtle specular sweep across portrait */
 .lighting-sweep {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     105deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 65%
+    transparent 38%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 62%
   );
   background-size: 200% 100%;
   pointer-events: none;
-  animation: sweep 8s ease-in-out infinite;
+  animation: sweep 9s ease-in-out infinite;
 }
 
 @keyframes sweep {
@@ -56,11 +55,11 @@
 
 /* Orbital Rings rotation */
 .animate-spin-slow {
-  animation: spin-clockwise 45s linear infinite;
+  animation: spin-clockwise 48s linear infinite;
 }
 
 .animate-spin-reverse-slow {
-  animation: spin-counterclockwise 60s linear infinite;
+  animation: spin-counterclockwise 64s linear infinite;
 }
 
 @keyframes spin-clockwise {
@@ -81,21 +80,13 @@
   }
 }
 
-/* Floating Technology Badges Subtle Independent Motions */
+/* Floating Badges (2 clean badges only) */
 .badge-float-1 {
-  animation: float-badge-1 6s ease-in-out infinite;
+  animation: float-badge-1 6.5s ease-in-out infinite;
 }
 
 .badge-float-2 {
   animation: float-badge-2 7.5s ease-in-out infinite;
-}
-
-.badge-float-3 {
-  animation: float-badge-3 6.8s ease-in-out infinite;
-}
-
-.badge-float-4 {
-  animation: float-badge-4 8.2s ease-in-out infinite;
 }
 
 @keyframes float-badge-1 {
@@ -109,15 +100,6 @@
 
 @keyframes float-badge-2 {
   0%, 100% {
-    transform: translate(0px, 0px);
-  }
-  50% {
-    transform: translate(3px, -3px);
-  }
-}
-
-@keyframes float-badge-3 {
-  0%, 100% {
     transform: translateY(0px);
   }
   50% {
@@ -125,35 +107,48 @@
   }
 }
 
-@keyframes float-badge-4 {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-3.5px);
-  }
-}
-
-/* Glow helpers for electric lime and cyan typography */
+/* Subtle accent text glow (reduced ~40% for crisp readability) */
 .text-glow-lime {
-  text-shadow: 0 0 25px rgba(216, 255, 88, 0.45);
+  text-shadow: 0 0 14px rgba(216, 255, 88, 0.18);
 }
 
-.text-glow-cyan {
-  text-shadow: 0 0 25px rgba(54, 217, 245, 0.45);
+/* Localized scrim softening WebGL wave behind left hero text */
+.hero-text-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 16, 0.82) 0%,
+    rgba(8, 11, 16, 0.62) 55%,
+    rgba(8, 11, 16, 0) 100%
+  );
+}
+
+html.light .hero-text-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(247, 249, 252, 0.88) 0%,
+    rgba(247, 249, 252, 0.65) 55%,
+    rgba(247, 249, 252, 0) 100%
+  );
 }
 
 /* Subtle Mouse Spotlight Overlay */
-.mouse-spotlight,
 .hero-mouse-spotlight {
   pointer-events: none;
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    650px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(54, 217, 245, 0.05),
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(54, 217, 245, 0.045),
     rgba(53, 230, 176, 0.02) 40%,
     transparent 75%
   );
   z-index: 1;
+}
+
+html.light .hero-mouse-spotlight {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(3, 105, 161, 0.05),
+    transparent 65%
+  );
 }

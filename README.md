@@ -1,92 +1,61 @@
-# Swaran Gunda — Personal Portfolio & Engineering Showcase
+# Swaran Gunda — Personal Portfolio
 
-> **Award-Winning Personal Brand Portfolio Website**  
-> Designed and architected for **Swaran Gunda** — AI/ML Engineer, Full-Stack Developer, and Computer Science undergraduate at Keshav Memorial Institute of Technology (KMIT, 8.7 CGPA).
+Personal portfolio showcasing my work in multimodal machine learning, explainable AI, software engineering and computational research.
 
----
+> Live Portfolio URL: *Add your deployed URL here once published (Vercel / Netlify / Cloudflare Pages).*
 
-## 🌟 Visual Philosophy & Mandatory Design System
+## Key Features
 
-This website reflects the aesthetic caliber of an international digital design studio, engineered with strict color hierarchy and spatial depth:
-- **Midnight Background**: `#080B10`
-- **Deep Slate Surfaces**: `#101820`
-- **Elevated Interactive Surfaces**: `#16242B`
-- **Accents**: Emerald (`#35E6B0`), Cyan (`#36D9F5`), Electric Lime (`#D8FF58`), and Soft Violet (`#A78BFA`)
-- **Primary & Secondary Typography**: `#F4F7F8` on `#8A99A6` for WCAG AAA contrast
-- **Interactive Physics & Engineering Depth**:
-  - 3D Interactive Creator Showcase with dynamic specular glare and floating telemetry badges
-  - Interactive **Architecture Pipeline Diagram** with sequential stage inspection
-  - Deep-dive **Engineering Case Studies (Sections A through M)** with hash-based deep linking
-  - **Command Palette** (`Cmd+K` / `Ctrl+K`) for lightning-fast search & section jumping
-  - Interactive **Skill Ecosystem Explorer** with live search and category filtering
-  - Interactive **Resume Viewer** with 1-click text copy, printing, and file download
-  - Verified **Achievements & Timeline** without inflated claims or fabricated metrics
+- **Hero & Navigation:** Compact dark-mode hero (with optional light theme), SG identity, availability configurable for campus (`campus`) or remote (`remote`) internships, and a lazy-loaded Three.js WebGL particle wave with non-WebGL and reduced-motion fallbacks.
+- **Selected Work & Case Studies:** Featured cards for `TeleMed-M3` (with verified live demo link), `SVH 360` (`TypeScript`, `Supabase`, `PostgreSQL`), and `SAMVAAD` (`React`, `Node.js`, `Socket.IO`, `PostgreSQL`, `Redis`, `Docker`), plus secondary cards for `SRDC` and `LUMOVITA V3`. Every card preview includes an explicit disclosure badge (`IllustrativePreviewBadge`).
+- **Research & Manuscripts:** Highlights two submitted manuscripts — `TeleMed-M3` (*SN Computer Science*, `Submitted · Editor Assigned`, November 2026) and `LUMOVITA` (*Health and Technology*, `Submitted · With Editor`, December 2026) — with interactive 5-tab detail modals and compact research interests separated cleanly from submitted work.
+- **Evidence-Based Skills:** Six compact skill groups mapped directly to verified projects, this portfolio, or coursework — with zero arbitrary percentage bars.
+- **Experience & Milestones + About Me:** Chronological timeline with `Show More` progressive disclosure and concise personal background.
+- **Resume PDF & Contact Fallback:** Inline PDF preview, direct PDF download, open-in-tab, print, and accessible HTML view. Contact form supports `VITE_CONTACT_ENDPOINT` with validation, honeypot spam protection, and honest direct-email fallback when unconfigured.
+- **Command Palette:** `Ctrl+K` / `Cmd+K` search across sections, projects, skills, and quick actions with arrow/Enter/Escape navigation and focus restoration.
 
----
+## Tech Stack
 
-## 🚀 Featured Projects
+- React 18, TypeScript, Vite 6, Tailwind CSS 3
+- Framer Motion, GSAP (ScrollTrigger), Three.js, Lucide React
 
-1. **Generative AI Assisted Telemedicine Platform for Personalized Gut Microbiome Analysis**
-   - Multi-modal pipeline integrating gut microbiome 16S rRNA OTU abundance, continuous wearable telemetry (HRV, sleep), and clinical EHR lab panels.
-   - Ensemble modeling (XGBoost, Random Forest, LightGBM) with granular SHAP feature attribution and domain-adapted LLM clinical report generation.
-2. **SRDC: Semantics-Based Ransomware Detection and Classification**
-   - NLP & transformer-assisted binary analysis fine-tuning GPT-2 on disassembled opcode sequences and API call graphs for zero-day ransomware classification.
-3. **SAMVAAD: Modern Social Networking Platform**
-   - High-throughput full-stack web application leveraging React.js, Vite, Tailwind CSS, Node.js/Express, and PostgreSQL with optimistic client updates.
-4. **LUMOVITA: Solar-Powered Wound Healing Device**
-   - Medical innovation combining off-grid solar energy harvesting with calibrated dual-spectrum photobiomodulation therapy (660nm red & 850nm near-infrared).
+## Quick Start
 
----
-
-## ⚙️ Quick Start
-
-### 1. Installation
 ```bash
-npm install
+npm install               # Install dependencies
+npm run dev               # Start local dev server (http://127.0.0.1:5173/)
+npm run validate:content  # Run automated content & evidence validation
+npm run build             # Validate content, type-check (tsc), and build dist/
+npm run preview           # Preview production build locally
 ```
 
-### 2. Local Development Server
-```bash
-npm run dev
-```
-Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) in your browser.
+## Environment Variables
 
-### 3. Production Build
-```bash
-npm run build
-```
-Creates an optimized, tree-shaken static bundle in the `/dist` directory.
+Copy `.env.example` to `.env.local` (never put private secrets in `VITE_` variables):
 
-### 4. Production Preview
-```bash
-npm run preview
+```env
+VITE_SITE_URL=
+VITE_CONTACT_ENDPOINT=
+VITE_CONTACT_ENABLED=false
+VITE_RESUME_ENABLED=true
+VITE_LIGHT_THEME_ENABLED=true
+VITE_AVAILABILITY_MODE=campus
 ```
 
----
+## Deployment
 
-## ✏️ How to Customize Your Content (Single Source of Truth)
+Preconfigured for **Vercel** (`vercel.json`) and **Netlify** (`netlify.toml`) with SPA rewrites and standard HTTP security headers. Build command: `npm run build`, output directory: `dist`.
 
-All portfolio data—including personal information, social links, resume content, project architectures, skills, timeline milestones, and research focus areas—is centralized in:
+## Content Configuration
 
-📂 `src/data/portfolioData.ts`
+All portfolio content lives in `src/data/portfolioData.ts` and is checked by `scripts/validate-content.mjs`. Replace `public/resume/Swaran_Gunda_Resume.pdf` when updating the downloadable resume.
 
-To update your email, GitHub link, LinkedIn, or add future certifications, simply edit this file without touching any UI code!
+## Screenshots
 
----
+*Desktop hero screenshots captured locally during V2.1/V2.2 verification; mobile DevTools and Light Mode screenshots should be captured and added under `docs/screenshots/` before sharing externally.*
 
-## 🛠️ Tech Stack
+## Contact
 
-- **Framework**: React 18 with TypeScript
-- **Bundler**: Vite 6
-- **Styling**: Tailwind CSS 3
-- **Motion & Interactions**: Framer Motion
-- **Icons**: Lucide React
-- **Micro-Interactions**: Canvas Confetti, HTML5 Dynamic Canvas
-
----
-
-## 📄 License & Attribution
-
-Designed & Developed for **Swaran Gunda**  
-Keshav Memorial Institute of Technology (KMIT), Hyderabad  
-Email: `swarangunda023@gmail.com` | GitHub: `https://github.com/SWARANGUNDA`
+- **Email:** swarangunda023@gmail.com
+- **GitHub:** [github.com/SWARANGUNDA](https://github.com/SWARANGUNDA)
+- **LinkedIn:** [linkedin.com/in/swarangunda023](https://www.linkedin.com/in/swarangunda023/)

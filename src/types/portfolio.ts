@@ -8,165 +8,325 @@ export interface ProjectDecision {
   rationale: string;
 }
 
+export type ArchitectureNodeStatus =
+  | 'Implemented'
+  | 'Software Implementation'
+  | 'Simulated'
+  | 'Research Prototype'
+  | 'Experimental'
+  | 'In Development'
+  | 'Planned';
+
 export interface ArchitectureNode {
   step: string;
   name: string;
   role: string;
   details: string;
   tech: string[];
-  status: 'Implemented' | 'Architecture Blueprint' | 'Experimental Model';
+  status: ArchitectureNodeStatus;
+}
+
+export type ProjectStatus =
+  | 'Completed'
+  | 'In Development'
+  | 'Research Prototype'
+  | 'Computational Research · Virtual Prototype'
+  | 'Simulation'
+  | 'Experimental'
+  | 'Private';
+
+export type ProjectCategory =
+  | 'AI / Healthcare'
+  | 'Full-Stack Product'
+  | 'Full-Stack Web'
+  | 'Cybersecurity / NLP'
+  | 'Computational Simulation';
+
+export type ProjectFilterCategory =
+  | 'All'
+  | 'AI / ML'
+  | 'Full-Stack'
+  | 'Research'
+  | 'Engineering';
+
+export type ProjectVisualType =
+  | 'telemed'
+  | 'svh360'
+  | 'samvaad'
+  | 'lumovita'
+  | 'srdc';
+
+export type ProjectVisualKind =
+  | 'screenshot'
+  | 'illustration'
+  | 'conceptual-render'
+  | 'simulation'
+  | 'interactive';
+
+export interface ProjectPreviewImage {
+  src: string;
+  alt: string;
+  caption?: string;
+  disclosureLabel: string;
+}
+
+export interface ProjectVisualConfig {
+  type: ProjectVisualType;
+  accent: string;
+  secondaryAccent: string;
+  glow: string;
+  asset?: string;
+  fallbackAsset?: string;
+  visualLabel?: string;
+  visualKind: ProjectVisualKind;
+  previewImages?: ProjectPreviewImage[];
+  primaryTechnologies: string[];
+  enableParallax?: boolean;
+  enableAnimation?: boolean;
+}
+
+export interface ProjectVersionNote {
+  version: string;
+  summary: string;
 }
 
 export interface Project {
   id: string;
+  slug: string;
   number: string;
   title: string;
+  shortTitle: string;
   subtitle: string;
-  category: 'AI / Healthcare' | 'Cybersecurity / NLP' | 'Full-Stack Web' | 'Hardware & MedTech';
+  cardCategory: string;
+  cardDescription: string;
+  cardStatus: string;
+  filterCategories: Exclude<ProjectFilterCategory, 'All'>[];
+  visual: ProjectVisualConfig;
+  category: ProjectCategory;
   badge: string;
+  role: string;
+  featured: boolean;
   shortDescription: string;
-  // A. Project Overview
   overview: string;
-  // B. Problem Statement
   problemStatement: string;
-  // C. Motivation
+  targetAudience: string;
   motivation: string;
-  // D. Proposed Solution
   proposedSolution: string;
-  // E. System Architecture
+  versionHistory?: ProjectVersionNote[];
   architecture: {
     overview: string;
     layers: { name: string; description: string; tech: string[] }[];
     pipelineNodes?: ArchitectureNode[];
   };
-  // F. Technology Stack
   technologies: string[];
-  // G. Core Features
   keyFeatures: string[];
-  // H. My Implementation and Contribution
   swaranContribution: string[];
-  // I. Technical Challenges & J. Solutions and Engineering Decisions
-  technicalChallenges?: ProjectChallenge[];
-  engineeringDecisions?: ProjectDecision[];
-  // Distinction of implementation status
-  implementationNotes?: {
+  technicalChallenges: ProjectChallenge[];
+  engineeringDecisions: ProjectDecision[];
+  implementationNotes: {
     implemented: string[];
-    proposed: string[];
+    inProgress?: string[];
+    planned?: string[];
   };
-  // K. Demonstration & Illustrative Data Notice
+  evaluationSummary?: {
+    metrics: { label: string; value: string; note?: string }[];
+    methodology: string;
+    limitations: string[];
+  };
   demoNotice?: string;
+  mockupIsIllustrative?: boolean;
   previewImage?: string;
-  // L. Future Improvements
+  previewImageAlt?: string;
   futureImprovements: string[];
-  // M. GitHub and Live Demo
-  githubUrl: string;
-  githubStatus?: string;
-  liveDemoUrl?: string;
-  liveDemoStatus?: string;
-  status: 'Completed' | 'Active Research' | 'Prototype Developed';
+  repositoryUrl?: string;
+  repositoryStatus: string;
+  demoUrl?: string;
+  demoStatus?: string;
+  researchId?: string;
+  developmentPeriod: string;
+  status: ProjectStatus;
   accentColor: string;
-  metricsOrHighlights?: { label: string; value: string }[];
+  metricsOrHighlights: { label: string; value: string }[];
 }
 
-export interface SkillCategory {
+export type SkillEvidenceLabel =
+  | 'Applied in Projects'
+  | 'Research Experience'
+  | 'Academic Experience'
+  | 'Currently Learning';
+
+export interface SkillItem {
+  name: string;
+  evidence: SkillEvidenceLabel;
+  projectIds: string[];
+  includePortfolio?: boolean;
+}
+
+export interface SkillGroup {
+  id: string;
+  number: string;
   category: string;
-  iconName: string;
   description: string;
-  skills: {
-    name: string;
-    focus: string;
-    level?: 'Foundational' | 'Advanced' | 'Core Expertise';
-    highlight?: boolean;
-  }[];
+  skills: SkillItem[];
 }
 
-export interface TimelineItem {
+export type MilestoneType =
+  | 'Education'
+  | 'Research'
+  | 'Product Development'
+  | 'Award'
+  | 'Certification';
+
+export interface MilestoneItem {
   id: string;
   period: string;
-  type: 'Education' | 'Research' | 'Hackathon / SIH' | 'Development' | 'Milestone';
+  type: MilestoneType;
   title: string;
   organization: string;
   location: string;
   description: string;
+  contribution?: string;
   tags: string[];
-  highlights?: string[];
   isCurrent?: boolean;
+  isPrimary?: boolean;
+  linkUrl?: string;
+  linkLabel?: string;
 }
 
-export interface AchievementItem {
-  id: string;
-  category: 'Academic' | 'Hackathon & Competitions' | 'Technical Milestone' | 'Certification';
-  title: string;
-  organization: string;
-  dateOrPeriod: string;
+export type EditorialStatus =
+  | 'In Preparation'
+  | 'Submitted'
+  | 'Editor Assigned'
+  | 'With Editor'
+  | 'Under Review'
+  | 'Revision Requested'
+  | 'Accepted'
+  | 'Published'
+  | 'Withdrawn';
+
+export interface ManuscriptArchitectureStep {
+  step: string;
+  label: string;
   detail: string;
-  verifiedStatus: 'Verified Record' | 'Official Academic' | 'Continuous Learning';
-  tag: string;
-  placeholderNotice?: string;
 }
 
-export interface ResearchFocus {
+export interface ManuscriptResultRow {
+  label: string;
+  metric: string;
+  value: string;
+  context: string;
+}
+
+export interface Manuscript {
+  id: string;
+  projectId: string;
+  shortTitle: string;
+  fullTitle: string;
+  cardCategory: string;
+  accentTheme: 'emerald-cyan' | 'violet-amber';
+  journal: string;
+  submissionDate: string;
+  submissionMonthYear: string;
+  statusDate: string;
+  editorialStatus: EditorialStatus;
+  publicStatus: string;
+  primaryDomainGroup: string;
+  researchDomain: string[];
+  researchProblem: string;
+  researchQuestion: string;
+  cardSummary: string;
+  abstractSummary: string;
+  methodology: string[];
+  contributions: string[];
+  individualContribution: string;
+  architecture: ManuscriptArchitectureStep[];
+  verifiedResults: ManuscriptResultRow[];
+  evaluationMethodology: string;
+  limitations: string[];
+  disclosureNote: string;
+  technologies: string[];
+  repositoryUrl?: string;
+  preprintUrl?: string;
+  publicationUrl?: string;
+  doi?: string;
+  authors: string;
+  institution: string;
+  previewImage?: string;
+  previewImageAlt?: string;
+  featured: boolean;
+}
+
+export interface ResearchInterest {
   id: string;
   title: string;
   domain: string;
   summary: string;
-  keyQuestions: string[];
-  associatedProject?: string;
-  status: 'Active Exploration' | 'Applied Architecture' | 'Literature Review & Prototyping';
   methods: string[];
+  relatedProjectId?: string;
+}
+
+export interface SiteConfig {
+  siteUrl: string;
+  contactEndpoint: string;
+  contactEnabled: boolean;
+  resumeEnabled: boolean;
+  resumePdfUrl: string;
+  lightThemeEnabled: boolean;
 }
 
 export interface PortfolioConfig {
+  site: SiteConfig;
   personal: {
     name: string;
     initials: string;
-    avatarUrl?: string;
-    titles: string[];
-    tagline: string;
-    heroHeadline: string;
+    avatarUrl: string;
+    eyebrow: string;
+    heroHeadlineLine1: string;
+    heroHeadlineLine2: string;
     heroSubheadline: string;
+    heroInterests: string[];
     availability: {
-      status: string;
       isAvailable: boolean;
+      status: string;
+      remoteStatus: string;
       detail: string;
     };
-    bio: {
-      lead: string;
-      paragraphs: string[];
-      values: { title: string; desc: string }[];
+    aboutParagraphs: string[];
+    beyondCode: {
+      title: string;
+      items: { title: string; description: string; icon: string }[];
     };
     education: {
       degree: string;
       field: string;
       institution: string;
       institutionShort: string;
+      cohort?: string;
       location: string;
       cgpa: string;
       cgpaScale: string;
       period: string;
+      expectedGraduation: string;
+      previousEducation: {
+        level: string;
+        institution: string;
+        period: string;
+        score: string;
+        location: string;
+      };
     };
     contact: {
       email: string;
       github: string;
-      linkedinPlaceholder: string;
+      linkedin: string;
       location: string;
       timezone: string;
     };
   };
   navigation: { label: string; href: string }[];
   projects: Project[];
-  skillCategories: SkillCategory[];
-  timeline: TimelineItem[];
-  achievements: AchievementItem[];
-  researchAreas: ResearchFocus[];
-  personality: {
-    headline: string;
-    quote: string;
-    pillars: {
-      title: string;
-      description: string;
-      icon: string;
-    }[];
-  };
+  skillGroups: SkillGroup[];
+  milestones: MilestoneItem[];
+  manuscripts: Manuscript[];
+  researchInterests: ResearchInterest[];
 }
-

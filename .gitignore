@@ -13,6 +13,11 @@ dist
 dist-ssr
 *.local
 
+# Environment files
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -24,6 +29,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Temporary test media
+# Temporary test media & private documents
 sample.mp4
-
+swaran-college-id.jpg
+Swaran_Gunda_Resume.docx
+Swaran_Gunda_Resume.pdf
+new.txt

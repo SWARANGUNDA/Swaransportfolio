@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArchitectureNode } from '../../types/portfolio';
-import { ArrowRight, ArrowDown, CheckCircle2, ShieldCheck, Cpu, Database, Activity, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Cpu, FlaskConical, Clock, Layers, Activity } from 'lucide-react';
+import { ArchitectureNode, ArchitectureNodeStatus } from '../../types/portfolio';
 
 interface ArchitectureDiagramProps {
   nodes?: ArchitectureNode[];
@@ -9,9 +9,50 @@ interface ArchitectureDiagramProps {
   projectNumber: string;
 }
 
+const STATUS_META: Record<
+  ArchitectureNodeStatus,
+  { badge: string; short: string; icon: React.ComponentType<{ className?: string }> }
+> = {
+  Implemented: {
+    badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+    short: 'Implemented',
+    icon: CheckCircle2,
+  },
+  'Software Implementation': {
+    badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+    short: 'Software',
+    icon: Cpu,
+  },
+  Simulated: {
+    badge: 'bg-lime-brand/15 text-lime-brand border-lime-brand/30',
+    short: 'Simulated',
+    icon: Activity,
+  },
+  'Research Prototype': {
+    badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+    short: 'Research',
+    icon: FlaskConical,
+  },
+  Experimental: {
+    badge: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    short: 'Experimental',
+    icon: FlaskConical,
+  },
+  'In Development': {
+    badge: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+    short: 'In Dev',
+    icon: Layers,
+  },
+  Planned: {
+    badge: 'bg-white/10 text-slate-300 border-white/20',
+    short: 'Planned',
+    icon: Clock,
+  },
+};
+
 export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
   nodes,
-  accentColor = '#10b981',
+  accentColor = '#35E6B0',
   projectNumber,
 }) => {
   const [selectedNodeIndex, setSelectedNodeIndex] = useState<number>(0);
@@ -19,79 +60,72 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
   if (!nodes || nodes.length === 0) return null;
 
   const activeNode = nodes[selectedNodeIndex] || nodes[0];
+  const activeMeta = STATUS_META[activeNode.status] ?? STATUS_META.Planned;
+  const ActiveIcon = activeMeta.icon;
+
+  // Summarize actual counts per distinct status
+  const statusCounts = nodes.reduce<Record<string, number>>((acc, n) => {
+    acc[n.status] = (acc[n.status] || 0) + 1;
+    return acc;
+  }, {});
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-dark-950/90 tech-grid p-5 sm:p-6 space-y-6 relative overflow-hidden">
-      {/* Header bar */}
+    <div className="rounded-2xl border border-white/10 bg-dark-950/90 tech-grid p-5 sm:p-6 space-y-5 relative overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2">
-          <div
-            className="w-2.5 h-2.5 rounded-full animate-ping"
-            style={{ backgroundColor: accentColor }}
-          />
-          <span className="font-mono text-xs uppercase tracking-wider text-slate-300 font-bold">
-            Interactive Architecture Pipeline // Project {projectNumber}
-          </span>
-        </div>
-        <div className="flex items-center gap-2 text-[11px] font-mono">
-          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-            {nodes.filter((n) => n.status === 'Implemented').length} Implemented
-          </span>
-          {nodes.filter((n) => n.status !== 'Implemented').length > 0 && (
-            <span className="px-2.5 py-0.5 rounded-full bg-lime-brand/10 text-lime-brand border border-lime-brand/30">
-              {nodes.filter((n) => n.status !== 'Implemented').length} Blueprint
-            </span>
-          )}
+        <span className="font-mono text-xs uppercase tracking-wider text-slate-200 font-bold">
+          Architecture Pipeline — Project {projectNumber}
+        </span>
+
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+          {Object.entries(statusCounts).map(([status, count]) => {
+            const meta = STATUS_META[status as ArchitectureNodeStatus] ?? STATUS_META.Planned;
+            return (
+              <span
+                key={status}
+                className={`px-2.5 py-0.5 rounded-full border ${meta.badge}`}
+              >
+                {count} {status}
+              </span>
+            );
+          })}
         </div>
       </div>
 
-      {/* Interactive Node Conduit (Horizontal scroll on desktop, vertical on mobile) */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3 relative">
+      {/* Interactive Nodes */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 relative">
         {nodes.map((node, index) => {
           const isSelected = selectedNodeIndex === index;
-          const isImplemented = node.status === 'Implemented';
+          const meta = STATUS_META[node.status] ?? STATUS_META.Planned;
 
           return (
-            <div key={index} className="flex flex-col relative group">
+            <div key={node.step + node.name} className="flex flex-col relative">
               <button
                 type="button"
                 onClick={() => setSelectedNodeIndex(index)}
                 className={`p-3.5 rounded-xl text-left transition-all h-full flex flex-col justify-between border cursor-pointer ${
                   isSelected
-                    ? 'bg-dark-900 border-white/40 shadow-[0_0_20px_rgba(255,255,255,0.1)] ring-1 ring-white/20'
+                    ? 'bg-dark-900 border-white/40 ring-1 ring-white/15'
                     : 'bg-dark-900/60 border-white/10 hover:border-white/25 hover:bg-dark-900/90'
                 }`}
-                style={
-                  isSelected
-                    ? { borderColor: accentColor, boxShadow: `0 0 20px ${accentColor}33` }
-                    : {}
-                }
+                style={isSelected ? { borderColor: accentColor } : undefined}
               >
                 <div>
-                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
-                    <span className="font-bold text-white">STAGE {node.step}</span>
-                    <span
-                      className={`px-1.5 py-0.5 rounded text-[9px] ${
-                        isImplemented
-                          ? 'bg-emerald-500/15 text-emerald-400'
-                          : 'bg-amber-500/15 text-amber-400'
-                      }`}
-                    >
-                      {isImplemented ? 'READY' : 'PLAN'}
+                  <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-slate-400 mb-1.5">
+                    <span className="font-bold text-white">STEP {node.step}</span>
+                    <span className={`px-1.5 py-0.5 rounded border text-[9px] ${meta.badge}`}>
+                      {meta.short}
                     </span>
                   </div>
-                  <h4 className="font-semibold text-white text-xs leading-snug line-clamp-2">
+                  <h4 className="font-semibold text-white text-xs leading-snug">
                     {node.name}
                   </h4>
-                  <p className="text-[10px] text-slate-400 line-clamp-1 mt-1 font-mono">
-                    {node.role}
-                  </p>
+                  <p className="text-[10px] text-slate-400 mt-1 font-mono">{node.role}</p>
                 </div>
 
                 <div className="flex flex-wrap gap-1 mt-2.5 pt-2 border-t border-white/5">
-                  {node.tech.slice(0, 2).map((t, tidx) => (
+                  {node.tech.slice(0, 2).map((t) => (
                     <span
-                      key={tidx}
+                      key={t}
                       className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-dark-950 text-slate-300 border border-white/5"
                     >
                       {t}
@@ -100,9 +134,8 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
                 </div>
               </button>
 
-              {/* Connecting arrow for desktop */}
               {index < nodes.length - 1 && (
-                <div className="hidden md:flex absolute -right-2 top-1/2 -translate-y-1/2 z-10 pointer-events-none text-slate-600">
+                <div className="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 z-10 pointer-events-none text-slate-600">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               )}
@@ -111,12 +144,12 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
         })}
       </div>
 
-      {/* Selected Node Detailed Inspection Deck */}
+      {/* Selected Node Details */}
       <motion.div
         key={selectedNodeIndex}
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: 0.18 }}
         className="p-4 sm:p-5 rounded-xl bg-dark-900/90 border border-white/15 space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -125,41 +158,35 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
               className="text-xs font-mono font-bold px-2 py-0.5 rounded"
               style={{ backgroundColor: `${accentColor}22`, color: accentColor }}
             >
-              STAGE {activeNode.step} INSPECTION
+              STEP {activeNode.step}
             </span>
             <span className="font-editorial text-sm sm:text-base font-bold text-white">
               {activeNode.name}
             </span>
           </div>
           <span
-            className={`text-xs font-mono font-medium px-2.5 py-1 rounded-full ${
-              activeNode.status === 'Implemented'
-                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-            }`}
+            className={`inline-flex items-center gap-1.5 text-xs font-mono font-medium px-2.5 py-1 rounded-full border ${activeMeta.badge}`}
           >
-            ● {activeNode.status}
+            <ActiveIcon className="w-3.5 h-3.5" />
+            <span>{activeNode.status}</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div className="md:col-span-8 space-y-1.5 text-xs text-slate-300 leading-relaxed font-light">
-            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block font-semibold">
-              Functional Sub-System Role:
-            </span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div className="md:col-span-8 space-y-1 text-xs text-slate-300 leading-relaxed">
             <p className="text-white font-medium">{activeNode.role}</p>
-            <p className="text-slate-300 text-xs pt-1">{activeNode.details}</p>
+            <p>{activeNode.details}</p>
           </div>
 
           <div className="md:col-span-4 bg-dark-950 p-3 rounded-lg border border-white/10 space-y-1.5">
             <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block font-semibold">
-              Technologies & Tooling:
+              Technologies
             </span>
             <div className="flex flex-wrap gap-1">
-              {activeNode.tech.map((t, idx) => (
+              {activeNode.tech.map((t) => (
                 <span
-                  key={idx}
-                  className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-cyan-300"
+                  key={t}
+                  className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] font-mono text-cyan-400"
                 >
                   {t}
                 </span>
@@ -171,4 +198,3 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
     </div>
   );
 };
-

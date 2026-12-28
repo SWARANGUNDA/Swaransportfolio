@@ -1,67 +1,49 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { HeroPortrait } from './HeroPortrait';
 import { HeroActions } from './HeroActions';
-import { DigitalWave } from './DigitalWave';
-import { ParticleNetwork } from './ParticleNetwork';
+import { ErrorBoundary } from '../common/ErrorBoundary';
 import { heroContainerVariants } from '../../animations/heroVariants';
 import { initHeroScrollChoreography } from '../../animations/scrollAnimations';
-import { isTouchDevice } from '../../animations/animationUtils';
+import { isTouchDevice, prefersReducedMotion } from '../../animations/animationUtils';
+
+const DigitalWave = lazy(() =>
+  import('./DigitalWave').then((m) => ({ default: m.DigitalWave }))
+);
 
 interface HeroSectionProps {
-  onOpenResume?: () => void;
+  onOpenResume: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [mountWave, setMountWave] = useState(false);
 
-  // Handle global mouse movement for spotlight & 3D wave interaction
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setMountWave(true));
+    const cleanupScroll = initHeroScrollChoreography();
+    return () => {
+      window.cancelAnimationFrame(id);
+      cleanupScroll?.();
+    };
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (isTouchDevice() || !sectionRef.current) return;
+    if (isTouchDevice() || prefersReducedMotion() || !sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
 
-    // Normalized coordinates (-1 to 1) for WebGL
-    setMousePos({
-      x: (x - 0.5) * 2,
-      y: (y - 0.5) * 2,
-    });
-
-    // Update CSS variables for mouse spotlight
+    setMousePos({ x: (x - 0.5) * 2, y: (y - 0.5) * 2 });
     sectionRef.current.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
     sectionRef.current.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
   };
 
-  // Wire GSAP ScrollTrigger choreography on mount
-  useEffect(() => {
-    const cleanup = initHeroScrollChoreography();
-    return () => {
-      cleanup?.();
-    };
-  }, []);
-
-  const handleExploreWork = () => {
-    const el = document.querySelector('#projects');
+  const scrollToSection = (selector: string) => {
+    const el = document.querySelector(selector);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleConnect = () => {
-    const el = document.querySelector('#contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleOpenResumeModal = () => {
-    if (onOpenResume) {
-      onOpenResume();
-    } else {
-      const resumeBtn = document.querySelector('[data-resume-trigger]') as HTMLButtonElement;
-      if (resumeBtn) resumeBtn.click();
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -70,44 +52,47 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenResume }) => {
       id="hero"
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full bg-midnight overflow-x-clip flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32 pb-4 select-none"
+      className="relative min-h-[100svh] w-full bg-midnight overflow-x-clip flex flex-col justify-center pt-20 sm:pt-24 pb-8 sm:pb-10"
     >
-      {/* LAYER 0: Atmospheric Ambient Lighting & Radial Gradients */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        {/* Subtle radial emerald & cyan glow */}
-        <div className="absolute top-1/4 left-5 sm:left-20 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] bg-cyan-500/8 rounded-full blur-[160px]" />
-        <div className="absolute top-1/3 right-10 w-[500px] sm:w-[650px] h-[500px] sm:h-[650px] bg-emerald-500/8 rounded-full blur-[180px]" />
-        <div className="absolute bottom-20 left-1/3 w-[400px] sm:w-[500px] h-[400px] sm:h-[500px] bg-cyan-400/6 rounded-full blur-[140px]" />
-
-        {/* Dynamic Interactive Mouse Spotlight */}
+      {/* Subtle Ambient Background Gradients */}
+      <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div className="absolute top-1/4 left-8 w-[380px] h-[380px] bg-cyan-500/6 rounded-full blur-[150px]" />
+        <div className="absolute top-1/3 right-12 w-[420px] h-[420px] bg-emerald-500/6 rounded-full blur-[160px]" />
         <div className="hero-mouse-spotlight absolute inset-0" />
       </div>
 
-      {/* LAYER 1: Interactive Canvas Particle Network */}
-      <ParticleNetwork className="z-[1]" />
+      {/* Single Primary Background Effect: Lazy-loaded Three.js WebGL Digital Wave */}
+      {mountWave && (
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <DigitalWave mousePos={mousePos} className="z-[2]" />
+          </Suspense>
+        </ErrorBoundary>
+      )}
 
-      {/* LAYER 2: Cinematic 3D WebGL Digital Wave (Flows behind portrait in lower 20-25%) */}
-      <DigitalWave mousePos={mousePos} className="z-[2]" />
+      {/* Left readability scrim lowers wave brightness behind headline, description, and CTAs */}
+      <div
+        aria-hidden="true"
+        className="hero-text-scrim hidden lg:block absolute inset-y-0 left-0 w-[62%] pointer-events-none z-[5]"
+      />
 
-      {/* LAYERS 3-6: Main Hero Asymmetric Balanced Split (Left ~52%, Right ~48%) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 w-full flex-1 flex flex-col justify-center">
+      {/* Balanced Desktop Split: Compact Vertical Framing */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
         <motion.div
           variants={heroContainerVariants}
-          initial="hidden"
+          initial={prefersReducedMotion() ? 'visible' : 'hidden'}
           animate="visible"
-          className="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-8 py-4 sm:py-6 w-full"
+          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6"
         >
-          {/* Left Column: ~52% (Headline, Pill Actions, Tech Highlights, Scroll Bar) */}
-          <div className="w-full lg:w-[52%] z-[25] order-2 lg:order-1 flex flex-col justify-center">
+          <div className="lg:col-span-7 order-2 lg:order-1 z-[25] min-w-0">
             <HeroActions
-              onOpenResume={handleOpenResumeModal}
-              onExploreWork={handleExploreWork}
-              onConnect={handleConnect}
+              onOpenResume={onOpenResume}
+              onExploreWork={() => scrollToSection('#projects')}
+              onConnect={() => scrollToSection('#contact')}
             />
           </div>
 
-          {/* Right Column: ~48% (Enlarged Portrait with Red Halo, Rings & Badges) */}
-          <div className="w-full lg:w-[48%] z-[15] order-1 lg:order-2 flex items-center justify-center">
+          <div className="lg:col-span-5 order-1 lg:order-2 z-[15] flex items-center justify-center min-w-0">
             <HeroPortrait />
           </div>
         </motion.div>

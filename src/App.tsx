@@ -1,51 +1,105 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef, Suspense, lazy } from 'react';
 import { Preloader } from './components/loader/Preloader';
 import { CustomCursor } from './components/common/CustomCursor';
 import { ScrollProgress } from './components/common/ScrollProgress';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Navbar } from './components/navigation/Navbar';
 import { HeroSection } from './components/home/HeroSection';
-import { AboutSection } from './components/about/AboutSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
-import { SkillsSection } from './components/skills/SkillsSection';
 import { ResearchSection } from './components/research/ResearchSection';
-import { JourneySection } from './components/journey/JourneySection';
-import { AchievementsSection } from './components/achievements/AchievementsSection';
-import { BeyondCodeSection } from './components/personality/BeyondCodeSection';
+import { SkillsSection } from './components/skills/SkillsSection';
+import { ExperienceSection } from './components/experience/ExperienceSection';
+import { AboutSection } from './components/about/AboutSection';
 import { ContactSection } from './components/contact/ContactSection';
 import { Footer } from './components/footer/Footer';
-import { ResumeModal } from './components/resume/ResumeModal';
-import { CommandPalette } from './components/navigation/CommandPalette';
 import { NotFound } from './components/common/NotFound';
+
+const ResumeModal = lazy(() =>
+  import('./components/resume/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
+
+const CommandPalette = lazy(() =>
+  import('./components/navigation/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
 
 export const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [is404, setIs404] = useState(false);
+  const [externalProjectId, setExternalProjectId] = useState<string | null>(null);
+  const [externalManuscriptId, setExternalManuscriptId] = useState<string | null>(null);
+  const lastFocusedBeforePalette = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    // Check if user navigated to a 404 preview hash or path
-    if (window.location.hash === '#404' || window.location.pathname === '/404') {
-      setIs404(true);
-    }
+    const sync404 = () => {
+      const path = window.location.pathname;
+      const hash = window.location.hash;
+      setIs404(hash === '#404' || path === '/404');
+    };
 
-    const handleHashChange = () => {
-      if (window.location.hash === '#404') {
-        setIs404(true);
-      } else {
-        setIs404(false);
+    sync404();
+    window.addEventListener('hashchange', sync404);
+    window.addEventListener('popstate', sync404);
+    return () => {
+      window.removeEventListener('hashchange', sync404);
+      window.removeEventListener('popstate', sync404);
+    };
+  }, []);
+
+  // Single global Ctrl+K / Cmd+K shortcut listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        const target = e.target as HTMLElement | null;
+        const isTyping =
+          target?.tagName === 'INPUT' ||
+          target?.tagName === 'TEXTAREA' ||
+          target?.isContentEditable;
+        if (isTyping && !isCommandPaletteOpen) return;
+
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => {
+          if (!prev) {
+            lastFocusedBeforePalette.current = document.activeElement as HTMLElement | null;
+          }
+          return !prev;
+        });
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isCommandPaletteOpen]);
+
+  const closeCommandPalette = useCallback(() => {
+    setIsCommandPaletteOpen(false);
+    window.requestAnimationFrame(() => {
+      lastFocusedBeforePalette.current?.focus?.();
+    });
+  }, []);
+
+  const openProjectById = useCallback((projectId: string) => {
+    setExternalProjectId(projectId);
+  }, []);
+
+  const clearExternalProject = useCallback(() => {
+    setExternalProjectId(null);
+  }, []);
+
+  const openResearchById = useCallback((manuscriptId: string) => {
+    setExternalManuscriptId(manuscriptId);
+  }, []);
+
+  const clearExternalManuscript = useCallback(() => {
+    setExternalManuscriptId(null);
   }, []);
 
   if (is404) {
     return (
       <NotFound
         onReturnHome={() => {
-          window.location.hash = '';
+          window.history.replaceState(null, '', '/');
           setIs404(false);
         }}
       />
@@ -53,53 +107,70 @@ export const App: React.FC = () => {
   }
 
   return (
-    <>
-      {/* Animated Loading Screen with SG monogram */}
+    <ErrorBoundary fullPage>
+      {/* Skip to content link for keyboard accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-lime-brand focus:text-dark-950 focus:font-mono focus:text-xs focus:font-bold"
+      >
+        Skip to content
+      </a>
+
       {loading && <Preloader onComplete={() => setLoading(false)} />}
 
-      {/* Custom Following Cursor */}
       <CustomCursor />
-
-      {/* Top Scroll Progress Bar */}
       <ScrollProgress />
 
-      {/* Navigation */}
       <Navbar
         onOpenResume={() => setIsResumeOpen(true)}
-        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+        onOpenCommandPalette={() => {
+          lastFocusedBeforePalette.current = document.activeElement as HTMLElement | null;
+          setIsCommandPaletteOpen(true);
+        }}
       />
 
-      {/* Main Content Layout */}
-      <main className="relative bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-300 selection:bg-cyan-400 selection:text-dark-950">
+      {/* V2.0 Information Architecture */}
+      <main
+        id="main-content"
+        className="relative bg-midnight text-txt-primary min-h-screen"
+      >
         <HeroSection onOpenResume={() => setIsResumeOpen(true)} />
+        <ProjectsSection
+          externalSelectedProjectId={externalProjectId}
+          onClearExternalSelection={clearExternalProject}
+          onOpenResearch={openResearchById}
+        />
+        <ResearchSection
+          onOpenProject={openProjectById}
+          externalSelectedManuscriptId={externalManuscriptId}
+          onClearExternalManuscript={clearExternalManuscript}
+        />
+        <SkillsSection onOpenProject={openProjectById} />
+        <ExperienceSection />
         <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ResearchSection />
-        <JourneySection />
-        <AchievementsSection />
-        <BeyondCodeSection />
         <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Global Interactive Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {isResumeOpen && (
+        <Suspense fallback={null}>
+          <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+        </Suspense>
+      )}
 
-      {/* Global Command Palette (Cmd+K) */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResume={() => setIsResumeOpen(true)}
-      />
-    </>
+      {isCommandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={isCommandPaletteOpen}
+            onClose={closeCommandPalette}
+            onSelectProject={openProjectById}
+            onOpenResume={() => setIsResumeOpen(true)}
+          />
+        </Suspense>
+      )}
+    </ErrorBoundary>
   );
 };
 
 export default App;
-

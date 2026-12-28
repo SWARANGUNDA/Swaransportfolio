@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Play, Mail, FileDown, Cpu, Layers, FlaskConical } from 'lucide-react';
-import { ScrollIndicator } from './ScrollIndicator';
+import { ArrowUpRight, ArrowDown, FileDown } from 'lucide-react';
+import { portfolioData } from '../../data/portfolioData';
 import { fadeUpVariants } from '../../animations/heroVariants';
 
 interface HeroActionsProps {
@@ -15,138 +15,101 @@ export const HeroActions: React.FC<HeroActionsProps> = ({
   onExploreWork,
   onConnect,
 }) => {
+  const { personal, site } = portfolioData;
+
   return (
-    <div className="space-y-4 sm:space-y-5 lg:space-y-6 text-left z-[25] max-w-2xl">
-      {/* 1. Professional Eyebrow Badge */}
+    <div className="text-left z-[25] max-w-[740px]">
+      {/* Eyebrow & Availability */}
       <motion.div
         variants={fadeUpVariants}
-        className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-dark-900/80 backdrop-blur-md shadow-[0_0_15px_rgba(54,217,245,0.12)] w-fit"
+        className="flex flex-wrap items-center gap-2.5"
       >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-gradient-to-r from-cyan-400 to-lime-brand" />
+        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] text-cyan-400 font-semibold">
+          {personal.eyebrow}
         </span>
-        <span className="font-mono text-[11px] sm:text-xs uppercase tracking-wider text-slate-300">
-          <span className="text-cyan-400 font-semibold">AI/ML ENGINEER</span> · KMIT CSE · FULL-STACK
-        </span>
+        {personal.availability.isAvailable && (
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-900/90 border border-emerald-400/30 text-xs font-mono text-emerald-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span>{personal.availability.status}</span>
+          </span>
+        )}
       </motion.div>
 
-      {/* 2. Main Hero Headline */}
-      <motion.div variants={fadeUpVariants} className="space-y-1 sm:space-y-1.5">
-        <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-[40px] xl:text-[50px] font-black tracking-tight leading-[1.06] uppercase">
-          <span className="block text-slate-100">
-            I DON'T JUST WRITE CODE.
-          </span>
-          <span className="block text-lime-brand text-glow-lime">
-            I BUILD WHAT'S NEXT.
-          </span>
-        </h1>
-      </motion.div>
+      {/* Primary Headline (Compact 3-line target on desktop) */}
+      <motion.h1
+        variants={fadeUpVariants}
+        className="mt-5 sm:mt-6 font-editorial font-bold"
+        style={{
+          fontSize: 'clamp(1.85rem, 3.85vw, 3.85rem)',
+          lineHeight: 1.08,
+          letterSpacing: '-0.035em',
+          textWrap: 'balance',
+        }}
+      >
+        <span className="block text-white">{personal.heroHeadlineLine1}</span>
+        <span className="block text-lime-brand text-glow-lime mt-1.5">
+          {personal.heroHeadlineLine2}
+        </span>
+      </motion.h1>
 
-      {/* 3. Supporting Introduction */}
+      {/* Supporting Description */}
       <motion.p
         variants={fadeUpVariants}
-        className="font-sans text-sm sm:text-base text-slate-300 font-normal leading-relaxed max-w-xl"
+        className="mt-5 sm:mt-6 font-sans text-base sm:text-[17px] lg:text-[18px] text-slate-300 leading-[1.6] max-w-[600px]"
       >
-        I build intelligent systems, explore emerging technologies, and transform complex ideas into meaningful digital products.
+        {personal.heroSubheadline}
       </motion.p>
 
-      {/* 4. Interactive CTA Action Buttons (Standardized 46px Height, font-mono bold text-xs) */}
+      {/* Primary, Secondary, and Tertiary CTAs */}
       <motion.div
         variants={fadeUpVariants}
-        className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-3.5 pt-1 flex-wrap xl:flex-nowrap"
+        className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5"
       >
-        {/* Button 1: Explore My Work */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+        <button
+          type="button"
           onClick={onExploreWork}
-          className="h-[46px] px-5 sm:px-6 rounded-full bg-lime-brand text-dark-950 font-mono font-bold text-xs flex items-center justify-center gap-2 hover:shadow-[0_0_24px_rgba(216,255,88,0.45)] transition-all cursor-pointer whitespace-nowrap group shrink-0"
+          className="h-[50px] px-6 rounded-full bg-lime-brand text-dark-950 font-mono font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-lime-hover transition-colors cursor-pointer"
         >
-          <Play className="w-3.5 h-3.5 fill-dark-950" />
-          <span className="whitespace-nowrap">Explore My Work</span>
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </motion.button>
+          <span>Explore My Work</span>
+          <ArrowDown className="w-4 h-4" />
+        </button>
 
-        {/* Button 2: Let's Connect */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+        {site.resumeEnabled && (
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="h-[50px] px-6 rounded-full bg-dark-900/90 border border-white/15 text-white hover:border-cyan-400/60 hover:text-cyan-400 font-mono font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
+          >
+            <FileDown className="w-4 h-4" />
+            <span>Download Resume</span>
+          </button>
+        )}
+
+        <button
+          type="button"
           onClick={onConnect}
-          className="h-[46px] px-5 sm:px-6 rounded-full bg-dark-900/80 backdrop-blur-md border border-cyan-500/35 text-white hover:text-cyan-300 hover:border-cyan-400 hover:bg-dark-800/90 font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-[0_0_15px_rgba(0,0,0,0.4)]"
+          className="h-[50px] px-3 text-slate-300 hover:text-cyan-400 font-mono font-semibold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors cursor-pointer"
         >
-          <Mail className="w-3.5 h-3.5 text-cyan-400" />
-          <span className="whitespace-nowrap">Let's Connect</span>
-        </motion.button>
-
-        {/* Button 3: Download Resume */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={onOpenResume}
-          className="h-[46px] px-5 sm:px-6 rounded-full bg-dark-900/80 backdrop-blur-md border border-cyan-500/35 text-white hover:text-cyan-300 hover:border-cyan-400 hover:bg-dark-800/90 font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-[0_0_15px_rgba(0,0,0,0.4)]"
-        >
-          <FileDown className="w-3.5 h-3.5 text-cyan-400" />
-          <span className="whitespace-nowrap">Download Resume</span>
-        </motion.button>
+          <span>Let&apos;s Connect</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </button>
       </motion.div>
 
-      {/* 5. Technology Highlights Grid (Protected with glass backing so wave dots never obscure text) */}
+      {/* Concise Technical Interests */}
       <motion.div
         variants={fadeUpVariants}
-        className="bg-midnight/90 backdrop-blur-xl rounded-2xl p-3.5 sm:p-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.7)] max-w-xl"
+        className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-slate-400"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5">
-          {/* Column 1: AI/ML */}
-          <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-full bg-lime-brand/10 border border-lime-brand/30 text-lime-brand shrink-0">
-              <Cpu className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white font-editorial">
-                AI/ML
-              </h4>
-              <p className="text-[11px] font-mono text-slate-200 whitespace-nowrap font-medium">
-                Modeling · GenAI · NLP
-              </p>
-            </div>
-          </div>
-
-          {/* Column 2: Full-Stack */}
-          <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 shrink-0">
-              <Layers className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white font-editorial">
-                Full-Stack
-              </h4>
-              <p className="text-[11px] font-mono text-slate-200 whitespace-nowrap font-medium">
-                React · Node · FastAPI
-              </p>
-            </div>
-          </div>
-
-          {/* Column 3: Research */}
-          <div className="flex items-start gap-2.5">
-            <div className="p-2 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 shrink-0">
-              <FlaskConical className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white font-editorial">
-                Research
-              </h4>
-              <p className="text-[11px] font-mono text-slate-200 whitespace-nowrap font-medium">
-                Healthcare AI · Security
-              </p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* 6. Scroll Navigation Bar */}
-      <motion.div variants={fadeUpVariants} className="pt-0.5">
-        <ScrollIndicator onScrollClick={onExploreWork} />
+        {personal.heroInterests.map((interest, idx) => (
+          <React.Fragment key={interest}>
+            <span className="text-slate-300">{interest}</span>
+            {idx < personal.heroInterests.length - 1 && (
+              <span className="text-cyan-400/60" aria-hidden="true">
+                •
+              </span>
+            )}
+          </React.Fragment>
+        ))}
       </motion.div>
     </div>
   );

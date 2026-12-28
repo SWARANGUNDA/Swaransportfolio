@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Copy, Check, ExternalLink, Printer } from 'lucide-react';
+import { X, Download, Copy, Check, ExternalLink, Printer, FileText } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
 
 interface ResumeModalProps {
@@ -9,224 +9,241 @@ interface ResumeModalProps {
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
-  const [copied, setCopied] = useState(false);
+  const [view, setView] = useState<'pdf' | 'summary'>('pdf');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const { personal, site, projects, manuscripts, skillGroups } = portfolioData;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  const handleCopyText = () => {
-    const textResume = `
-SWARAN GUNDA
-AI/ML Engineer · Full-Stack Developer
-Email: ${portfolioData.personal.contact.email}
-GitHub: ${portfolioData.personal.contact.github}
-Location: ${portfolioData.personal.contact.location}
-
-EDUCATION
-B.Tech in Computer Science and Engineering
-Keshav Memorial Institute of Technology (KMIT), Hyderabad
-CGPA: 8.7 / 10.0 (2022 - 2026)
-
-CORE TECHNICAL SKILLS
-- Programming: Python, C, Java, JavaScript, SQL
-- AI/ML & Deep Learning: PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face, Generative AI, GPT-2, NLP, Transformers, SHAP Explainability, XGBoost, LightGBM
-- Web Development: React.js, Vite, Tailwind CSS, Node.js, Express.js, FastAPI, REST APIs
-- Databases: PostgreSQL, MySQL, SQLite, Supabase, Redis
-- Tools & DevOps: Git, GitHub, Docker, Google Colab, Jupyter Notebook, Prometheus, Grafana
-
-FEATURED PROJECTS
-1. Generative AI Assisted Telemedicine Platform for Personalized Gut Microbiome Analysis
-   - Multi-modal healthcare system integrating microbiome OTU counts, clinical biomarkers, and wearable biometrics.
-   - Ensemble modeling (XGBoost, Random Forest, LightGBM), SHAP explainability, LLM-generated clinical summaries.
-
-2. SRDC: Semantics-Based Ransomware Detection and Classification
-   - Fine-tuned GPT-2 on binary execution traces & opcode sequences to classify zero-day ransomware.
-   - NLP-assisted behavioral modeling, PE analysis, PyTorch.
-
-3. LUMOVITA: Solar-Powered Wound Healing Device
-   - Photobiomodulation medical technology innovation utilizing solar harvesting for remote wound care.
-
-4. SAMVAAD: Social Media Platform
-   - Full-stack responsive social networking platform using React, Vite, Node.js, and PostgreSQL.
-    `.trim();
-
-    navigator.clipboard.writeText(textResume);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
-  const handlePrint = () => {
-    window.print();
-  };
-
-  const handleDownloadSimulatedPDF = () => {
-    // Generate text/markdown downloadable blob for immediate real file download
-    const blob = new Blob(
-      [
-        `SWARAN GUNDA - RESUME\nAI/ML Engineer · Full-Stack Developer\n\nContact:\nEmail: ${portfolioData.personal.contact.email}\nGitHub: ${portfolioData.personal.contact.github}\n\nEducation:\nB.Tech CSE - Keshav Memorial Institute of Technology (KMIT)\nCGPA: 8.7 / 10\n\nProjects:\n1. Generative AI Assisted Telemedicine Platform (XGBoost, Random Forest, LightGBM, SHAP, LLMs)\n2. SRDC - Semantics-Based Ransomware Detection (GPT-2 Fine-Tuning, NLP, PyTorch)\n3. LUMOVITA - Solar-Powered Wound Healing Device\n4. SAMVAAD - Full-Stack Social Platform (React, Vite, Node.js, PostgreSQL)\n\nSkills:\nPython, C, Java, JavaScript, PyTorch, TensorFlow, Hugging Face, FastAPI, Node.js, PostgreSQL, Docker, Git.`
-      ],
-      { type: 'text/plain' }
-    );
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Swaran_Gunda_Resume.txt';
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.contact.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard blocked
+    }
   };
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-dark-950/85 backdrop-blur-md">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="resume-modal-title"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 md:p-6 bg-dark-950/90 backdrop-blur-lg"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) onClose();
+        }}
+      >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-4xl bg-dark-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden my-8"
+          initial={{ opacity: 0, y: 16, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.98 }}
+          transition={{ duration: 0.22 }}
+          className="relative w-full max-w-5xl bg-dark-900 border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden h-[95svh] sm:h-[90svh] flex flex-col"
         >
-          {/* Modal Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-dark-850">
-            <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-lime-brand" />
-              <h3 className="font-editorial text-lg font-bold text-white tracking-wide">
-                Swaran Gunda — Curriculum Vitae
-              </h3>
+          {/* Header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-dark-950 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <FileText className="w-4 h-4 text-lime-brand" />
+              <h2 id="resume-modal-title" className="font-editorial text-base sm:text-lg font-bold text-white">
+                {personal.name} — Resume
+              </h2>
             </div>
-            <div className="flex items-center gap-2">
+
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                onClick={handleCopyText}
-                className="px-3 py-1.5 rounded-lg border border-white/10 bg-dark-800 text-xs text-slate-300 hover:text-white hover:border-lime-brand/50 flex items-center gap-1.5 transition-colors"
-                title="Copy Plain Text"
+                type="button"
+                onClick={handleCopyEmail}
+                className="h-9 px-3 rounded-lg border border-white/10 bg-dark-800 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-lime-brand" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy Text'}</span>
+                {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                <span className="hidden sm:inline">{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
               </button>
+
               <button
-                onClick={handlePrint}
-                className="p-1.5 rounded-lg border border-white/10 bg-dark-800 text-slate-300 hover:text-white hover:border-lime-brand/50 transition-colors"
-                title="Print Resume"
+                type="button"
+                onClick={() => window.print()}
+                className="h-9 w-9 rounded-lg border border-white/10 bg-dark-800 text-slate-200 hover:text-white hidden sm:inline-flex items-center justify-center cursor-pointer"
+                aria-label="Print resume"
               >
                 <Printer className="w-4 h-4" />
               </button>
-              <button
-                onClick={handleDownloadSimulatedPDF}
-                className="px-3 py-1.5 rounded-lg bg-lime-brand text-dark-950 text-xs font-semibold hover:bg-lime-hover flex items-center gap-1.5 transition-colors"
+
+              <a
+                href={site.resumePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-9 px-3 rounded-lg border border-white/10 bg-dark-800 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="hidden sm:inline">Open PDF</span>
+              </a>
+
+              <a
+                href={site.resumePdfUrl}
+                download="Swaran_Gunda_Resume.pdf"
+                className="h-9 px-3.5 rounded-lg bg-lime-brand text-dark-950 font-mono font-bold text-xs inline-flex items-center gap-1.5 hover:bg-lime-hover transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download</span>
-              </button>
+                <span>Download PDF</span>
+              </a>
+
               <button
+                ref={closeBtnRef}
+                type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 ml-2"
+                className="h-9 w-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 inline-flex items-center justify-center cursor-pointer"
+                aria-label="Close resume modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
           </div>
 
-          {/* Resume Document Preview Body */}
-          <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-6 text-sm text-slate-300">
-            {/* Header / Contact */}
-            <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-              <div>
-                <h1 className="font-editorial text-3xl font-extrabold text-white tracking-tight">
-                  SWARAN GUNDA
-                </h1>
-                <p className="font-mono text-lime-brand text-xs tracking-wider mt-1">
-                  AI/ML ENGINEER · FULL-STACK DEVELOPER
-                </p>
-              </div>
-              <div className="font-mono text-xs text-slate-400 space-y-1">
-                <div>Email: <a href={`mailto:${portfolioData.personal.contact.email}`} className="text-slate-200 hover:text-lime-brand">{portfolioData.personal.contact.email}</a></div>
-                <div>GitHub: <a href={portfolioData.personal.contact.github} target="_blank" rel="noopener noreferrer" className="text-slate-200 hover:text-lime-brand">github.com/SWARANGUNDA</a></div>
-                <div>Location: {portfolioData.personal.contact.location}</div>
+          {/* Toggle between PDF embed and accessible HTML summary */}
+          <div className="flex items-center gap-2 px-4 sm:px-6 py-2 border-b border-white/10 bg-dark-900 font-mono text-xs shrink-0">
+            <button
+              type="button"
+              onClick={() => setView('pdf')}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                view === 'pdf' ? 'bg-lime-brand text-dark-950 font-bold' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              PDF Preview
+            </button>
+            <button
+              type="button"
+              onClick={() => setView('summary')}
+              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                view === 'summary' ? 'bg-lime-brand text-dark-950 font-bold' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              Accessible HTML View
+            </button>
+          </div>
+
+          {/* Body */}
+          {view === 'pdf' ? (
+            <div className="flex-1 bg-dark-950 flex flex-col">
+              <iframe
+                src={site.resumePdfUrl}
+                title="Swaran Gunda Resume PDF"
+                className="w-full h-full flex-1 border-0"
+              />
+              <div className="px-4 py-2 text-center font-mono text-[11px] text-slate-400 border-t border-white/10 bg-dark-950">
+                If the inline PDF preview doesn&apos;t render on your browser/device, use &ldquo;Open PDF&rdquo;, &ldquo;Download PDF&rdquo;, or switch to &ldquo;Accessible HTML View&rdquo;.
               </div>
             </div>
+          ) : (
+            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-sm text-slate-300">
+              <header className="border-b border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-editorial text-2xl font-bold text-white">{personal.name}</h3>
+                  <p className="font-mono text-xs text-cyan-400 mt-0.5">
+                    B.Tech CSE · Applied AI/ML &amp; Full-Stack Engineering
+                  </p>
+                </div>
+                <div className="font-mono text-xs text-slate-300 space-y-0.5 sm:text-right">
+                  <div>{personal.contact.email}</div>
+                  <div>{personal.contact.location}</div>
+                </div>
+              </header>
 
-            {/* Education */}
-            <section>
-              <h2 className="font-mono text-xs uppercase tracking-widest text-lime-brand font-bold mb-3 flex items-center gap-2">
-                <span>01. EDUCATION</span>
-                <span className="h-px flex-1 bg-white/10" />
-              </h2>
-              <div className="bg-dark-950/60 p-4 rounded-xl border border-white/5">
-                <div className="flex flex-col sm:flex-row justify-between font-semibold text-white">
-                  <span>Bachelor of Technology (B.Tech) — Computer Science and Engineering</span>
-                  <span className="font-mono text-xs text-slate-400">2022 — 2026</span>
+              <section className="space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-lime-brand font-bold">
+                  Education
+                </h4>
+                <div className="p-4 rounded-xl bg-dark-950 border border-white/10 space-y-1">
+                  <div className="flex flex-wrap justify-between gap-2 text-white font-semibold">
+                    <span>{personal.education.institution}</span>
+                    <span className="font-mono text-xs text-slate-400">{personal.education.period}</span>
+                  </div>
+                  <div className="text-slate-300">
+                    {personal.education.degree} in {personal.education.field} · {personal.education.cohort} · CGPA: {personal.education.cgpa}/{personal.education.cgpaScale}
+                  </div>
                 </div>
-                <div className="text-slate-400 mt-1">
-                  Keshav Memorial Institute of Technology (KMIT), Hyderabad
+                <div className="p-3 rounded-xl bg-dark-950/60 border border-white/5 flex flex-wrap justify-between gap-2 text-xs">
+                  <span className="text-slate-200">
+                    {personal.education.previousEducation.institution} — {personal.education.previousEducation.level} ({personal.education.previousEducation.score})
+                  </span>
+                  <span className="font-mono text-slate-400">{personal.education.previousEducation.period}</span>
                 </div>
-                <div className="mt-2 inline-flex items-center gap-2 bg-lime-brand/10 border border-lime-brand/20 text-lime-brand px-2.5 py-1 rounded text-xs font-mono font-bold">
-                  Academic Performance: 8.7 / 10 CGPA
-                </div>
-              </div>
-            </section>
+              </section>
 
-            {/* Technical Skills */}
-            <section>
-              <h2 className="font-mono text-xs uppercase tracking-widest text-lime-brand font-bold mb-3 flex items-center gap-2">
-                <span>02. TECHNICAL SKILLS</span>
-                <span className="h-px flex-1 bg-white/10" />
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="p-3 bg-dark-950/40 rounded-lg border border-white/5">
-                  <div className="font-mono text-xs text-white font-semibold mb-1">AI & Machine Learning</div>
-                  <div className="text-xs text-slate-400">
-                    PyTorch, TensorFlow, Keras, Scikit-learn, Hugging Face, Generative AI, GPT-2 fine-tuning, NLP, Transformers, SHAP Explainability, XGBoost, Random Forest, LightGBM
-                  </div>
-                </div>
-                <div className="p-3 bg-dark-950/40 rounded-lg border border-white/5">
-                  <div className="font-mono text-xs text-white font-semibold mb-1">Languages & Systems</div>
-                  <div className="text-xs text-slate-400">
-                    Python, C, Java, JavaScript (ES6+), SQL
-                  </div>
-                </div>
-                <div className="p-3 bg-dark-950/40 rounded-lg border border-white/5">
-                  <div className="font-mono text-xs text-white font-semibold mb-1">Full-Stack & Backend</div>
-                  <div className="text-xs text-slate-400">
-                    React.js, Vite, Tailwind CSS, Node.js, Express.js, FastAPI, REST APIs
-                  </div>
-                </div>
-                <div className="p-3 bg-dark-950/40 rounded-lg border border-white/5">
-                  <div className="font-mono text-xs text-white font-semibold mb-1">Databases & DevOps</div>
-                  <div className="text-xs text-slate-400">
-                    PostgreSQL, MySQL, SQLite, Supabase, Redis, Docker, Git, GitHub, Prometheus, Grafana
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Featured Projects */}
-            <section>
-              <h2 className="font-mono text-xs uppercase tracking-widest text-lime-brand font-bold mb-3 flex items-center gap-2">
-                <span>03. SELECTED PROJECTS</span>
-                <span className="h-px flex-1 bg-white/10" />
-              </h2>
-              <div className="space-y-3">
-                {portfolioData.projects.map((proj) => (
-                  <div key={proj.id} className="p-4 bg-dark-950/50 rounded-xl border border-white/5">
-                    <div className="flex flex-col sm:flex-row justify-between sm:items-center">
-                      <h4 className="font-semibold text-white text-sm">{proj.title}</h4>
-                      <span className="font-mono text-xs text-lime-brand/80">{proj.badge}</span>
+              <section className="space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-lime-brand font-bold">
+                  Research &amp; Manuscripts
+                </h4>
+                {manuscripts.map((m) => (
+                  <div key={m.id} className="p-4 rounded-xl bg-dark-950 border border-white/10 space-y-1">
+                    <div className="flex flex-wrap justify-between gap-2 font-semibold text-white">
+                      <span>{m.shortTitle}</span>
+                      <span className="font-mono text-xs text-cyan-400">{m.publicStatus}</span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                      {proj.shortDescription}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      {proj.technologies.slice(0, 6).map((t, idx) => (
-                        <span key={idx} className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300">
-                          {t}
-                        </span>
-                      ))}
+                    <div className="text-xs text-slate-200 leading-relaxed">{m.fullTitle}</div>
+                    <div className="font-mono text-[11px] text-slate-400">
+                      Manuscript submitted to {m.journal}, {m.submissionMonthYear}.
                     </div>
                   </div>
                 ))}
-              </div>
-            </section>
-          </div>
+              </section>
+
+              <section className="space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-lime-brand font-bold">
+                  Selected Projects
+                </h4>
+                <div className="space-y-2.5">
+                  {projects.map((p) => (
+                    <div key={p.id} className="p-3.5 rounded-xl bg-dark-950 border border-white/10 space-y-1">
+                      <div className="flex flex-wrap justify-between gap-2">
+                        <span className="font-semibold text-white">{p.title}</span>
+                        <span className="font-mono text-xs text-cyan-400">{p.status}</span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">{p.shortDescription}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="space-y-2">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-lime-brand font-bold">
+                  Technical Expertise
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {skillGroups.map((g) => (
+                    <div key={g.id} className="p-3 rounded-xl bg-dark-950 border border-white/10">
+                      <div className="font-mono text-xs font-bold text-white mb-1">{g.category}</div>
+                      <div className="text-xs text-slate-300">
+                        {g.skills.map((s) => s.name).join(', ')}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </div>
+          )}
         </motion.div>
       </div>
     </AnimatePresence>
   );
 };
-

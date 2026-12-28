@@ -16,7 +16,7 @@ export const OrbitalRings: React.FC<OrbitalRingsProps> = ({
       }}
     >
       <svg
-        className="w-[clamp(460px,46vw,620px)] h-[clamp(460px,46vw,620px)] max-w-[640px] max-h-[640px]"
+        className="w-[min(85vw,400px)] h-[min(85vw,400px)] lg:w-[clamp(440px,42vw,580px)] lg:h-[clamp(440px,42vw,580px)] max-w-[600px] max-h-[600px]"
         viewBox="0 0 540 540"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
