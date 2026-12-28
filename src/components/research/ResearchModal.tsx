@@ -66,7 +66,12 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
     };
 
     window.addEventListener('keydown', onKeyDown);
-    return () => {
+    const crossLinkLabel =
+    manuscript.projectId === 'healthprism'
+      ? 'Explore !healthprism ↗'
+      : 'View Engineering Case Study ↗';
+
+  return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -79,6 +84,11 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
   const statusBadge = isEmerald
     ? 'bg-emerald-500/10 border-emerald-400/35 text-emerald-400'
     : 'bg-violet-500/10 border-violet-400/35 text-violet-300';
+
+  const crossLinkLabel =
+    manuscript.projectId === 'healthprism'
+      ? 'Explore !healthprism ↗'
+      : 'View Engineering Case Study ↗';
 
   return (
     <AnimatePresence>
@@ -164,7 +174,12 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
           >
             {TABS.map((tab) => {
               const selected = activeTab === tab.id;
-              return (
+              const crossLinkLabel =
+    manuscript.projectId === 'healthprism'
+      ? 'Explore !healthprism ↗'
+      : 'View Engineering Case Study ↗';
+
+  return (
                 <button
                   key={tab.id}
                   type="button"
@@ -250,7 +265,7 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                     className="h-10 px-4 rounded-xl bg-dark-800 border border-white/15 hover:border-cyan-400/50 text-xs font-mono text-white inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                    <span>View Engineering Case Study ↗</span>
+                    <span>{crossLinkLabel}</span>
                   </button>
                 )}
               </div>
@@ -384,7 +399,7 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                     <dd className="text-white text-sm">{manuscript.submissionDate}</dd>
                   </div>
                   <div className="p-4 rounded-xl bg-dark-950 border border-white/10">
-                    <dt className="text-slate-400 uppercase mb-1">Status Date</dt>
+                    <dt className="text-slate-400 uppercase mb-1">Last Documented Status</dt>
                     <dd className="text-white text-sm">{manuscript.statusDate}</dd>
                   </div>
                   <div className="p-4 rounded-xl bg-dark-950 border border-white/10 sm:col-span-2">
@@ -433,7 +448,7 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                       className="h-10 px-4 rounded-xl bg-dark-800 border border-white/15 hover:border-cyan-400/50 text-white font-mono text-xs inline-flex items-center gap-2 cursor-pointer"
                     >
                       <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                      <span>View Engineering Case Study ↗</span>
+                      <span>{crossLinkLabel}</span>
                     </button>
                   )}
                 </div>

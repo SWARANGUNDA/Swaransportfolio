@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Project } from '../../types/portfolio';
 import { projectVisualConfigs } from '../../data/projectVisuals';
+import { ProjectStatusBadge } from '../common/ProjectStatusBadge';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface ProjectPreviewModalProps {
@@ -108,6 +109,7 @@ export const ProjectPreviewModal: React.FC<ProjectPreviewModalProps> = ({
               <span style={{ color: accent }} className="font-semibold uppercase">
                 {project.cardCategory}
               </span>
+              <ProjectStatusBadge status={project.status} />
               <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/15 text-slate-200 text-[10px]">
                 {disclosure}
               </span>

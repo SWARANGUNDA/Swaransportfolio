@@ -4,10 +4,12 @@ export type PreviewBadgeLabel =
   | 'Research Architecture Preview'
   | 'Architecture Preview'
   | 'Illustrative Interface'
+  | 'Illustrative Product Interface'
   | 'Synthetic Data Preview'
   | 'Virtual Prototype'
   | 'Simulation Preview'
   | 'Research Workflow'
+  | 'Conceptual Security Workflow'
   | 'Application Preview'
   | 'Actual Application Screenshot';
 

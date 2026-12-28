@@ -25,8 +25,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         transition={{ duration: 0.5 }}
         className="flex items-center gap-3 mb-3 text-xs md:text-sm font-mono tracking-widest text-lime-brand uppercase font-semibold"
       >
-        <span className="text-lime-brand/60">{number}</span>
-        <span className="h-px w-6 bg-lime-brand/30" />
+        <span className="text-lime-brand opacity-80">{number}</span>
+        <span className="h-px w-6 bg-lime-brand opacity-40" />
         <span>{category}</span>
       </motion.div>
 
@@ -35,7 +35,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.6, delay: 0.1 }}
-        className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white"
+        className="font-editorial text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white"
       >
         {title}
       </motion.h2>
@@ -46,7 +46,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className={`mt-4 text-base md:text-lg text-slate-600 dark:text-slate-400 max-w-2xl font-light leading-relaxed ${
+          className={`mt-4 text-base md:text-lg text-slate-400 max-w-2xl font-light leading-relaxed ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         >

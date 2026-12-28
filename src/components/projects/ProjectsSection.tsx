@@ -23,6 +23,18 @@ const FILTER_CATEGORIES: ProjectFilterCategory[] = [
   'Engineering',
 ];
 
+const PROJECT_ALIASES: Record<string, string> = {
+  'telemed-m3': 'healthprism',
+  svh360: 'nutrisphere',
+  'svh-360': 'nutrisphere',
+  srdc: 'radc',
+};
+
+const resolveProjectByKey = (projects: Project[], rawKey: string): Project | undefined => {
+  const normalized = PROJECT_ALIASES[rawKey] ?? rawKey;
+  return projects.find((p) => p.slug === normalized || p.id === normalized);
+};
+
 interface ProjectsSectionProps {
   externalSelectedProjectId?: string | null;
   onClearExternalSelection?: () => void;
@@ -63,7 +75,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   // External open trigger (CommandPalette, Skills, ResearchModal)
   useEffect(() => {
     if (!externalSelectedProjectId) return;
-    const found = portfolioData.projects.find((p) => p.id === externalSelectedProjectId);
+    const found = resolveProjectByKey(portfolioData.projects, externalSelectedProjectId);
     if (found) {
       savedScrollYRef.current = window.scrollY;
       setSelectedProject(found);
@@ -72,15 +84,18 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     onClearExternalSelection?.();
   }, [externalSelectedProjectId, onClearExternalSelection]);
 
-  // Direct #project/<slug> deep links + Back/Forward support
+  // Direct #project/<slug> deep links (+ backward-compatible aliases) + Back/Forward support
   useEffect(() => {
     const syncFromHash = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#project/')) {
-        const slug = hash.replace('#project/', '');
-        const found = portfolioData.projects.find((p) => p.slug === slug || p.id === slug);
+        const rawSlug = hash.replace('#project/', '');
+        const found = resolveProjectByKey(portfolioData.projects, rawSlug);
         if (found) {
           setSelectedProject(found);
+          if (rawSlug !== found.slug) {
+            window.history.replaceState(null, '', `#project/${found.slug}`);
+          }
           return;
         }
       }
@@ -161,6 +176,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       ? portfolioData.projects
       : portfolioData.projects.filter((p) => p.filterCategories.includes(activeFilter));
 
+  const totalProjects = portfolioData.projects.length;
+  const completedCount = portfolioData.projects.filter((p) => p.status === 'Completed').length;
+  const inDevCount = portfolioData.projects.filter((p) => p.status === 'In Development').length;
+  const submittedManuscriptsCount = portfolioData.manuscripts.length;
+
   return (
     <section id="projects" className="relative py-16 sm:py-24 bg-[#080B10]">
       <div className="section-divider absolute top-0 inset-x-0" />
@@ -184,6 +204,20 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <p className="font-sans text-sm sm:text-base text-slate-400 max-w-xl">
               A selection of software products, applied AI research and computational engineering projects.
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1 font-mono text-[11px] sm:text-xs">
+              <span className="px-3 py-1 rounded-full bg-dark-900 border border-white/12 text-slate-200">
+                <strong className="text-white">{totalProjects}</strong> Engineering Projects
+              </span>
+              <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-400">
+                <strong className="font-bold">{completedCount}</strong> Completed
+              </span>
+              <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300">
+                <strong className="font-bold">{inDevCount}</strong> In Development
+              </span>
+              <span className="px-3 py-1 rounded-full bg-dark-900 border border-white/12 text-slate-200">
+                <strong className="text-white">{submittedManuscriptsCount}</strong> Submitted Manuscripts
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">

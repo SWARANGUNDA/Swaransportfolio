@@ -7,6 +7,7 @@ import { ProjectAmbientGlow } from './ProjectAmbientGlow';
 import { ProjectImageShowcase } from './ProjectImageShowcase';
 import { ProjectTechnologyTags } from './ProjectTechnologyTags';
 import { ProjectActions } from './ProjectActions';
+import { ProjectStatusBadge } from '../common/ProjectStatusBadge';
 import { useProjectParallax } from '../../hooks/useProjectParallax';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useViewportVisibility } from '../../hooks/useViewportVisibility';
@@ -173,11 +174,7 @@ export const CinematicProjectCard = React.forwardRef<
               >
                 {project.cardCategory}
               </span>
-              {project.cardStatus && (
-                <span className="font-mono text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full border border-white/12 bg-white/[0.04] text-slate-300">
-                  {project.cardStatus}
-                </span>
-              )}
+              <ProjectStatusBadge status={project.status} />
             </motion.div>
 
             <motion.h3
@@ -208,7 +205,7 @@ export const CinematicProjectCard = React.forwardRef<
 
             {project.engineeringHighlight && (
               <p
-                className="font-mono text-[11px] text-slate-400 tracking-wide"
+                className="font-mono text-[11px] tracking-wide"
                 style={{ color: `color-mix(in srgb, ${visualConfig.accent} 78%, #E2E8F0)` }}
               >
                 {project.engineeringHighlight}

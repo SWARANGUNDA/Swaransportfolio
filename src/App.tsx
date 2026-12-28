@@ -131,7 +131,7 @@ export const App: React.FC = () => {
         }}
       />
 
-      {/* V2.0 Information Architecture */}
+      {/* Information Architecture */}
       <main
         id="main-content"
         className="relative bg-midnight text-txt-primary min-h-screen"
@@ -148,7 +148,10 @@ export const App: React.FC = () => {
           onClearExternalManuscript={clearExternalManuscript}
         />
         <SkillsSection onOpenProject={openProjectById} />
-        <ExperienceSection />
+        <ExperienceSection
+          onOpenProject={openProjectById}
+          onOpenResearch={openResearchById}
+        />
         <AboutSection />
         <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
       </main>
@@ -167,6 +170,7 @@ export const App: React.FC = () => {
             isOpen={isCommandPaletteOpen}
             onClose={closeCommandPalette}
             onSelectProject={openProjectById}
+            onSelectResearch={openResearchById}
             onOpenResume={() => setIsResumeOpen(true)}
           />
         </Suspense>

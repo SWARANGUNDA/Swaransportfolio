@@ -32,8 +32,8 @@ export interface ProjectImageVisualConfig {
 const DEFAULT_SIZES = '(max-width: 1023px) 100vw, 800px';
 
 export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
-  'telemed-m3': {
-    id: 'telemed-m3',
+  healthprism: {
+    id: 'healthprism',
     image: '/images/projects/telemed/telemed-visual.png',
     webpSrcSet: [
       '/images/projects/telemed/telemed-visual-480.webp 480w',
@@ -42,7 +42,7 @@ export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
       '/images/projects/telemed/telemed-visual-1440.webp 1440w',
     ].join(', '),
     sizes: DEFAULT_SIZES,
-    alt: 'Conceptual cyan particle-network brain visualization with three converging data streams representing TeleMed-M3 multimodal machine learning',
+    alt: 'Conceptual cyan neural visualization with three converging data streams representing !healthprism multimodal healthcare decision support',
     width: 1672,
     height: 941,
     accent: '#21E6D2',
@@ -63,17 +63,17 @@ export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
     streamOverlay: true,
   },
 
-  svh360: {
-    id: 'svh360',
-    image: '/images/projects/svh360/svh360-visual.jpg',
+  nutrisphere: {
+    id: 'nutrisphere',
+    image: '/images/projects/nutrisphere/nutrisphere-visual.jpg',
     webpSrcSet: [
-      '/images/projects/svh360/svh360-visual-480.webp 480w',
-      '/images/projects/svh360/svh360-visual-768.webp 768w',
-      '/images/projects/svh360/svh360-visual-1024.webp 1024w',
-      '/images/projects/svh360/svh360-visual-1440.webp 1440w',
+      '/images/projects/nutrisphere/nutrisphere-visual-480.webp 480w',
+      '/images/projects/nutrisphere/nutrisphere-visual-768.webp 768w',
+      '/images/projects/nutrisphere/nutrisphere-visual-1024.webp 1024w',
+      '/images/projects/nutrisphere/nutrisphere-visual-1440.webp 1440w',
     ].join(', '),
     sizes: DEFAULT_SIZES,
-    alt: 'Illustrative dark-mode laptop and smartphone interface showcasing SVH 360 nutrition centre operations software',
+    alt: 'Illustrative dark-mode laptop and smartphone interface showcasing NutriSphere nutrition and wellness management software',
     width: 1672,
     height: 941,
     accent: '#A3F635',
@@ -91,7 +91,7 @@ export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
     transparent: false,
     visualLabel: 'Illustrative Product Interface',
     sweepType: 'glass',
-    maskClass: 'project-blend-svh360',
+    maskClass: 'project-blend-nutrisphere',
   },
 
   samvaad: {
@@ -157,8 +157,8 @@ export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
     ledCoreGlow: true,
   },
 
-  srdc: {
-    id: 'srdc',
+  radc: {
+    id: 'radc',
     image: '/images/projects/srdc/srdc-visual.png',
     webpSrcSet: [
       '/images/projects/srdc/srdc-visual-480.webp 480w',
@@ -167,7 +167,7 @@ export const projectVisualConfigs: Record<string, ProjectImageVisualConfig> = {
       '/images/projects/srdc/srdc-visual-1440.webp 1440w',
     ].join(', '),
     sizes: DEFAULT_SIZES,
-    alt: 'Conceptual glowing blue digital shield and padlock with particle trails representing SRDC defensive cybersecurity research',
+    alt: 'Conceptual glowing blue digital shield and padlock with particle trails representing RADC cybersecurity research',
     width: 1672,
     height: 941,
     accent: '#38BDF8',

@@ -28,6 +28,11 @@ const STATUS_META: Record<
     short: 'Simulated',
     icon: Activity,
   },
+  'Computationally Evaluated': {
+    badge: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    short: 'Evaluated',
+    icon: Activity,
+  },
   'Research Prototype': {
     badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
     short: 'Research',
@@ -92,10 +97,16 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
       </div>
 
       {/* Interactive Nodes */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 relative">
+      <div
+        className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${
+          nodes.length === 8 || nodes.length === 4 ? 'xl:grid-cols-4' : 'xl:grid-cols-5'
+        } gap-3 relative`}
+      >
         {nodes.map((node, index) => {
           const isSelected = selectedNodeIndex === index;
           const meta = STATUS_META[node.status] ?? STATUS_META.Planned;
+          const xlCols = nodes.length === 8 || nodes.length === 4 ? 4 : 5;
+          const showArrow = index < nodes.length - 1 && (index + 1) % xlCols !== 0;
 
           return (
             <div key={node.step + node.name} className="flex flex-col relative">
@@ -134,7 +145,7 @@ export const ArchitectureDiagram: React.FC<ArchitectureDiagramProps> = ({
                 </div>
               </button>
 
-              {index < nodes.length - 1 && (
+              {showArrow && (
                 <div className="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 z-10 pointer-events-none text-slate-600">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>

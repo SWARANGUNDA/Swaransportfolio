@@ -273,7 +273,7 @@ export const ResearchShowcaseCard: React.FC<ResearchShowcaseCardProps> = ({
               <span>Submitted {manuscript.submissionDate}</span>
             </p>
             <p className="text-slate-400/90">
-              Status updated {manuscript.statusDate}
+              Last documented status: {manuscript.statusDate}
             </p>
           </div>
 

@@ -1,18 +1,18 @@
 # Swaran Gunda — Personal Portfolio
 
-Personal portfolio showcasing my work in multimodal machine learning, explainable AI, software engineering and computational research.
+Personal portfolio showcasing my work in multimodal machine learning, explainable AI, full-stack software engineering and computational research.
 
 > Live Portfolio URL: *Add your deployed URL here once published (Vercel / Netlify / Cloudflare Pages).*
 
 ## Key Features
 
 - **Hero & Navigation:** Compact dark-mode hero (with optional light theme), SG identity, availability configurable for campus (`campus`) or remote (`remote`) internships, and a lazy-loaded Three.js WebGL particle wave with non-WebGL and reduced-motion fallbacks.
-- **Selected Work & Case Studies:** Featured cards for `TeleMed-M3` (with verified live demo link), `SVH 360` (`TypeScript`, `Supabase`, `PostgreSQL`), and `SAMVAAD` (`React`, `Node.js`, `Socket.IO`, `PostgreSQL`, `Redis`, `Docker`), plus secondary cards for `SRDC` and `LUMOVITA V3`. Every card preview includes an explicit disclosure badge (`IllustrativePreviewBadge`).
-- **Research & Manuscripts:** Highlights two submitted manuscripts — `TeleMed-M3` (*SN Computer Science*, `Submitted · Editor Assigned`, November 2026) and `LUMOVITA` (*Health and Technology*, `Submitted · With Editor`, December 2026) — with interactive 5-tab detail modals and compact research interests separated cleanly from submitted work.
-- **Evidence-Based Skills:** Six compact skill groups mapped directly to verified projects, this portfolio, or coursework — with zero arbitrary percentage bars.
-- **Experience & Milestones + About Me:** Chronological timeline with `Show More` progressive disclosure and concise personal background.
-- **Resume PDF & Contact Fallback:** Inline PDF preview, direct PDF download, open-in-tab, print, and accessible HTML view. Contact form supports `VITE_CONTACT_ENDPOINT` with validation, honeypot spam protection, and honest direct-email fallback when unconfigured.
-- **Command Palette:** `Ctrl+K` / `Cmd+K` search across sections, projects, skills, and quick actions with arrow/Enter/Escape navigation and focus restoration.
+- **Selected Work & Case Studies:** Ordered showcase cards for **`!healthprism`** (`Completed`; research prototype with associated research identity `TeleMed-M3`; live demo + GitHub), **`NutriSphere`** (`In Development`; inspired by the family-run SVH Nutrition Centre; `TypeScript`, `React`, `Supabase`), **`SAMVAAD`** (`Completed`; `React`, `Node.js`, `Socket.IO`, `PostgreSQL`, `Redis`, `Docker`), **`LUMOVITA`** (`Completed`; computational multiphysics simulation framework), and **`RADC`** (`Completed`; 5-member academic research implementation inspired by SRDC, Zhou et al., AAAI 2025). Includes full-screen visual previews, deep linking with backward-compatible aliases, and interactive case studies.
+- **Research & Manuscripts:** Highlights two submitted manuscripts — `TeleMed-M3` (*SN Computer Science*, `Submitted · Editor Assigned`, November 2026) and `LUMOVITA` (*Health and Technology*, `Submitted · With Editor`, December 2026) — with interactive 5-tab detail modals, cross-links to related engineering projects, and compact research interests separated cleanly from submitted work.
+- **Skills & Technologies:** Six structured personal-skill groups separated cleanly from project-specific technology stacks (`src/data/skills.ts`), distinguishing **Core Skills**, **Working Knowledge**, **Academic Fundamentals**, and **AI-Assisted Development** with zero arbitrary percentages or proficiency scores.
+- **Experience & Milestones + About Me:** Chronological timeline with progressive disclosure and concise personal background.
+- **Resume PDF & Contact Fallback:** Inline PDF preview, direct PDF download, open-in-tab, print, and accessible HTML view. Contact form supports `VITE_CONTACT_ENDPOINT` with validation, honeypot spam protection, and direct-email fallback when unconfigured.
+- **Command Palette:** `Ctrl+K` / `Cmd+K` search across sections, projects, research manuscripts, skills, and quick actions with arrow/Enter/Escape navigation and focus restoration.
 
 ## Tech Stack
 
@@ -48,11 +48,7 @@ Preconfigured for **Vercel** (`vercel.json`) and **Netlify** (`netlify.toml`) wi
 
 ## Content Configuration
 
-All portfolio content lives in `src/data/portfolioData.ts` and is checked by `scripts/validate-content.mjs`. Replace `public/resume/Swaran_Gunda_Resume.pdf` when updating the downloadable resume.
-
-## Screenshots
-
-*Desktop hero screenshots captured locally during V2.1/V2.2 verification; mobile DevTools and Light Mode screenshots should be captured and added under `docs/screenshots/` before sharing externally.*
+All portfolio content lives in `src/data/portfolioData.ts`, `src/data/manuscripts.ts`, and `src/data/projectVisuals.ts`, validated by `scripts/validate-content.mjs`. Replace `public/resume/Swaran_Gunda_Resume.pdf` when updating the downloadable resume.
 
 ## Contact
 

@@ -15,13 +15,14 @@ import {
 } from 'lucide-react';
 import { Project } from '../../types/portfolio';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { ProjectStatusBadge } from '../common/ProjectStatusBadge';
 import { isSafeExternalUrl } from '../../utils/links';
 import {
-  TelemedicineMockup,
-  SrdcMockup,
+  HealthPrismMockup,
+  RadcMockup,
   LumovitaMockup,
   SamvaadMockup,
-  Svh360Mockup,
+  NutriSphereMockup,
 } from './ProjectMockups';
 
 interface ProjectModalProps {
@@ -38,7 +39,7 @@ const TABS: { id: ModalTab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'architecture', label: 'Architecture' },
   { id: 'engineering', label: 'Engineering' },
-  { id: 'results', label: 'Results' },
+  { id: 'results', label: 'Results & Limitations' },
   { id: 'demo', label: 'Demo' },
 ];
 
@@ -119,14 +120,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
   const renderVisual = () => {
     switch (project.id) {
-      case 'telemed-m3':
-        return <TelemedicineMockup />;
-      case 'svh360':
-        return <Svh360Mockup />;
+      case 'healthprism':
+        return <HealthPrismMockup />;
+      case 'nutrisphere':
+        return <NutriSphereMockup />;
       case 'samvaad':
         return <SamvaadMockup />;
-      case 'srdc':
-        return <SrdcMockup />;
+      case 'radc':
+        return <RadcMockup />;
       case 'lumovita':
         return <LumovitaMockup />;
       default:
@@ -158,9 +159,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <span className="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-white font-bold shrink-0">
                 {project.number} / {String(totalProjects).padStart(2, '0')}
               </span>
-              <span className="font-mono text-xs text-cyan-400 truncate hidden sm:inline">
-                {project.category} · {project.status}
+              <span className="font-mono text-xs text-cyan-400 truncate hidden md:inline">
+                {project.category}
               </span>
+              <ProjectStatusBadge status={project.status} className="hidden sm:inline-flex" />
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -258,6 +260,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {/* Title Banner */}
             <header className="space-y-2 border-b border-white/10 pb-5">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-400">
+                <ProjectStatusBadge status={project.status} />
                 <span className="text-cyan-400 font-semibold">{project.badge}</span>
                 <span>•</span>
                 <span>{project.developmentPeriod}</span>
@@ -268,11 +271,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 id="project-modal-title"
                 className="font-editorial text-2xl sm:text-3xl font-bold text-white"
               >
-                {project.title}
+                {project.shortTitle}
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[70ch]">
-                {project.subtitle}
-              </p>
+              {project.title !== project.shortTitle && (
+                <p className="text-sm sm:text-base font-medium text-slate-200 leading-snug max-w-[70ch]">
+                  {project.title}
+                </p>
+              )}
+              {project.subtitle && project.subtitle !== project.title && (
+                <p className="text-xs sm:text-sm font-mono text-cyan-400 leading-relaxed max-w-[70ch]">
+                  {project.subtitle}
+                </p>
+              )}
             </header>
 
             {/* OVERVIEW */}
@@ -318,6 +328,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </ul>
                 </div>
 
+                {project.developmentApproach && (
+                  <div
+                    className={`p-5 rounded-xl border space-y-1.5 ${
+                      project.developmentApproach.isAiAssisted
+                        ? 'bg-violet-500/5 border-violet-400/25'
+                        : 'bg-dark-950/70 border-white/10'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      <span className="uppercase tracking-wider text-slate-400 font-semibold">
+                        Development Approach
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full border font-semibold ${
+                          project.developmentApproach.isAiAssisted
+                            ? 'bg-violet-500/12 border-violet-400/35 text-violet-300'
+                            : 'bg-cyan-500/10 border-cyan-400/30 text-cyan-400'
+                        }`}
+                      >
+                        {project.developmentApproach.label}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-300 leading-relaxed max-w-[72ch]">
+                      {project.developmentApproach.description}
+                    </p>
+                  </div>
+                )}
+
                 {project.versionHistory && project.versionHistory.length > 0 && (
                   <div className="p-5 rounded-xl bg-dark-950/70 border border-white/10 space-y-2.5">
                     <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-semibold">
@@ -349,9 +387,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 )}
 
                 <div className="space-y-2">
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400">
-                    Technologies
-                  </h4>
+                  <div>
+                    <h4 className="font-mono text-xs uppercase tracking-wider text-slate-200 font-semibold">
+                      Project Technology Stack
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      Technologies and frameworks used in the implementation of this project.
+                    </p>
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                       <span
@@ -485,11 +528,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             )}
 
-            {/* RESULTS */}
+            {/* RESULTS & LIMITATIONS */}
             {activeTab === 'results' && (
               <div className="space-y-6">
                 {project.evaluationSummary ? (
                   <>
+                    <div className="space-y-1">
+                      <h3 className="font-editorial text-lg font-bold text-white">
+                        {project.id === 'healthprism'
+                          ? 'Research Configuration & Evaluation'
+                          : 'Evaluation & Verification Summary'}
+                      </h3>
+                    </div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       {project.evaluationSummary.metrics.map((m) => (
                         <div

@@ -24,7 +24,7 @@ const findManuscriptByKey = (manuscripts: Manuscript[], key: string): Manuscript
     (m) =>
       m.id === key ||
       m.projectId === key ||
-      m.id === `${key}-manuscript`
+      `${m.id}-manuscript` === key
   );
 
 export const ResearchSection: React.FC<ResearchSectionProps> = ({
@@ -50,7 +50,7 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({
     if (found) {
       savedScrollYRef.current = window.scrollY;
       setSelectedManuscript(found);
-      window.history.pushState(null, '', `#research/${found.projectId}`);
+      window.history.pushState(null, '', `#research/${found.id}`);
     }
     onClearExternalManuscript?.();
   }, [externalSelectedManuscriptId, manuscripts, onClearExternalManuscript]);
@@ -64,6 +64,9 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({
         const found = findManuscriptByKey(manuscripts, key);
         if (found) {
           setSelectedManuscript(found);
+          if (key !== found.id) {
+            window.history.replaceState(null, '', `#research/${found.id}`);
+          }
           return;
         }
       }
@@ -84,7 +87,7 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({
     lastTriggerRef.current = triggerEl ?? null;
     setLightboxManuscript(null);
     setSelectedManuscript(m);
-    window.history.pushState(null, '', `#research/${m.projectId}`);
+    window.history.pushState(null, '', `#research/${m.id}`);
   };
 
   const closeManuscript = () => {
@@ -124,7 +127,7 @@ export const ResearchSection: React.FC<ResearchSectionProps> = ({
         : (idx - 1 + manuscripts.length) % manuscripts.length;
     const next = manuscripts[nextIdx];
     setSelectedManuscript(next);
-    window.history.replaceState(null, '', `#research/${next.projectId}`);
+    window.history.replaceState(null, '', `#research/${next.id}`);
   };
 
   return (

@@ -101,6 +101,7 @@ html.light header {
 html.light .bg-midnight,
 html.light .bg-midnight\/90,
 html.light .bg-dark-950,
+html.light .bg-dark-950\/50,
 html.light .bg-dark-950\/60,
 html.light .bg-dark-950\/70,
 html.light .bg-dark-950\/80,
@@ -161,8 +162,18 @@ html.light .text-emerald-300 {
   color: #047857 !important;
 }
 
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #B45309 !important;
+}
+
+html.light .project-status-indev .project-status-dot {
+  background-color: #B45309 !important;
+}
+
 html.light .text-violet-400,
-html.light .text-violet-300 {
+html.light .text-violet-300,
+html.light .text-violet-200 {
   color: #6D28D9 !important;
 }
 
@@ -198,6 +209,15 @@ html.light .hero-wave-fade-bottom {
 
 html.light .portrait-red-halo {
   opacity: 0.25 !important;
+}
+
+html.light .skill-ai-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 58%, rgba(139, 92, 246, 0.09) 100%) !important;
+  border-color: rgba(109, 40, 217, 0.25) !important;
+}
+
+html.light .skill-ai-card:hover {
+  border-color: rgba(109, 40, 217, 0.5) !important;
 }
 
 html.light footer {
@@ -283,8 +303,8 @@ html.light .text-gradient-cyan-lime {
   color: var(--gh-accent, #D8FF58) !important;
 }
 
-/* Type B Studio-Background Blending Masks (SVH 360 & SAMVAAD) */
-.project-blend-svh360 {
+/* Type B Studio-Background Blending Masks (NutriSphere & SAMVAAD) */
+.project-blend-nutrisphere {
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 7%, #000 96%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
@@ -307,7 +327,7 @@ html.light .text-gradient-cyan-lime {
 }
 
 @media (min-width: 1024px) {
-  .project-blend-svh360 {
+  .project-blend-nutrisphere {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, #000 16%, #000 95%, transparent 100%),
       linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -439,9 +459,29 @@ html.light #projects .project-showcase-card .text-slate-300 {
   color: #CBD5E1 !important;
 }
 
+html.light #projects .project-showcase-card .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
 html.light #projects .project-showcase-card .bg-lime-brand {
   background-color: #D8FF58 !important;
   color: #080B10 !important;
+}
+
+html.light #projects .project-showcase-card .project-status-completed {
+  color: #34D399 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html.light #projects .project-showcase-card .project-status-indev {
+  color: #FCD34D !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html.light #projects .project-showcase-card .project-status-indev .project-status-dot {
+  background-color: #FCD34D !important;
 }
 
 /* =========================================================

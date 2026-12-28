@@ -2,12 +2,14 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ArrowRight, X, Mail, FileText, Github, Linkedin, Sun, Moon } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
+import { personalSkillGroups } from '../../data/skills';
 import { useTheme } from '../../context/ThemeContext';
 
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectProject: (projectId: string) => void;
+  onSelectResearch?: (manuscriptId: string) => void;
   onOpenResume: () => void;
 }
 
@@ -15,6 +17,7 @@ interface PaletteItem {
   id: string;
   label: string;
   group: string;
+  keywords?: string;
   action: () => void;
 }
 
@@ -22,6 +25,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   isOpen,
   onClose,
   onSelectProject,
+  onSelectResearch,
   onOpenResume,
 }) => {
   const [query, setQuery] = useState('');
@@ -44,18 +48,36 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
     const projectItems: PaletteItem[] = portfolioData.projects.map((p) => ({
       id: `project-${p.id}`,
-      label: `${p.title} — ${p.category}`,
+      label: `${p.shortTitle} — ${p.category} (${p.status})`,
       group: 'Project',
+      keywords: `${p.title} ${p.subtitle} ${p.status} ${p.researchId ?? ''}`,
       action: () => onSelectProject(p.id),
     }));
 
-    const skillItems: PaletteItem[] = portfolioData.skillGroups.flatMap((g) =>
-      g.skills.map((s) => ({
-        id: `skill-${g.id}-${s.name}`,
-        label: s.name,
-        group: 'Skill',
-        action: () => scrollTo('#skills'),
-      }))
+    const researchItems: PaletteItem[] = onSelectResearch
+      ? portfolioData.manuscripts.map((m) => ({
+          id: `research-${m.id}`,
+          label: `${m.shortTitle} — ${m.journal} (${m.publicStatus})`,
+          group: 'Research',
+          action: () => onSelectResearch(m.id),
+        }))
+      : [];
+
+    const seenSkillNames = new Set<string>();
+    const skillItems: PaletteItem[] = personalSkillGroups.flatMap((g) =>
+      [...g.primarySkills, ...(g.workingKnowledge ?? [])]
+        .filter((s) => {
+          if (!s.visible || seenSkillNames.has(s.name.toLowerCase())) return false;
+          seenSkillNames.add(s.name.toLowerCase());
+          return true;
+        })
+        .map((s) => ({
+          id: `skill-${s.id}`,
+          label: s.name,
+          group: 'Skill',
+          keywords: `${s.classification} ${s.category}`,
+          action: () => scrollTo('#skills'),
+        }))
     );
 
     const actionItems: PaletteItem[] = [
@@ -94,8 +116,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         : []),
     ];
 
-    return [...sectionItems, ...projectItems, ...actionItems, ...skillItems];
-  }, [onSelectProject, onOpenResume, theme, lightThemeEnabled, toggleTheme]);
+    return [...sectionItems, ...projectItems, ...researchItems, ...actionItems, ...skillItems];
+  }, [onSelectProject, onSelectResearch, onOpenResume, theme, lightThemeEnabled, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -103,7 +125,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     return items
       .filter(
         (item) =>
-          item.label.toLowerCase().includes(q) || item.group.toLowerCase().includes(q)
+          item.label.toLowerCase().includes(q) ||
+          item.group.toLowerCase().includes(q) ||
+          (item.keywords?.toLowerCase().includes(q) ?? false)
       )
       .slice(0, 18);
   }, [items, query]);

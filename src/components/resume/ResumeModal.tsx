@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Copy, Check, ExternalLink, Printer, FileText } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
+import { personalSkillGroups } from '../../data/skills';
+import { ProjectStatusBadge } from '../common/ProjectStatusBadge';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -13,7 +15,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   const [copiedEmail, setCopiedEmail] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  const { personal, site, projects, manuscripts, skillGroups } = portfolioData;
+  const { personal, site, projects, manuscripts } = portfolioData;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -216,8 +218,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   {projects.map((p) => (
                     <div key={p.id} className="p-3.5 rounded-xl bg-dark-950 border border-white/10 space-y-1">
                       <div className="flex flex-wrap justify-between gap-2">
-                        <span className="font-semibold text-white">{p.title}</span>
-                        <span className="font-mono text-xs text-cyan-400">{p.status}</span>
+                        <span className="font-semibold text-white">
+                          {p.title !== p.shortTitle ? `${p.shortTitle} — ${p.title}` : p.shortTitle}
+                        </span>
+                        <ProjectStatusBadge status={p.status} />
                       </div>
                       <p className="text-xs text-slate-300 leading-relaxed">{p.shortDescription}</p>
                     </div>
@@ -227,14 +231,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 
               <section className="space-y-2">
                 <h4 className="font-mono text-xs uppercase tracking-wider text-lime-brand font-bold">
-                  Technical Expertise
+                  Skills &amp; Technologies
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {skillGroups.map((g) => (
+                  {personalSkillGroups.map((g) => (
                     <div key={g.id} className="p-3 rounded-xl bg-dark-950 border border-white/10">
                       <div className="font-mono text-xs font-bold text-white mb-1">{g.category}</div>
                       <div className="text-xs text-slate-300">
-                        {g.skills.map((s) => s.name).join(', ')}
+                        {[...g.primarySkills, ...(g.workingKnowledge ?? [])]
+                          .map((s) => s.name)
+                          .join(', ')}
                       </div>
                     </div>
                   ))}

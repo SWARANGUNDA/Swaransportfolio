@@ -12,6 +12,7 @@ export type ArchitectureNodeStatus =
   | 'Implemented'
   | 'Software Implementation'
   | 'Simulated'
+  | 'Computationally Evaluated'
   | 'Research Prototype'
   | 'Experimental'
   | 'In Development'
@@ -26,21 +27,19 @@ export interface ArchitectureNode {
   status: ArchitectureNodeStatus;
 }
 
-export type ProjectStatus =
-  | 'Completed'
-  | 'In Development'
-  | 'Research Prototype'
-  | 'Computational Research · Virtual Prototype'
-  | 'Simulation'
-  | 'Experimental'
-  | 'Private';
+export type ProjectStatus = 'Completed' | 'In Development';
 
 export type ProjectCategory =
   | 'AI / Healthcare'
+  | 'Healthcare AI / Machine Learning / Generative AI'
   | 'Full-Stack Product'
+  | 'Full-Stack Engineering / SaaS'
   | 'Full-Stack Web'
+  | 'Full-Stack Web Development'
   | 'Cybersecurity / NLP'
-  | 'Computational Simulation';
+  | 'Cybersecurity / Machine Learning / Natural Language Processing'
+  | 'Computational Simulation'
+  | 'Computational Engineering / Scientific Computing';
 
 export type ProjectFilterCategory =
   | 'All'
@@ -50,11 +49,11 @@ export type ProjectFilterCategory =
   | 'Engineering';
 
 export type ProjectVisualType =
-  | 'telemed'
-  | 'svh360'
+  | 'healthprism'
+  | 'nutrisphere'
   | 'samvaad'
   | 'lumovita'
-  | 'srdc';
+  | 'radc';
 
 export type ProjectVisualKind =
   | 'screenshot'
@@ -90,6 +89,12 @@ export interface ProjectVersionNote {
   summary: string;
 }
 
+export interface ProjectDevelopmentApproach {
+  label: string;
+  description: string;
+  isAiAssisted?: boolean;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -121,6 +126,7 @@ export interface Project {
   technologies: string[];
   keyFeatures: string[];
   swaranContribution: string[];
+  developmentApproach?: ProjectDevelopmentApproach;
   technicalChallenges: ProjectChallenge[];
   engineeringDecisions: ProjectDecision[];
   implementationNotes: {
@@ -173,23 +179,34 @@ export interface SkillGroup {
 
 export type MilestoneType =
   | 'Education'
+  | 'Research & Development'
   | 'Research'
   | 'Product Development'
   | 'Award'
   | 'Certification';
 
+export interface ResearchMilestoneNote {
+  summary: string;
+  editorialStatus: string;
+}
+
 export interface MilestoneItem {
   id: string;
   period: string;
+  dateNote?: string;
   type: MilestoneType;
+  categories: Exclude<MilestoneType, 'Certification'>[];
   title: string;
   organization: string;
   location: string;
   description: string;
   contribution?: string;
+  researchMilestone?: ResearchMilestoneNote;
   tags: string[];
   isCurrent?: boolean;
   isPrimary?: boolean;
+  projectId?: string;
+  researchId?: string;
   linkUrl?: string;
   linkLabel?: string;
 }
@@ -349,7 +366,6 @@ export interface PortfolioConfig {
   };
   navigation: { label: string; href: string }[];
   projects: Project[];
-  skillGroups: SkillGroup[];
   milestones: MilestoneItem[];
   manuscripts: Manuscript[];
   researchInterests: ResearchInterest[];
