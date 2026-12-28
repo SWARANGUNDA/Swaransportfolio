@@ -87,6 +87,7 @@ const forbiddenPatterns = [
   { regex: /0\.7834|0\.7772|0\.7586|0\.7547|0\.5875|0\.7743|0\.7722/, label: 'Unverified !healthprism / TeleMed-M3 numerical metric' },
   { regex: /LightGBM|15\s+expert|fifteen\s+expert|logistic\s+stacking|l2\s+logistic/i, label: 'Removed unverified !healthprism model claim' },
   { regex: /\bdisassembl|\bopcode/i, label: 'Incorrect RADC disassembly/opcode claim' },
+  { regex: /purely virtual project|no physical prototype was developed|exclusively simulation-based|physical prototype never existed/i, label: 'Outdated claim denying LUMOVITA physical prototype' },
 ];
 
 for (const rel of scanFiles) {

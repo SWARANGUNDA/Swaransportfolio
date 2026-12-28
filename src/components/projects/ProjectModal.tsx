@@ -12,6 +12,10 @@ import {
   AlertTriangle,
   Info,
   FileText,
+  Lightbulb,
+  Cpu,
+  LineChart,
+  Award,
 } from 'lucide-react';
 import { Project } from '../../types/portfolio';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
@@ -51,6 +55,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onOpenResearch,
 }) => {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
+  const [archView, setArchView] = useState<'hardware' | 'computational'>('hardware');
   const [copiedLink, setCopiedLink] = useState(false);
   const bodyScrollRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -58,6 +63,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   // Reset tab & scroll body to top whenever project changes
   useEffect(() => {
     setActiveTab('overview');
+    setArchView('hardware');
     if (bodyScrollRef.current) {
       bodyScrollRef.current.scrollTop = 0;
     }
@@ -290,10 +296,84 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               <div className="space-y-6">
                 <div className="space-y-2">
                   <h3 className="font-editorial text-lg font-bold text-white">Overview</h3>
-                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[72ch]">
-                    {project.overview}
-                  </p>
+                  {project.overviewParagraphs && project.overviewParagraphs.length > 0 ? (
+                    <div className="space-y-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-[72ch]">
+                      {project.overviewParagraphs.map((para, idx) => (
+                        <p key={idx}>{para}</p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[72ch]">
+                      {project.overview}
+                    </p>
+                  )}
                 </div>
+
+                {project.engineeringJourney && project.engineeringJourney.length > 0 && (
+                  <div className="p-5 rounded-xl bg-dark-950/80 border border-amber-400/20 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-amber-300 font-semibold">
+                        From Prototype to Research
+                      </h4>
+                      <span className="font-mono text-[10px] text-slate-400">
+                        Connected Engineering Journey
+                      </span>
+                    </div>
+
+                    <div className="relative grid grid-cols-1 md:grid-cols-4 gap-4">
+                      {/* Horizontal connector line on desktop */}
+                      <span
+                        aria-hidden="true"
+                        className="hidden md:block absolute top-5 left-6 right-6 h-px bg-gradient-to-r from-amber-400/40 via-cyan-400/40 to-emerald-400/40 pointer-events-none"
+                      />
+                      {/* Vertical connector line on mobile */}
+                      <span
+                        aria-hidden="true"
+                        className="md:hidden absolute left-[19px] top-6 bottom-6 w-px bg-gradient-to-b from-amber-400/40 via-cyan-400/40 to-emerald-400/40 pointer-events-none"
+                      />
+
+                      {project.engineeringJourney.map((m, idx) => {
+                        const JourneyIcon =
+                          m.icon === 'Lightbulb'
+                            ? Lightbulb
+                            : m.icon === 'Cpu'
+                            ? Cpu
+                            : m.icon === 'LineChart'
+                            ? LineChart
+                            : FileText;
+                        return (
+                          <motion.div
+                            key={m.step}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: idx * 0.06 }}
+                            className="relative flex md:flex-col items-start gap-3 md:gap-2.5"
+                          >
+                            <span className="relative z-10 w-10 h-10 rounded-xl bg-dark-900 border border-amber-400/35 flex items-center justify-center text-amber-300 shrink-0">
+                              <JourneyIcon className="w-4 h-4" aria-hidden="true" />
+                            </span>
+                            <div className="space-y-1">
+                              <span className="font-mono text-[10px] text-amber-300/90 font-semibold block">
+                                MILESTONE {m.step}
+                              </span>
+                              <h5 className="font-editorial text-sm font-bold text-white leading-snug">
+                                {m.title}
+                              </h5>
+                              <p className="text-xs text-slate-300 leading-relaxed">
+                                {m.description}
+                              </p>
+                              {m.detail && (
+                                <span className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-dark-900 border border-white/12 font-mono text-[10px] text-lime-brand">
+                                  {m.detail}
+                                </span>
+                              )}
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-5 rounded-xl bg-dark-950/80 border border-white/10 space-y-2">
@@ -416,37 +496,103 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {project.architecture.overview}
                 </p>
 
-                <ArchitectureDiagram
-                  nodes={project.architecture.pipelineNodes}
-                  accentColor={project.accentColor}
-                  projectNumber={project.number}
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {project.architecture.layers.map((layer) => (
-                    <div
-                      key={layer.name}
-                      className="p-5 rounded-xl bg-dark-950/80 border border-white/10 space-y-2.5"
+                {project.physicalHardwareView && (
+                  <div
+                    role="tablist"
+                    aria-label="Engineering architecture view"
+                    className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-dark-950 border border-white/10 font-mono text-xs"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={archView === 'hardware'}
+                      onClick={() => setArchView('hardware')}
+                      className={`px-3.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                        archView === 'hardware'
+                          ? 'bg-lime-brand text-dark-950 font-bold'
+                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      }`}
                     >
-                      <h4 className="font-editorial text-sm font-bold text-white">
-                        {layer.name}
-                      </h4>
-                      <p className="text-xs text-slate-300 leading-relaxed">
-                        {layer.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {layer.tech.map((t) => (
-                          <span
-                            key={t}
-                            className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-cyan-400 border border-white/10"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      Physical Hardware
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={archView === 'computational'}
+                      onClick={() => setArchView('computational')}
+                      className={`px-3.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                        archView === 'computational'
+                          ? 'bg-lime-brand text-dark-950 font-bold'
+                          : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      Computational Framework
+                    </button>
+                  </div>
+                )}
+
+                {project.physicalHardwareView && archView === 'hardware' ? (
+                  <div className="space-y-4">
+                    <div className="p-4 rounded-xl bg-dark-950/85 border border-emerald-400/25 flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" aria-hidden="true" />
+                      <span>{project.physicalHardwareView.summary}</span>
                     </div>
-                  ))}
-                </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {project.physicalHardwareView.components.map((item) => (
+                        <div
+                          key={item.component}
+                          className="p-5 rounded-xl bg-dark-950/80 border border-white/10 space-y-1.5"
+                        >
+                          <h4 className="font-editorial text-sm font-bold text-white">
+                            {item.component}
+                          </h4>
+                          <p className="text-xs text-slate-300 leading-relaxed">
+                            {item.function}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className="text-xs font-mono text-slate-400 leading-relaxed">
+                      {project.physicalHardwareView.note}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <ArchitectureDiagram
+                      nodes={project.architecture.pipelineNodes}
+                      accentColor={project.accentColor}
+                      projectNumber={project.number}
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {project.architecture.layers.map((layer) => (
+                        <div
+                          key={layer.name}
+                          className="p-5 rounded-xl bg-dark-950/80 border border-white/10 space-y-2.5"
+                        >
+                          <h4 className="font-editorial text-sm font-bold text-white">
+                            {layer.name}
+                          </h4>
+                          <p className="text-xs text-slate-300 leading-relaxed">
+                            {layer.description}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {layer.tech.map((t) => (
+                              <span
+                                key={t}
+                                className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-cyan-400 border border-white/10"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
@@ -560,6 +706,39 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                         </div>
                       ))}
                     </div>
+
+                    {project.dualResults && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="p-5 rounded-xl bg-dark-950/80 border border-emerald-400/25 space-y-2.5">
+                          <h4 className="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1.5">
+                            <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Physical Engineering</span>
+                          </h4>
+                          <ul className="space-y-1.5 text-sm text-slate-300">
+                            {project.dualResults.physical.map((item, idx) => (
+                              <li key={idx} className="flex items-start gap-2">
+                                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="p-5 rounded-xl bg-dark-950/80 border border-cyan-400/25 space-y-2.5">
+                          <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-1.5">
+                            <LineChart className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Computational Research</span>
+                          </h4>
+                          <ul className="space-y-1.5 text-sm text-slate-300">
+                            {project.dualResults.computational.map((item, idx) => (
+                              <li key={idx} className="flex items-start gap-2">
+                                <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
 
                     <div className="p-5 rounded-xl bg-dark-950/80 border border-white/10 space-y-2">
                       <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-semibold">

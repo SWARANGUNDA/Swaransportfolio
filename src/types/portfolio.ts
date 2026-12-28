@@ -39,7 +39,8 @@ export type ProjectCategory =
   | 'Cybersecurity / NLP'
   | 'Cybersecurity / Machine Learning / Natural Language Processing'
   | 'Computational Simulation'
-  | 'Computational Engineering / Scientific Computing';
+  | 'Computational Engineering / Scientific Computing'
+  | 'Hardware Engineering / Computational Research';
 
 export type ProjectFilterCategory =
   | 'All'
@@ -89,6 +90,24 @@ export interface ProjectVersionNote {
   summary: string;
 }
 
+export interface ProjectJourneyMilestone {
+  step: string;
+  title: string;
+  description: string;
+  detail?: string;
+  icon: 'Lightbulb' | 'Cpu' | 'LineChart' | 'FileText';
+}
+
+export interface ProjectHardwareSpec {
+  component: string;
+  function: string;
+}
+
+export interface ProjectDualResults {
+  physical: string[];
+  computational: string[];
+}
+
 export interface ProjectDevelopmentApproach {
   label: string;
   description: string;
@@ -127,6 +146,14 @@ export interface Project {
   keyFeatures: string[];
   swaranContribution: string[];
   developmentApproach?: ProjectDevelopmentApproach;
+  engineeringJourney?: ProjectJourneyMilestone[];
+  physicalHardwareView?: {
+    summary: string;
+    note: string;
+    components: ProjectHardwareSpec[];
+  };
+  dualResults?: ProjectDualResults;
+  overviewParagraphs?: string[];
   technicalChallenges: ProjectChallenge[];
   engineeringDecisions: ProjectDecision[];
   implementationNotes: {
@@ -179,6 +206,7 @@ export interface SkillGroup {
 
 export type MilestoneType =
   | 'Education'
+  | 'Engineering & Research'
   | 'Research & Development'
   | 'Research'
   | 'Product Development'
@@ -201,6 +229,7 @@ export interface MilestoneItem {
   location: string;
   description: string;
   contribution?: string;
+  nestedAchievement?: string;
   researchMilestone?: ResearchMilestoneNote;
   tags: string[];
   isCurrent?: boolean;
@@ -315,6 +344,26 @@ export interface SiteConfig {
   lightThemeEnabled: boolean;
 }
 
+export interface AboutDriveItem {
+  number: string;
+  title: string;
+  description: string;
+  icon: 'Search' | 'Lightbulb' | 'FlaskConical' | 'TrendingUp';
+}
+
+export interface AboutWorkflowStep {
+  step: string;
+  title: string;
+  description: string;
+  icon: 'Target' | 'FileCode2' | 'Sparkles' | 'RefreshCw' | 'BookOpen';
+}
+
+export interface AboutLearningItem {
+  id: string;
+  title: string;
+  description: string;
+}
+
 export interface PortfolioConfig {
   site: SiteConfig;
   personal: {
@@ -333,9 +382,26 @@ export interface PortfolioConfig {
       detail: string;
     };
     aboutParagraphs: string[];
-    beyondCode: {
-      title: string;
-      items: { title: string; description: string; icon: string }[];
+    about: {
+      eyebrow: string;
+      heading: string;
+      subtitle: string;
+      storyHeading: string;
+      metadata: string[];
+      drives: AboutDriveItem[];
+      workflow: {
+        description: string;
+        steps: AboutWorkflowStep[];
+        relatedProjectIds: string[];
+      };
+      exploring: {
+        description: string;
+        items: AboutLearningItem[];
+      };
+      whatsNext: {
+        heading: string;
+        description: string;
+      };
     };
     education: {
       degree: string;
@@ -344,8 +410,10 @@ export interface PortfolioConfig {
       institutionShort: string;
       cohort?: string;
       location: string;
+      status: string;
       cgpa: string;
       cgpaScale: string;
+      cgpaNote?: string;
       period: string;
       expectedGraduation: string;
       previousEducation: {

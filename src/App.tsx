@@ -152,7 +152,10 @@ export const App: React.FC = () => {
           onOpenProject={openProjectById}
           onOpenResearch={openResearchById}
         />
-        <AboutSection />
+        <AboutSection
+          onOpenProject={openProjectById}
+          onOpenResume={() => setIsResumeOpen(true)}
+        />
         <ContactSection onOpenResume={() => setIsResumeOpen(true)} />
       </main>
 

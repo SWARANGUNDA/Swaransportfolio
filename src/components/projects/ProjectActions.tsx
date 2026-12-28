@@ -75,9 +75,9 @@ export const ProjectActions: React.FC<ProjectActionsProps> = ({
         <button
           type="button"
           onClick={() => onOpenResearch(researchId)}
-          className="h-10 px-2.5 text-slate-300 hover:text-lime-brand font-mono text-xs inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+          className="h-11 px-3.5 rounded-xl border border-white/15 bg-white/[0.04] hover:border-lime-brand/50 text-slate-200 hover:text-lime-brand font-mono text-xs font-medium inline-flex items-center gap-1 transition-all duration-200 cursor-pointer whitespace-nowrap"
         >
-          <span>Related Research</span>
+          <span>Explore Research</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
       )}

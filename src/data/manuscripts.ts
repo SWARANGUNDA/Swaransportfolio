@@ -157,13 +157,13 @@ export const manuscripts: Manuscript[] = [
       sizes: '(max-width: 1023px) 100vw, 760px',
       width: 1672,
       height: 941,
-      alt: 'Exploded multi-wavelength LED module illustrating the optical diffuser cover, emitter array, simulation circuit board, and finned heatsink of the LUMOVITA computational virtual prototype',
+      alt: 'Conceptual exploded-view engineering render illustrating optical, emitter, circuit and thermal layers of the LUMOVITA computational simulation study',
       objectPosition: 'center center',
       objectFit: 'contain',
       desktopScale: 1.02,
       mobileScale: 1,
       hoverScale: 1.05,
-      caption: 'Computational Model · Virtual Prototype',
+      caption: 'Computational Model · Simulation Study',
       visualizationType: 'exploded-multiphysics',
     },
     journal: 'Health and Technology',
@@ -184,9 +184,9 @@ export const manuscripts: Manuscript[] = [
     researchQuestion:
       'How can an integrated, parameterized computational framework model the relationship between adaptive optical dosimetry, predictive thermal management, and solar energy optimisation in multi-wavelength LED systems?',
     cardSummary:
-      'Investigating the relationship between optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems through integrated computational modelling.',
+      'Building on an earlier working hardware prototype, this research investigates adaptive optical dosimetry, predictive thermal management and energy optimisation through computational multiphysics modelling.',
     abstractSummary:
-      'Develops a reproducible computational multiphysics framework coupling solar energy and electrical battery modelling, multi-wavelength LED optical distribution modelling, thermal ODE simulation with predictive thermal management, and energy optimisation using a centralized parameter registry.',
+      'Revisiting an earlier working solar-powered LED wound-care prototype demonstrated at KMIT Prakalp Project Expo, this study develops a reproducible computational multiphysics framework coupling solar energy and electrical battery modelling, multi-wavelength LED optical distribution modelling, thermal simulation with predictive thermal management, and energy optimisation using a centralized parameter registry.',
     methodology: [
       'Centralized engineering parameter registry documenting 122 parameters to preserve consistency across subsystems',
       'Solar energy and electrical power modelling including battery behaviour constraints',
@@ -196,9 +196,9 @@ export const manuscripts: Manuscript[] = [
       'Interactive virtual research laboratory for reproducible parameterized simulation runs',
     ],
     contributions: [
-      'Couples optical, thermal, electrical, and solar-energy subsystems under one centralized parameter registry',
-      'Evaluates system interactions computationally before committing to hardware fabrication',
-      'Clearly separates computational simulation outputs from physical device validation',
+      'Extends an earlier working hardware exhibition prototype into a parameterized computational research study',
+      'Couples optical, thermal, electrical, and solar-energy subsystems under one centralized 122-parameter registry',
+      'Clearly separates computational simulation outputs from the earlier hardware prototype and avoids unsupported clinical claims',
     ],
     individualContribution:
       'Author responsible for designing the computational multiphysics framework, integrating optical/thermal/electrical/solar simulation modules, building the interactive virtual laboratory, and drafting the manuscript.',
@@ -236,14 +236,13 @@ export const manuscripts: Manuscript[] = [
       { label: 'Evaluation Mode', metric: 'Evidence Type', value: 'Computational Only', context: 'No physical hardware measurements' },
     ],
     evaluationMethodology:
-      'All findings originate from computational modelling and numerical simulation in Python. No physical hardware experiments, measured temperatures, biological assays, or clinical trials have been conducted.',
+      'The computational manuscript evaluates the modelled LED system through numerical simulation in Python. Because the original physical prototype was unavailable for experimentation, no experimental comparison against the original prototype, measured temperatures, biological assays, or clinical trials were performed for this study.',
     limitations: [
-      'The framework is evaluated through computational modelling and simulation. Physical hardware experiments and clinical validation remain outside the current research scope.',
-      'The earlier Academic Project Expo entry does not constitute physical validation of the computational research framework.',
+      'The computational study extends the original hardware concept through numerical simulation. The original prototype was unavailable for experimental comparison, and clinical effectiveness has not been established through this study.',
       'Last documented editorial status is Submitted · With Editor (20 December 2026); external peer review, acceptance, and publication have not occurred.',
     ],
     disclosureNote:
-      'The framework is evaluated through computational modelling and simulation. Physical hardware experiments and clinical validation remain outside the current research scope.',
+      'The computational study extends the original hardware concept through numerical simulation. The original prototype was unavailable for experimental comparison, and clinical effectiveness has not been established through this study.',
     technologies: [
       'Python',
       'Scientific Computing',
@@ -255,7 +254,7 @@ export const manuscripts: Manuscript[] = [
     authors: 'Gunda Swaran',
     institution: 'Department of Computer Science and Engineering, Keshav Memorial Institute of Technology, Hyderabad',
     previewImage: '/images/projects/lumovita/lumovita-visual.png',
-    previewImageAlt: 'Exploded multi-wavelength LED module render for the LUMOVITA computational virtual prototype',
+    previewImageAlt: 'Conceptual exploded-view engineering render for the LUMOVITA computational simulation study',
     featured: true,
   },
 ];

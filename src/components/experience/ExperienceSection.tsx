@@ -21,6 +21,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type TimelineFilter =
   | 'All'
+  | 'Engineering & Research'
   | 'Research & Development'
   | 'Research'
   | 'Product Development'
@@ -29,6 +30,7 @@ type TimelineFilter =
 
 const TIMELINE_FILTERS: TimelineFilter[] = [
   'All',
+  'Engineering & Research',
   'Research & Development',
   'Research',
   'Product Development',
@@ -44,6 +46,13 @@ const getTypeMeta = (type: MilestoneType) => {
         color: 'text-cyan-400',
         border: 'border-cyan-400/30 bg-cyan-400/10',
         dot: 'bg-cyan-400',
+      };
+    case 'Engineering & Research':
+      return {
+        icon: Layers,
+        color: 'text-amber-300',
+        border: 'border-amber-400/35 bg-amber-500/10',
+        dot: 'bg-amber-300',
       };
     case 'Research & Development':
       return {
@@ -214,6 +223,13 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     </p>
                   )}
 
+                  {item.nestedAchievement && (
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-dark-950/80 border border-lime-brand/30 font-mono text-xs text-lime-brand font-semibold">
+                      <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{item.nestedAchievement}</span>
+                    </div>
+                  )}
+
                   {/* Nested Research Manuscript Milestone (avoids duplicate timeline cards) */}
                   {item.researchMilestone && (
                     <div className="rounded-xl bg-dark-950/80 border border-cyan-400/20 p-4 space-y-1.5">
@@ -264,7 +280,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                             className="h-9 px-3 rounded-lg bg-dark-800 border border-cyan-400/35 hover:border-cyan-400 text-cyan-400 font-mono font-semibold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                           >
                             <FileText className="w-3.5 h-3.5" />
-                            <span>View Research</span>
+                            <span>Explore Research</span>
                           </button>
                         )}
                         {hasGithubAction && (

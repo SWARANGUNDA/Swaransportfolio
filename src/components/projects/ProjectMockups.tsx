@@ -269,24 +269,24 @@ export const LumovitaMockup: React.FC = () => {
             LUMOVITA
           </span>
           <span className="text-[11px] text-amber-300">
-            Computational Multiphysics Simulation
+            Hardware Prototype &amp; Multiphysics Research
           </span>
         </div>
-        <IllustrativePreviewBadge label="Virtual Prototype" tone="amber" />
+        <IllustrativePreviewBadge label="Conceptual Engineering Render" tone="amber" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
         <div className="sm:col-span-5 rounded-xl overflow-hidden border border-white/10 bg-dark-900">
           <img
             src="/images/projects/lumovita/lumovita-visual-768.webp"
-            alt="Conceptual exploded-view render of the LUMOVITA solar-powered multi-wavelength LED module"
+            alt="Conceptual exploded-view engineering render of the LUMOVITA solar-powered multi-wavelength LED concept"
             loading="lazy"
             width={400}
             height={225}
             className="w-full h-36 object-contain bg-[#0B1016] p-2"
           />
           <span className="block px-2.5 py-1 text-[10px] text-slate-400 bg-dark-950 text-center">
-            Conceptual Render · Virtual Prototype
+            Conceptual Engineering Render
           </span>
         </div>
 
@@ -304,7 +304,7 @@ export const LumovitaMockup: React.FC = () => {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[10px] text-slate-400">
-        <span>Computational modelling &amp; simulation only · No hardware validation</span>
+        <span>Prakalp Expo hardware prototype · Computational simulation study</span>
         <span className="text-amber-300">Python</span>
       </div>
     </div>

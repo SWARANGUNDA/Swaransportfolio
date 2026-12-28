@@ -39,49 +39,148 @@ export const portfolioData: PortfolioConfig = {
         "I'm currently open to AI/ML internships, software engineering internships and research collaborations. Feel free to reach out to discuss an opportunity or project.",
     },
     aboutParagraphs: [
-      "I'm Swaran Gunda, a Computer Science undergraduate at Keshav Memorial Institute of Technology, Hyderabad.",
-      "My interest in engineering comes from observing everyday problems and finding practical ways to solve them. One example is NutriSphere, a platform I'm building to simplify operations at my family's nutrition centre.",
-      "Alongside full-stack development, I explore explainable machine learning, cybersecurity and computational modelling through research-driven projects.",
-      "I'm currently seeking opportunities to contribute to engineering teams, deepen my technical skills and build software that people can genuinely use.",
+      "I'm Swaran Gunda, a Computer Science undergraduate at Keshav Memorial Institute of Technology, Hyderabad, with a growing interest in artificial intelligence, software development and computational research.",
+      "My interest in building software often starts with everyday problems. Watching my family manage their nutrition centre through manual records inspired me to develop NutriSphere, a platform designed to simplify daily business operations.",
+      "One of my most meaningful engineering experiences was LUMOVITA. What began as a working solar-powered LED prototype for a college project exhibition became the foundation for computational research two years later. Revisiting the idea encouraged me to explore how an engineering concept could be investigated beyond its initial implementation.",
+      "I'm continuously working towards becoming a more independent, thoughtful and capable software engineer.",
     ],
-    beyondCode: {
-      title: 'How I Work',
-      items: [
+    about: {
+      eyebrow: 'BEHIND THE WORK',
+      heading: 'Beyond the code',
+      subtitle:
+        'A computer science student driven by curiosity, practical problem-solving and the ambition to build useful technology.',
+      storyHeading: "Hi, I'm Swaran.",
+      metadata: [
+        'Based in Hyderabad, India',
+        'Computer Science Undergraduate',
+        'Expected Graduation 2028',
+      ],
+      drives: [
         {
-          title: 'Evidence-First Engineering',
+          number: '01',
+          title: 'Curiosity',
           description:
-            'Keep data sources, assumptions and limitations transparent — whether working with synthetic healthcare cohorts in !healthprism or simulation models in LUMOVITA.',
-          icon: 'Compass',
+            'I enjoy exploring unfamiliar technologies and understanding how systems work.',
+          icon: 'Search',
         },
         {
-          title: 'Practical Product Building',
+          number: '02',
+          title: 'Practical Problem-Solving',
           description:
-            'Translate real operational needs into maintainable software workflows, relational schemas and straightforward interfaces.',
-          icon: 'Zap',
+            'I look for opportunities to simplify everyday challenges through software.',
+          icon: 'Lightbulb',
         },
         {
-          title: 'Applied Impact',
+          number: '03',
+          title: 'Research',
           description:
-            'Drawn to problems spanning healthcare AI decision support, defensive cybersecurity research and small-business operations software.',
-          icon: 'ShieldCheck',
+            "I'm interested in exploring questions through experimentation, modelling and machine learning.",
+          icon: 'FlaskConical',
+        },
+        {
+          number: '04',
+          title: 'Continuous Learning',
+          description:
+            "I'm working to strengthen my fundamentals and become more independent in implementation and debugging.",
+          icon: 'TrendingUp',
         },
       ],
+      workflow: {
+        description:
+          'I use AI-assisted development tools to turn ideas into working applications, explore implementation approaches and refine features through iteration.',
+        steps: [
+          {
+            step: '01',
+            title: 'Understand',
+            description: 'Identify the problem and define what the application should solve.',
+            icon: 'Target',
+          },
+          {
+            step: '02',
+            title: 'Specify',
+            description: 'Translate requirements into structured instructions and prompts.',
+            icon: 'FileCode2',
+          },
+          {
+            step: '03',
+            title: 'Build',
+            description: 'Use AI-assisted development tools to implement and explore solutions.',
+            icon: 'Sparkles',
+          },
+          {
+            step: '04',
+            title: 'Review & Refine',
+            description: 'Try the application, identify issues and refine the implementation.',
+            icon: 'RefreshCw',
+          },
+          {
+            step: '05',
+            title: 'Learn',
+            description: 'Study the underlying technologies and strengthen independent development skills.',
+            icon: 'BookOpen',
+          },
+        ],
+        relatedProjectIds: ['samvaad', 'radc'],
+      },
+      exploring: {
+        description:
+          'Strengthening my computer science foundations while exploring the technologies behind the applications I build.',
+        items: [
+          {
+            id: 'dsa',
+            title: 'Data Structures & Algorithms',
+            description: 'Improving problem-solving and algorithmic thinking.',
+          },
+          {
+            id: 'system-design',
+            title: 'System Design',
+            description: 'Understanding how applications handle data, traffic and growth.',
+          },
+          {
+            id: 'applied-ml',
+            title: 'Applied Machine Learning',
+            description: 'Learning how models are trained, evaluated and interpreted.',
+          },
+          {
+            id: 'generative-ai',
+            title: 'Generative AI',
+            description: 'Exploring language models and retrieval-assisted applications.',
+          },
+          {
+            id: 'backend-eng',
+            title: 'Backend Engineering',
+            description: 'Understanding APIs, databases and application workflows.',
+          },
+          {
+            id: 'software-arch',
+            title: 'Software Architecture',
+            description: 'Exploring how components and services work together.',
+          },
+        ],
+      },
+      whatsNext: {
+        heading: "What's next for me?",
+        description:
+          "I'm looking for opportunities to work alongside experienced engineers, contribute to useful products and deepen my understanding of software engineering and applied AI.",
+      },
     },
     education: {
-      degree: 'Bachelor of Technology (B.Tech)',
+      degree: 'B.Tech in Computer Science and Engineering',
       field: 'Computer Science and Engineering (CSE)',
-      institution: 'Keshav Memorial Institute of Technology (KMIT)',
+      institution: 'Keshav Memorial Institute of Technology',
       institutionShort: 'KMIT, Hyderabad',
       cohort: 'Project School Cohort',
-      location: 'Hyderabad, India',
+      location: 'Hyderabad, Telangana',
+      status: 'Pursuing',
       cgpa: '8.7',
       cgpaScale: '10',
-      period: 'Aug 2024 – May 2028',
+      cgpaNote: 'Latest documented',
+      period: 'August 2024 – May 2028',
       expectedGraduation: '2028',
       previousEducation: {
-        level: 'Intermediate (MPC)',
+        level: 'Intermediate Education (MPC)',
         institution: 'Sri Chaitanya College of Education',
-        period: 'Jun 2022 – May 2024',
+        period: 'June 2022 – May 2024',
         score: '97.1%',
         location: 'Hyderabad, India',
       },
@@ -752,14 +851,14 @@ export const portfolioData: PortfolioConfig = {
       id: 'lumovita',
       slug: 'lumovita',
       number: '04',
-      title: 'Computational Multiphysics Framework for Solar-Powered LED Systems',
+      title: 'Solar-Powered Wound-Care Prototype & Multiphysics Research',
       shortTitle: 'LUMOVITA',
-      subtitle: 'Virtual engineering of optical, thermal and energy subsystems.',
-      cardCategory: '04 / COMPUTATIONAL ENGINEERING',
+      subtitle: 'From a working exhibition hardware prototype to computational multiphysics research.',
+      cardCategory: '04 / HARDWARE & RESEARCH',
       cardDescription:
-        'A computational engineering framework for investigating optical delivery, thermal behaviour and energy consumption in solar-powered multi-wavelength LED systems.',
+        'A solar-powered LED wound-care prototype developed for an academic engineering exhibition and subsequently extended into computational research on optical delivery, thermal behaviour and energy efficiency.',
       cardStatus: 'Completed',
-      engineeringHighlight: '122 documented parameters · Computational Model',
+      engineeringHighlight: 'Working Hardware Prototype · Prakalp Consolation Prize · Research Manuscript Submitted',
       filterCategories: ['Research', 'Engineering'],
       visual: {
         type: 'lumovita',
@@ -767,45 +866,120 @@ export const portfolioData: PortfolioConfig = {
         secondaryAccent: '#F97316',
         glow: 'rgba(249, 115, 22, 0.24)',
         asset: '/images/projects/lumovita/lumovita-visual.png',
-        visualLabel: 'Conceptual Render · Virtual Prototype',
+        visualLabel: 'Conceptual Engineering Render',
         visualKind: 'conceptual-render',
         previewImages: [
           {
             src: '/images/projects/lumovita/lumovita-visual.png',
-            alt: 'Conceptual exploded-view render of the LUMOVITA optical cover, multi-wavelength LED array, circuit board and finned heatsink',
-            caption: 'Conceptual render illustrating the LUMOVITA virtual prototype. Evaluated through computational modelling and simulation only.',
-            disclosureLabel: 'Conceptual Render · Virtual Prototype',
+            alt: 'Conceptual exploded-view engineering render illustrating optical, emitter, circuit and thermal layers for LUMOVITA',
+            caption: 'Conceptual engineering render illustrating a solar-powered multi-wavelength LED system. Not a photograph of the original exhibition prototype.',
+            disclosureLabel: 'Conceptual Engineering Render',
           },
         ],
-        primaryTechnologies: ['Python', 'Scientific Computing', 'Optical Modelling', 'Thermal Simulation'],
+        primaryTechnologies: ['Hardware Prototyping', 'Solar Energy', 'LED Systems', 'Python', 'Multiphysics Simulation'],
         enableParallax: true,
         enableAnimation: true,
       },
-      category: 'Computational Engineering / Scientific Computing',
-      badge: 'Computational Simulation',
-      role: 'Author & Computational Modeling Developer',
+      category: 'Hardware Engineering / Computational Research',
+      badge: 'Physical Prototype & Computational Research',
+      role: 'Hardware Prototype Contributor & Research Author',
       featured: false,
-      developmentPeriod: 'Dec 2026',
+      developmentPeriod: 'Prakalp Expo – Dec 2026',
       status: 'Completed',
       accentColor: '#FBBF24',
       researchId: 'lumovita',
       repositoryUrl: 'https://github.com/SWARANGUNDA/Lumovita',
       repositoryStatus: 'Public GitHub Repository',
       shortDescription:
-        'A computational engineering framework for investigating optical delivery, thermal behaviour and energy consumption in solar-powered multi-wavelength LED systems.',
+        'A solar-powered LED wound-care prototype developed for an academic engineering exhibition and subsequently extended into computational research on optical delivery, thermal behaviour and energy efficiency.',
       overview:
-        'LUMOVITA is a computational multiphysics research project developed to investigate the interaction between optical, thermal and electrical processes in solar-powered multi-wavelength LED systems. The framework explores adaptive optical dosimetry, predictive thermal management and energy optimisation through numerical modelling and simulation.',
+        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received a consolation prize at the exhibition. Two years later, I revisited the original engineering concept through computational research. With the original prototype unavailable for further experimentation, I developed a simulation-based framework to investigate optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems. The project connects practical hardware development with computational engineering and academic research.',
+      overviewParagraphs: [
+        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received a consolation prize at the exhibition.',
+        'Two years later, I revisited the original engineering concept through computational research. With the original prototype unavailable for further experimentation, I developed a simulation-based framework to investigate optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems.',
+        'The project connects practical hardware development with computational engineering and academic research.',
+      ],
+      engineeringJourney: [
+        {
+          step: '01',
+          title: 'Concept Development',
+          description: 'Explored the possibility of integrating solar charging with an LED-based wound-care device.',
+          icon: 'Lightbulb',
+        },
+        {
+          step: '02',
+          title: 'Working Hardware Prototype',
+          description: 'Developed and demonstrated a functional physical prototype at the Prakalp Project Expo.',
+          detail: 'Consolation Prize — KMIT',
+          icon: 'Cpu',
+        },
+        {
+          step: '03',
+          title: 'Computational Investigation',
+          description: 'Approximately two years later, revisited the concept through mathematical modelling and integrated computational simulation.',
+          icon: 'LineChart',
+        },
+        {
+          step: '04',
+          title: 'Research Manuscript',
+          description: 'Submitted the resulting computational research manuscript to Health and Technology.',
+          detail: 'Submitted 17 December 2026',
+          icon: 'FileText',
+        },
+      ],
+      physicalHardwareView: {
+        summary:
+          'Confirmed functional hardware elements from the original Prakalp Project Expo prototype demonstrated at Keshav Memorial Institute of Technology (Consolation Prize).',
+        note:
+          'Only confirmed hardware functions are listed below. Specific battery capacities, controller part numbers, exact LED wavelengths, and circuit measurements are intentionally omitted where documentation is unavailable.',
+        components: [
+          {
+            component: 'Solar Charging Source',
+            function: 'Integrated solar energy input providing power harvesting for portable charging.',
+          },
+          {
+            component: 'Electrical Power Delivery',
+            function: 'Electrical supply routing between the charging source and the LED illumination assembly.',
+          },
+          {
+            component: 'LED-Based Illumination',
+            function: 'LED-based wound-care illumination unit built into the exhibition prototype.',
+          },
+          {
+            component: 'Physical Prototype Assembly',
+            function: 'Integrated hardware enclosure constructed for live academic exhibition demonstration.',
+          },
+          {
+            component: 'Functional Demonstration',
+            function: 'Demonstrated live at the KMIT Prakalp Project Expo, earning a Consolation Prize.',
+          },
+        ],
+      },
+      dualResults: {
+        physical: [
+          'Working physical prototype developed.',
+          'Solar charging incorporated.',
+          'Demonstrated at the Prakalp Project Expo.',
+          'Received a Consolation Prize.',
+        ],
+        computational: [
+          'Computational multiphysics framework developed.',
+          'Optical and thermal behaviour investigated.',
+          'Energy consumption and optimisation studied.',
+          'Research manuscript submitted to Health and Technology (17 December 2026).',
+        ],
+      },
       problemStatement:
-        'Before fabricating solar-powered optical hardware, engineers need coupled electrical, thermal, optical and energy-budget simulations to evaluate design feasibility and identify trade-offs early.',
+        'Exploring how solar charging can power an LED-based wound-care prototype for low-resource settings, and later investigating how optical delivery, thermal behaviour and energy consumption interact when the original prototype is unavailable for further experimentation.',
       targetAudience:
-        'Engineering and research reviewers evaluating computational reproducibility, multiphysics modelling and solar-energy simulation.',
+        'Engineering reviewers, academic faculty and researchers examining how an initial exhibition prototype progressed into computational multiphysics research.',
       motivation:
-        'Build a parameterized, reproducible simulation platform uniting electrical, optical, thermal and energy subsystems under a single documented configuration.',
+        'Build a working solar-powered LED demonstration for the Prakalp Project Expo, then revisit the concept two years later through reproducible numerical simulation.',
       proposedSolution:
-        'Centralized 122 documented engineering parameters feeding coupled Python simulation models for solar and electrical power, battery behaviour, LED optical modelling, thermal modelling, predictive thermal management and energy optimisation — paired with an interactive Streamlit virtual laboratory.',
+        'First constructed and demonstrated a working solar-powered LED hardware prototype at KMIT. Two years later, developed a coupled Python computational framework with 122 documented parameters across solar/electrical, optical, thermal and energy-optimisation subsystems paired with a Streamlit virtual laboratory.',
       architecture: {
         overview:
-          'Computational model flow: System parameters & environmental inputs → Solar & electrical energy modelling → LED optical modelling → Thermal modelling → Predictive thermal management → Integrated simulation & evaluation → Energy optimisation & output analysis.',
+          'Two distinct engineering phases connected by the same concept: (A) the original Prakalp Expo working physical prototype, and (B) the subsequent computational multiphysics framework implemented in Python.',
         layers: [
           {
             name: 'System Parameters & Solar/Electrical Models',
@@ -886,85 +1060,87 @@ export const portfolioData: PortfolioConfig = {
         ],
       },
       technologies: [
+        'Hardware Prototyping',
+        'Solar Energy',
+        'LED Systems',
         'Python',
-        'Scientific Computing',
-        'Numerical Simulation',
+        'Multiphysics Simulation',
         'Optical Modelling',
         'Thermal Simulation',
         'Energy Optimisation',
         'Streamlit',
       ],
       keyFeatures: [
-        'Centralized parameter registry containing 122 documented parameters',
+        'Working solar-powered LED wound-care hardware prototype demonstrated at KMIT Prakalp Project Expo (Consolation Prize)',
+        'Subsequent computational multiphysics study with 122 documented parameters',
         'Solar energy, electrical power and battery behaviour modelling',
         'Multi-wavelength LED optical power distribution and dosimetry simulation',
-        'Integrated thermal modelling and predictive thermal management',
-        'Energy consumption analysis and computational optimisation over hourly solar inputs (8,784 hours)',
+        'Integrated thermal modelling, predictive thermal management and energy optimisation over hourly solar inputs (8,784 hours)',
         'Interactive Streamlit virtual laboratory for reproducible parameterized simulation runs',
       ],
       swaranContribution: [
-        'Formulated the coupled computational multiphysics study and centralized 122-parameter registry',
-        'Coordinated the Python simulation modules and interactive Streamlit virtual laboratory',
-        'Presented an earlier LUMOVITA entry at KMIT Prakalp Project Expo (Consolation Prize), kept distinct from the computational manuscript',
+        'Contributed to the working solar-powered LED wound-care prototype demonstrated at the KMIT Prakalp Project Expo (Consolation Prize)',
+        'Approximately two years later, formulated the coupled computational multiphysics study and centralized 122-parameter registry',
+        'Coordinated the Python simulation modules, Streamlit virtual laboratory and manuscript submission to Health and Technology',
       ],
       developmentApproach: {
-        label: 'Computational Research & Simulation',
+        label: 'Hardware Prototyping & Computational Research',
         description:
-          'Developed as a parameterized Python computational simulation and interactive Streamlit virtual laboratory rather than physical hardware fabrication.',
+          'Combines an initial hands-on physical exhibition prototype with a later simulation-based computational research framework developed when the original hardware was unavailable for further experimentation.',
       },
       technicalChallenges: [
+        {
+          challenge: 'Investigating the Concept Without the Original Prototype',
+          solution: 'Revisited the exhibition concept through parameterized computational modelling and coupled multiphysics simulation rather than claiming unperformed hardware tests.',
+        },
         {
           challenge: 'Eliminating Parameter Drift Across Coupled Models',
           solution: 'Consolidated 122 documented parameters into a single centralized configuration referenced across simulation modules.',
         },
-        {
-          challenge: 'Balancing Optical, Thermal and Energy Constraints',
-          solution: 'Coupled optical output, thermal response and hourly solar energy budgets inside a single integrated simulation framework.',
-        },
       ],
       engineeringDecisions: [
         {
-          decision: 'Computational Evaluation Prior to Hardware Fabrication',
-          rationale: 'Studies subsystem interactions numerically before committing to physical prototyping or claiming hardware validation.',
+          decision: 'Separate Physical Exhibition Outcomes From Simulation Research',
+          rationale: 'Preserves credit for the working Prakalp Expo prototype while explicitly documenting that the later computational framework was not experimentally compared against it.',
         },
       ],
       implementationNotes: {
         implemented: [
-          'Centralized 122-parameter Python simulation codebase',
-          'Coupled solar/electrical, battery, optical, thermal and energy-optimisation models',
-          'Interactive Streamlit virtual laboratory interface',
+          'Working solar-powered LED wound-care hardware prototype (Prakalp Project Expo · Consolation Prize)',
+          'Centralized 122-parameter Python computational multiphysics framework and Streamlit virtual laboratory',
+          'Research manuscript submitted to Health and Technology (17 December 2026)',
         ],
         planned: [
-          'Physical hardware experimentation and calibrated instrument measurement',
-          'Independent domain validation outside the current computational scope',
+          'Experimental comparison between computational predictions and instrumented physical hardware',
+          'Formal biological or clinical evaluation outside the current academic scope',
         ],
       },
       evaluationSummary: {
         metrics: [
-          { label: 'Parameter Registry', value: '122 Parameters', note: 'Centralized configuration' },
+          { label: 'Hardware Prototype', value: 'Completed', note: 'Prakalp Expo · Consolation' },
+          { label: 'Parameter Registry', value: '122 Parameters', note: 'Computational framework' },
           { label: 'Solar Input Series', value: '8,784 Hours', note: 'Simulation time series' },
-          { label: 'Evaluation Type', value: 'Simulation Only', note: 'No hardware measurements' },
-          { label: 'Academic Expo', value: 'Prakalp Consolation', note: 'Distinct expo entry' },
+          { label: 'Manuscript', value: 'Submitted', note: 'Health & Technology · Dec 2026' },
         ],
         methodology:
-          'Evaluated strictly through computational modelling and numerical simulation. No manufactured device, measured operating temperatures, battery percentages, or clinical efficacy claims are made.',
+          'LUMOVITA spans two distinct engineering accomplishments: functional hardware operation demonstrated at the KMIT Prakalp Project Expo, and a subsequent computational simulation study in Python. The computational model was not experimentally compared against the original physical prototype.',
         limitations: [
-          'The framework is evaluated through computational modelling and simulation. Physical hardware experiments and clinical validation remain outside the current research scope.',
-          'The Prakalp Project Expo entry is distinct from the computational research manuscript and does not validate the computational framework physically.',
+          'The computational study extends the original hardware concept through numerical simulation. The original prototype was unavailable for experimental comparison, and clinical effectiveness has not been established through this study.',
+          'LUMOVITA is neither a certified medical device nor a clinically validated treatment.',
         ],
       },
       demoNotice:
-        'The framework is evaluated through computational modelling and simulation. Physical hardware experiments and clinical validation remain outside the current research scope. Image shown is a Conceptual Render · Virtual Prototype.',
+        'Image shown is a Conceptual Engineering Render illustrating the multi-wavelength LED concept — not a photograph of the original exhibition prototype. No verified photograph of the original prototype is currently uploaded.',
       mockupIsIllustrative: true,
       futureImprovements: [
-        'Physical bench prototyping and calibrated optical/thermal instrumentation',
-        'External domain review following manuscript evaluation',
+        'Instrumented bench comparison against physical hardware prototypes',
+        'Upload verified original exhibition prototype photographs to the project gallery if recovered',
       ],
       metricsOrHighlights: [
+        { label: 'Hardware', value: 'Prakalp Consolation' },
         { label: 'Parameters', value: '122 Documented' },
-        { label: 'Horizon', value: '8,784-Hour Series' },
         { label: 'Status', value: 'Completed' },
-        { label: 'Expo Entry', value: 'Prakalp Consolation' },
+        { label: 'Manuscript', value: 'Submitted Dec 2026' },
       ],
     },
     {
@@ -1233,21 +1409,21 @@ export const portfolioData: PortfolioConfig = {
   milestones: [
     {
       id: 'lumovita-framework',
-      period: 'Dec 2026',
-      dateNote: 'Repo published 15 Dec 2026 · Manuscript submitted 17 Dec 2026',
-      type: 'Research & Development',
-      categories: ['Research & Development', 'Research', 'Product Development'],
-      title: 'LUMOVITA — Computational Multiphysics Framework',
-      organization: 'Independent Computational Research',
+      period: 'Prakalp Expo – Dec 2026',
+      dateNote: 'Research repo published 15 Dec 2026 · Manuscript submitted 17 Dec 2026',
+      type: 'Engineering & Research',
+      categories: ['Engineering & Research', 'Research', 'Product Development', 'Award'],
+      title: 'LUMOVITA — From Hardware Prototype to Computational Research',
+      organization: 'Keshav Memorial Institute of Technology',
       location: 'Hyderabad, India',
       description:
-        'Built a Python-based virtual prototype and interactive Streamlit laboratory with 122 documented parameters to model coupled optical delivery, thermal behaviour, electrical operation and energy consumption in solar-powered multi-wavelength LED systems.',
+        'Developed a working solar-powered LED wound-care prototype that received a consolation prize at the Prakalp Project Expo. Subsequently extended the concept through computational research into optical delivery, thermal management and energy optimisation.',
+      nestedAchievement: 'Consolation Prize — Prakalp Project Expo',
       researchMilestone: {
-        summary:
-          'Submitted the associated computational multiphysics manuscript to Health and Technology on 17 December 2026.',
+        summary: 'Manuscript submitted to Health and Technology, December 2026.',
         editorialStatus: 'With Editor · 20 December 2026',
       },
-      tags: ['Virtual Prototype', 'Multiphysics', 'Streamlit', 'Submitted Manuscript'],
+      tags: ['Hardware Prototype', 'Solar Energy', 'Multiphysics Simulation'],
       isCurrent: false,
       isPrimary: true,
       projectId: 'lumovita',
@@ -1310,19 +1486,6 @@ export const portfolioData: PortfolioConfig = {
         'Undergraduate program in the Project School Cohort with an 8.7 / 10 CGPA across core computer science and applied AI coursework.',
       tags: ['8.7 CGPA', 'Expected 2028'],
       isCurrent: true,
-      isPrimary: true,
-    },
-    {
-      id: 'prakalp-award',
-      period: '2025',
-      type: 'Award',
-      categories: ['Award'],
-      title: 'LUMOVITA — Academic Project Expo',
-      organization: 'Keshav Memorial Institute of Technology (KMIT)',
-      location: 'Hyderabad, India',
-      description:
-        'Received a Consolation Prize at the KMIT Prakalp Project Expo for an earlier LUMOVITA project expo entry, recognized separately from the later computational multiphysics framework and manuscript.',
-      tags: ['Project Expo Entry', 'Academic Award'],
       isPrimary: true,
     },
     {

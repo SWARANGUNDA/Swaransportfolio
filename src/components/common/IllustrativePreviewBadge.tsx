@@ -10,6 +10,7 @@ export type PreviewBadgeLabel =
   | 'Simulation Preview'
   | 'Research Workflow'
   | 'Conceptual Security Workflow'
+  | 'Conceptual Engineering Render'
   | 'Application Preview'
   | 'Actual Application Screenshot';
 
