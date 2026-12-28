@@ -3,6 +3,7 @@ import { Preloader } from './components/loader/Preloader';
 import { CustomCursor } from './components/common/CustomCursor';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { MotionProvider } from './context/MotionContext';
 import { Navbar } from './components/navigation/Navbar';
 import { HeroSection } from './components/home/HeroSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
@@ -107,6 +108,7 @@ export const App: React.FC = () => {
   }
 
   return (
+    <MotionProvider>
     <ErrorBoundary fullPage>
       {/* Skip to content link for keyboard accessibility */}
       <a
@@ -170,6 +172,7 @@ export const App: React.FC = () => {
         </Suspense>
       )}
     </ErrorBoundary>
+    </MotionProvider>
   );
 };
 

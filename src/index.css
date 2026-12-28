@@ -444,6 +444,77 @@ html.light #projects .project-showcase-card .bg-lime-brand {
   color: #080B10 !important;
 }
 
+/* =========================================================
+   CINEMATIC RESEARCH SHOWCASE CARDS (Matches Selected Work)
+========================================================= */
+.research-showcase-card {
+  border-color: color-mix(in srgb, var(--research-accent, #21E6D2) 22%, transparent);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.research-showcase-card:hover,
+.research-showcase-card:focus-within {
+  border-color: color-mix(in srgb, var(--research-accent, #21E6D2) 56%, transparent);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
+}
+
+@keyframes researchThermalBreathe {
+  0%, 100% {
+    opacity: 0.56;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.03);
+  }
+}
+
+.research-thermal-breathe {
+  animation: researchThermalBreathe 7.5s ease-in-out infinite;
+}
+
+html.light #research {
+  background-color: var(--background-secondary) !important;
+}
+
+html.light #research > div > div > div > h2,
+html.light #research > div > div > div > h2 span.text-white {
+  color: #0B1220 !important;
+}
+
+html.light #research .research-showcase-card {
+  background-color: #0B1016 !important;
+  box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.35);
+}
+
+html.light #research .research-showcase-card .text-white,
+html.light #research .research-showcase-card .text-slate-100 {
+  color: #F5F7FA !important;
+}
+
+html.light #research .research-showcase-card .text-slate-200,
+html.light #research .research-showcase-card .text-slate-300 {
+  color: #CBD5E1 !important;
+}
+
+html.light #research .research-showcase-card .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+html.light #research .research-showcase-card .text-emerald-300 {
+  color: #6EE7B7 !important;
+}
+
+html.light #research .research-showcase-card .text-violet-200 {
+  color: #DDD6FE !important;
+}
+
+html.light #research .research-showcase-card .bg-lime-brand {
+  background-color: #D8FF58 !important;
+  color: #080B10 !important;
+}
+
 /* Reduced motion support globally */
 @media (prefers-reduced-motion: reduce) {
   html {

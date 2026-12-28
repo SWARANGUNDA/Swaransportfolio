@@ -89,7 +89,7 @@ export const HeroPortrait: React.FC = () => {
           alt={`Portrait of ${portfolioData.personal.name}, AI/ML and Full-Stack Engineer`}
           width={490}
           height={580}
-          fetchPriority="high"
+          {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
           className="w-full h-auto object-contain object-top pointer-events-none max-h-[255px] sm:max-h-[400px] lg:max-h-[540px]"
           style={{
             WebkitMaskImage:

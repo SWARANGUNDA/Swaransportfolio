@@ -20,6 +20,7 @@ interface CinematicProjectCardProps {
   isFiltered?: boolean;
   onViewCaseStudy: (project: Project, triggerEl: HTMLButtonElement) => void;
   onExpandPreview: (project: Project, triggerEl: HTMLElement) => void;
+  onOpenResearch?: (manuscriptId: string) => void;
 }
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
@@ -36,6 +37,7 @@ export const CinematicProjectCard = React.forwardRef<
     isFiltered = false,
     onViewCaseStudy,
     onExpandPreview,
+    onOpenResearch,
   },
   forwardedRef
 ) {
@@ -203,6 +205,15 @@ export const CinematicProjectCard = React.forwardRef<
             >
               {project.cardDescription}
             </motion.p>
+
+            {project.engineeringHighlight && (
+              <p
+                className="font-mono text-[11px] text-slate-400 tracking-wide"
+                style={{ color: `color-mix(in srgb, ${visualConfig.accent} 78%, #E2E8F0)` }}
+              >
+                {project.engineeringHighlight}
+              </p>
+            )}
           </div>
 
           {/* RIGHT / MIDDLE CINEMATIC IMAGE */}
@@ -256,8 +267,10 @@ export const CinematicProjectCard = React.forwardRef<
                 repositoryUrl={project.repositoryUrl}
                 repositoryStatus={project.repositoryStatus}
                 demoUrl={project.demoUrl}
+                researchId={project.researchId}
                 accentColor={visualConfig.accent}
                 onViewCaseStudy={(el) => onViewCaseStudy(project, el)}
+                onOpenResearch={onOpenResearch}
               />
             </motion.div>
           </div>

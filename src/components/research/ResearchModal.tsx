@@ -48,6 +48,11 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
   }, [manuscript?.id]);
 
+  // Reset scroll container to top whenever switching research tabs
+  useEffect(() => {
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [activeTab]);
+
   useEffect(() => {
     if (!manuscript) return;
     const prevOverflow = document.body.style.overflow;
@@ -179,7 +184,10 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
           </div>
 
           {/* Body */}
-          <div ref={bodyRef} className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6 text-slate-300">
+          <div
+            ref={bodyRef}
+            className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6 text-slate-300 scroll-pt-6"
+          >
             <header className="space-y-2 border-b border-white/10 pb-5">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                 <span className={`px-2.5 py-0.5 rounded-full border font-semibold ${statusBadge}`}>
@@ -242,7 +250,7 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                     className="h-10 px-4 rounded-xl bg-dark-800 border border-white/15 hover:border-cyan-400/50 text-xs font-mono text-white inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                    <span>Open Related Engineering Project ({manuscript.shortTitle})</span>
+                    <span>View Engineering Case Study ↗</span>
                   </button>
                 )}
               </div>
@@ -425,7 +433,7 @@ export const ResearchModal: React.FC<ResearchModalProps> = ({
                       className="h-10 px-4 rounded-xl bg-dark-800 border border-white/15 hover:border-cyan-400/50 text-white font-mono text-xs inline-flex items-center gap-2 cursor-pointer"
                     >
                       <FolderGit2 className="w-4 h-4 text-cyan-400" />
-                      <span>Related Engineering Project</span>
+                      <span>View Engineering Case Study ↗</span>
                     </button>
                   )}
                 </div>

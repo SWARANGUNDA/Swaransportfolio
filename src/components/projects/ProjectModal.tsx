@@ -62,6 +62,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }
   }, [project?.id]);
 
+  // Reset modal scroll container whenever switching tabs so headings stay visible
+  useEffect(() => {
+    if (bodyScrollRef.current) {
+      bodyScrollRef.current.scrollTop = 0;
+    }
+  }, [activeTab]);
+
   // Body scroll lock, Escape / Arrow keys, initial focus
   useEffect(() => {
     if (!project) return;
@@ -246,7 +253,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {/* Scrollable Body */}
           <div
             ref={bodyScrollRef}
-            className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-8 text-slate-300"
+            className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-8 text-slate-300 scroll-pt-6"
           >
             {/* Title Banner */}
             <header className="space-y-2 border-b border-white/10 pb-5">

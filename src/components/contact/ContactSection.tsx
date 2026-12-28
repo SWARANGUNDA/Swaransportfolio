@@ -12,6 +12,7 @@ import {
   FileDown,
   AlertCircle,
   ExternalLink,
+  ArrowUpRight,
 } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { portfolioData } from '../../data/portfolioData';
@@ -86,8 +87,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
         <SectionHeading
           number="06"
           category="GET IN TOUCH"
-          title="Let's work together."
-          subtitle={availability.detail}
+          title="Let's build something meaningful."
+          subtitle="I'm currently open to AI/ML internships, software engineering internships and research collaborations. Feel free to reach out to discuss an opportunity or project."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -100,12 +101,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
               </span>
             )}
 
-            <div className="p-4 rounded-xl bg-dark-950 border border-white/10 flex items-center justify-between gap-2">
+            <div className="p-4 rounded-xl bg-dark-950 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
                 <a
                   href={`mailto:${contact.email}`}
-                  className="font-mono text-xs sm:text-sm text-white hover:text-cyan-400 truncate transition-colors"
+                  className="font-mono text-xs sm:text-sm text-white hover:text-cyan-400 break-all sm:truncate transition-colors"
                 >
                   {contact.email}
                 </a>
@@ -113,7 +114,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="h-9 px-3 rounded-lg bg-dark-800 border border-white/10 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="self-start sm:self-center h-9 px-3 rounded-lg bg-dark-800 border border-white/10 text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
                 aria-label="Copy email address"
               >
                 {copiedEmail ? (
@@ -181,33 +182,90 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenResume }) 
             </div>
           </div>
 
-          {/* Contact Form (Real submission when configured; honest fallback otherwise) */}
-          <div className="lg:col-span-7 rounded-2xl bg-dark-900 border border-white/10 p-6 sm:p-8">
+          {/* Contact Form when backend endpoint is configured; intentional email-first experience otherwise */}
+          <div className="lg:col-span-7 rounded-2xl bg-dark-900 border border-white/10 p-6 sm:p-8 flex flex-col justify-between gap-6">
             {!contactEnabled ? (
-              <div className="space-y-4 py-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>Direct web form endpoint is not configured in this environment</span>
+              <div className="space-y-6">
+                <div className="space-y-2.5">
+                  <span className="font-mono text-xs uppercase tracking-widest text-cyan-400 font-semibold block">
+                    Direct Correspondence
+                  </span>
+                  <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
+                    Prefer a direct message?
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-[58ch]">
+                    Email is the fastest way to reach me regarding AI/ML internships, software engineering roles, campus placements, or research collaborations.
+                  </p>
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed max-w-[60ch]">
-                  To avoid fake confirmations, the inline form is paused until a free-tier endpoint (such as Formspree or Web3Forms) is set via <code className="font-mono text-cyan-400">VITE_CONTACT_ENDPOINT</code>. Please email me directly—I&apos;m happy to respond.
-                </p>
-                <div className="flex flex-wrap gap-3 pt-2">
+
+                <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={`mailto:${contact.email}?subject=${encodeURIComponent('Portfolio Inquiry')}`}
-                    className="h-11 px-5 rounded-xl bg-lime-brand text-dark-950 font-mono font-bold text-xs inline-flex items-center gap-2 hover:bg-lime-hover transition-colors"
+                    href={`mailto:${contact.email}?subject=${encodeURIComponent('Internship / Project Inquiry')}`}
+                    className="group h-12 px-6 rounded-xl bg-lime-brand text-dark-950 font-sans font-bold text-sm inline-flex items-center gap-2 hover:bg-lime-hover transition-all duration-200 hover:-translate-y-0.5"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Open Email App</span>
+                    <span>Send Email</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
+
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="h-11 px-5 rounded-xl bg-dark-800 border border-white/10 text-slate-200 font-mono text-xs inline-flex items-center gap-2 hover:bg-dark-700 transition-colors cursor-pointer"
+                    className="h-12 px-5 rounded-xl bg-dark-800 border border-white/15 text-slate-100 font-mono text-xs inline-flex items-center gap-2 hover:border-cyan-400/50 hover:text-white transition-colors cursor-pointer"
                   >
-                    {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                    <span>{copiedEmail ? 'Email Copied' : 'Copy Email Address'}</span>
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        <span>Email Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 text-cyan-400" />
+                        <span>Copy Email</span>
+                      </>
+                    )}
                   </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-white/10 font-mono text-xs">
+                  <a
+                    href={contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl bg-dark-950 border border-white/10 hover:border-cyan-400/45 text-slate-200 hover:text-white inline-flex items-center justify-between gap-2 transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Linkedin className="w-4 h-4 text-cyan-400" />
+                      <span>LinkedIn</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                  </a>
+
+                  <a
+                    href={contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl bg-dark-950 border border-white/10 hover:border-cyan-400/45 text-slate-200 hover:text-white inline-flex items-center justify-between gap-2 transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Github className="w-4 h-4 text-cyan-400" />
+                      <span>GitHub</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                  </a>
+
+                  {resumeEnabled && (
+                    <button
+                      type="button"
+                      onClick={onOpenResume}
+                      className="px-4 py-3 rounded-xl bg-dark-950 border border-white/10 hover:border-lime-brand/50 text-slate-200 hover:text-lime-brand inline-flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <FileDown className="w-4 h-4 text-lime-brand" />
+                        <span>Download Resume</span>
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
             ) : submitState === 'success' ? (

@@ -8,7 +8,30 @@ export const manuscripts: Manuscript[] = [
     fullTitle:
       'TeleMed-M3: Dynamic Imputation-Free Multimodal Learning for Explainable Metabolic Disease Risk Stratification',
     cardCategory: 'Multimodal ML · Healthcare AI',
+    researchIndex: '01 / MACHINE LEARNING RESEARCH',
+    shortResearchTitle: 'Explainable Multimodal Learning for Metabolic Disease Risk Assessment',
+    methodologyTags: [
+      'Multimodal ML',
+      'Dynamic Routing',
+      'TreeSHAP',
+      'Ensemble Learning',
+    ],
     accentTheme: 'emerald-cyan',
+    accentColor: '#21E6D2',
+    secondaryAccent: '#34D399',
+    glowColor: 'rgba(33, 230, 210, 0.17)',
+    secondaryGlow: 'rgba(52, 211, 153, 0.12)',
+    visual: {
+      type: 'multimodal-routing',
+      alt: 'Conceptual scientific diagram showing Clinical, Wearable/CGM, and Gut Microbiome data streams routed into specialized ensemble expert nodes with TreeSHAP explainability links',
+      objectPosition: 'center center',
+      objectFit: 'contain',
+      desktopScale: 1,
+      mobileScale: 1,
+      hoverScale: 1.03,
+      caption: 'Conceptual Research Visualization',
+      visualizationType: 'routing-architecture',
+    },
     journal: 'SN Computer Science',
     submissionDate: '12 November 2026',
     submissionMonthYear: 'November 2026',
@@ -26,7 +49,7 @@ export const manuscripts: Manuscript[] = [
     researchQuestion:
       'Can deterministic modality-subset routing combined with specialized tree ensembles and out-of-fold probability stacking maintain reliable metabolic risk discrimination across incomplete multimodal profiles without imputing absent modalities?',
     cardSummary:
-      'Investigates how multimodal machine learning systems can estimate metabolic disease risk when entire input modalities are unavailable. The framework combines clinical, wearable and gut microbiome information through dynamic routing and specialized predictive models.',
+      'Investigating how machine learning models can estimate metabolic disease risk when entire health data sources are unavailable, using dynamic modality routing and explainable predictions.',
     abstractSummary:
       'Evaluates a modular, imputation-free multimodal framework predicting five metabolic conditions (T2D, Prediabetes, High Adiposity Risk, Metabolic Syndrome, and NAFLD) across three input blocks (82 features) using 15 expert classifiers, seven non-empty routing pathways, five-fold stratified out-of-fold L2 logistic regression stacking, TreeSHAP attributions, and guideline-grounded Medical RAG.',
     methodology: [
@@ -108,7 +131,40 @@ export const manuscripts: Manuscript[] = [
     fullTitle:
       'LUMOVITA: A Computational Multiphysics Framework for Adaptive Optical Dosimetry, Predictive Thermal Management, and Energy Optimization of Solar-Powered Multi-Wavelength LED Systems',
     cardCategory: 'Computational Multiphysics · Energy',
+    researchIndex: '02 / COMPUTATIONAL ENGINEERING',
+    shortResearchTitle: 'Multiphysics Simulation of Solar-Powered LED Systems',
+    methodologyTags: [
+      'Multiphysics Modelling',
+      'Optical Dosimetry',
+      'Thermal Simulation',
+      'Energy Optimisation',
+    ],
     accentTheme: 'violet-amber',
+    accentColor: '#FBBF24',
+    secondaryAccent: '#F97316',
+    glowColor: 'rgba(249, 115, 22, 0.18)',
+    secondaryGlow: 'rgba(56, 189, 248, 0.10)',
+    visual: {
+      type: 'lumovita-multiphysics',
+      src: '/images/projects/lumovita/lumovita-visual.png',
+      webpSrcSet: [
+        '/images/projects/lumovita/lumovita-visual-480.webp 480w',
+        '/images/projects/lumovita/lumovita-visual-768.webp 768w',
+        '/images/projects/lumovita/lumovita-visual-1024.webp 1024w',
+        '/images/projects/lumovita/lumovita-visual-1440.webp 1440w',
+      ].join(', '),
+      sizes: '(max-width: 1023px) 100vw, 760px',
+      width: 1672,
+      height: 941,
+      alt: 'Exploded multi-wavelength LED module illustrating the optical cover, emitter array, simulation PCB, and finned heatsink of the LUMOVITA V3 computational virtual prototype',
+      objectPosition: 'center center',
+      objectFit: 'contain',
+      desktopScale: 1.02,
+      mobileScale: 1,
+      hoverScale: 1.05,
+      caption: 'Computational Model · Virtual Prototype',
+      visualizationType: 'exploded-multiphysics',
+    },
     journal: 'Health and Technology',
     submissionDate: '17 December 2026',
     submissionMonthYear: 'December 2026',
@@ -127,7 +183,7 @@ export const manuscripts: Manuscript[] = [
     researchQuestion:
       'How can a single parameterized multiphysics simulation framework couple optical dosimetry, predictive thermal management, electrical storage limits, and hourly solar energy dispatch to study system feasibility computationally?',
     cardSummary:
-      'Investigates the computational modelling and optimization of solar-powered multi-wavelength LED systems through an integrated multiphysics framework. The research explores interactions between optical delivery, thermal behaviour, electrical operation and energy consumption using a virtual prototype.',
+      'Investigating the interaction between optical delivery, thermal behaviour and energy consumption in solar-powered multi-wavelength LED systems through computational modelling.',
     abstractSummary:
       'Presents LUMOVITA V3.0, a reproducible computational research platform unifying 122 documented parameters across electrical/battery storage models, 6×6 multi-wavelength Lambertian optical optimization, 3-node predictive thermal ODE control, and hourly solar energy dispatch policies for Hyderabad (2024).',
     methodology: [
@@ -197,8 +253,8 @@ export const manuscripts: Manuscript[] = [
     repositoryUrl: 'https://github.com/SWARANGUNDA/Lumovita',
     authors: 'Gunda Swaran',
     institution: 'Department of Computer Science and Engineering, Keshav Memorial Institute of Technology, Hyderabad',
-    previewImage: '/lumovita.jpg',
-    previewImageAlt: 'Conceptual device render of the LUMOVITA solar-powered multi-wavelength LED system',
+    previewImage: '/images/projects/lumovita/lumovita-visual.png',
+    previewImageAlt: 'Exploded multi-wavelength LED module render for the LUMOVITA V3 computational virtual prototype',
     featured: true,
   },
 ];

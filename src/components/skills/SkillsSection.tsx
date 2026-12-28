@@ -12,7 +12,9 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenProject }) =
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
 
   const relatedProjects = selectedSkill
-    ? portfolioData.projects.filter((p) => selectedSkill.projectIds.includes(p.id))
+    ? portfolioData.projects.filter((p) =>
+        new Set(selectedSkill.projectIds).has(p.id)
+      )
     : [];
 
   return (
@@ -24,8 +26,18 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenProject }) =
           number="03"
           category="EVIDENCE-BASED STACK"
           title="Technical Expertise"
-          subtitle="Select any skill to view the projects, research, or coursework where it has been applied."
+          subtitle="Numbers indicate how many projects use each technology. Select a skill to explore the related work."
         />
+
+        {/* Evidence Legend */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 -mt-4 font-mono text-[11px] text-slate-400">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+            <span>Badge count = unique linked projects (+ portfolio where applicable)</span>
+          </span>
+          <span className="text-slate-500">•</span>
+          <span>No arbitrary proficiency scores or percentages</span>
+        </div>
 
         {/* Selected Skill Evidence Panel */}
         {selectedSkill && (
@@ -92,12 +104,19 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenProject }) =
               <div className="flex flex-wrap gap-1.5">
                 {group.skills.map((skill) => {
                   const isActive = selectedSkill?.name === skill.name;
-                  const count = skill.projectIds.length + (skill.includePortfolio ? 1 : 0);
+                  const uniqueProjectCount = new Set(skill.projectIds).size;
+                  const count = uniqueProjectCount + (skill.includePortfolio ? 1 : 0);
                   return (
                     <button
                       key={skill.name}
                       type="button"
+                      aria-pressed={isActive}
                       onClick={() => setSelectedSkill(isActive ? null : skill)}
+                      title={
+                        count > 0
+                          ? `${skill.name} — ${skill.evidence} (${count} linked ${count === 1 ? 'project' : 'projects'})`
+                          : `${skill.name} — ${skill.evidence}`
+                      }
                       className={`px-2.5 py-1.5 rounded-lg border font-mono text-xs transition-colors cursor-pointer flex items-center gap-1.5 ${
                         isActive
                           ? 'bg-lime-brand text-dark-950 border-lime-brand font-bold'
@@ -106,7 +125,9 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenProject }) =
                     >
                       <span>{skill.name}</span>
                       {count > 0 && !isActive && (
-                        <span className="text-[10px] text-cyan-400">{count}</span>
+                        <span className="text-[10px] text-cyan-400 font-semibold" aria-label={`${count} linked projects`}>
+                          {count}
+                        </span>
                       )}
                     </button>
                   );

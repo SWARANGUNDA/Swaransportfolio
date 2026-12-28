@@ -143,6 +143,7 @@ export interface Project {
   demoUrl?: string;
   demoStatus?: string;
   researchId?: string;
+  engineeringHighlight?: string;
   developmentPeriod: string;
   status: ProjectStatus;
   accentColor: string;
@@ -223,7 +224,30 @@ export interface Manuscript {
   shortTitle: string;
   fullTitle: string;
   cardCategory: string;
+  researchIndex: string;
+  shortResearchTitle: string;
+  methodologyTags: string[];
   accentTheme: 'emerald-cyan' | 'violet-amber';
+  accentColor: string;
+  secondaryAccent: string;
+  glowColor: string;
+  secondaryGlow: string;
+  visual: {
+    type: 'multimodal-routing' | 'lumovita-multiphysics';
+    src?: string;
+    webpSrcSet?: string;
+    sizes?: string;
+    width?: number;
+    height?: number;
+    alt: string;
+    objectPosition: string;
+    objectFit: 'contain' | 'cover';
+    desktopScale: number;
+    mobileScale: number;
+    hoverScale: number;
+    caption: string;
+    visualizationType: string;
+  };
   journal: string;
   submissionDate: string;
   submissionMonthYear: string;

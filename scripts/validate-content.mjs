@@ -79,6 +79,7 @@ const forbiddenPatterns = [
   { regex: /Battery Reserve.*94%|Operating Temp.*34\.2|4\.5 J\/cm|6\.0 J\/cm/i, label: 'Unverified hardcoded LUMOVITA telemetry' },
   { regex: /F\/B 1\.42|Shannon Index:\s*3\.84|68 ms/i, label: 'Unverified hardcoded TeleMed telemetry' },
   { regex: /24 Replies|182 Impressions/i, label: 'Unverified hardcoded SAMVAAD engagement' },
+  { regex: /Direct web form endpoint is not configured|Formspree|Web3Forms/i, label: 'Developer-facing contact form message leaked to UI' },
 ];
 
 for (const rel of scanFiles) {
@@ -88,6 +89,8 @@ for (const rel of scanFiles) {
     if (rel === 'README.md' && label.startsWith('Localhost')) continue;
     // Allow future editorial status enum union in types definition
     if (rel === 'src/types/portfolio.ts' && label.includes('Under Review')) continue;
+    // Allow env var docs inside README only
+    if (rel === 'README.md' && label.includes('contact form message')) continue;
     if (regex.test(content)) {
       errors.push(`${rel}: ${label}`);
     }

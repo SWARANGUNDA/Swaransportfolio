@@ -7,8 +7,10 @@ interface ProjectActionsProps {
   repositoryUrl?: string;
   repositoryStatus: string;
   demoUrl?: string;
+  researchId?: string;
   accentColor: string;
   onViewCaseStudy: (triggerEl: HTMLButtonElement) => void;
+  onOpenResearch?: (manuscriptId: string) => void;
 }
 
 export const ProjectActions: React.FC<ProjectActionsProps> = ({
@@ -16,8 +18,10 @@ export const ProjectActions: React.FC<ProjectActionsProps> = ({
   repositoryUrl,
   repositoryStatus,
   demoUrl,
+  researchId,
   accentColor,
   onViewCaseStudy,
+  onOpenResearch,
 }) => {
   const hasValidRepo = isSafeExternalUrl(repositoryUrl);
   const hasDistinctDemo = isSafeExternalUrl(demoUrl) && demoUrl !== repositoryUrl;
@@ -65,6 +69,17 @@ export const ProjectActions: React.FC<ProjectActionsProps> = ({
           <span>Live Demo</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
+      )}
+
+      {researchId && onOpenResearch && (
+        <button
+          type="button"
+          onClick={() => onOpenResearch(researchId)}
+          className="h-10 px-2.5 text-slate-300 hover:text-lime-brand font-mono text-xs inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <span>Related Research</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </button>
       )}
     </div>
   );

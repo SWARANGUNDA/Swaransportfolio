@@ -49,7 +49,7 @@ export interface ContactResult {
 }
 
 /**
- * Submits the contact message to the configured public endpoint (Formspree / Web3Forms / serverless).
+ * Submits the contact message to the configured public delivery endpoint.
  * Never fakes success with a timer.
  */
 export const submitContactMessage = async (payload: ContactPayload): Promise<ContactResult> => {
@@ -62,7 +62,7 @@ export const submitContactMessage = async (payload: ContactPayload): Promise<Con
   if (!portfolioData.site.contactEnabled || !endpoint) {
     return {
       ok: false,
-      error: 'Direct form submission is not configured yet. Please email me directly or copy my email address.',
+      error: 'Direct messaging is temporarily unavailable. Please send an email directly or copy my email address.',
     };
   }
 

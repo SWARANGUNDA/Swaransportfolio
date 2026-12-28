@@ -39,10 +39,10 @@ export const portfolioData: PortfolioConfig = {
         "I'm open to internship opportunities, software engineering projects and relevant research collaborations.",
     },
     aboutParagraphs: [
-      "I'm Swaran Gunda, a Computer Science and Engineering student at Keshav Memorial Institute of Technology, Hyderabad (Class of 2028, 8.7/10 CGPA). My interests lie in applied machine learning, explainable AI and full-stack software development.",
-      "My research spans explainable multimodal machine learning and computational engineering, with manuscripts submitted to SN Computer Science and Health and Technology.",
-      "One of my most personal projects is SVH 360, a management platform inspired by the everyday challenges of running my family's nutrition centre. Working on it has given me experience translating business requirements into software features, database structures and user workflows.",
-      "I'm currently looking for internship opportunities where I can contribute to AI and software engineering projects while learning from experienced engineering teams.",
+      "I'm Swaran Gunda, a Computer Science undergraduate at Keshav Memorial Institute of Technology, Hyderabad.",
+      "My interest in engineering comes from observing everyday problems and finding practical ways to solve them. One example is SVH 360, a platform I'm building to simplify operations at my family's nutrition centre.",
+      "Alongside full-stack development, I explore explainable machine learning, cybersecurity and computational modelling through research-driven projects, with manuscripts submitted to SN Computer Science and Health and Technology.",
+      "I'm currently seeking opportunities to contribute to engineering teams, deepen my technical skills and build software that people can genuinely use.",
     ],
     beyondCode: {
       title: 'How I Work',
@@ -116,6 +116,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'Explainable multimodal machine learning for metabolic disease risk estimation with incomplete health data.',
       cardStatus: 'Research Prototype',
+      engineeringHighlight: '3 Modalities · 7 Routing Pathways · 15 Expert Classifiers',
       filterCategories: ['AI / ML', 'Research'],
       visual: {
         type: 'telemed',
@@ -324,6 +325,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'A management platform for customer records, attendance, inventory and daily nutrition centre operations.',
       cardStatus: 'In Development',
+      engineeringHighlight: 'Multi-Tenant Architecture · PostgreSQL RLS',
       filterCategories: ['Full-Stack'],
       visual: {
         type: 'svh360',
@@ -502,6 +504,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'A real-time social networking platform for multimedia sharing, messaging and group conversations.',
       cardStatus: 'Completed',
+      engineeringHighlight: 'Socket.IO Real-Time · Optional Redis · Docker Compose',
       filterCategories: ['Full-Stack'],
       visual: {
         type: 'samvaad',
@@ -701,6 +704,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'A virtual multiphysics platform for simulating optical, thermal and energy behaviour in solar-powered LED systems.',
       cardStatus: 'Virtual Prototype',
+      engineeringHighlight: '122-Parameter Registry · 8,784-Hour Solar Simulation',
       filterCategories: ['Research', 'Engineering'],
       visual: {
         type: 'lumovita',
@@ -910,6 +914,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'Exploring transformer-based language models for ransomware classification and defensive cybersecurity research.',
       cardStatus: 'Research Project',
+      engineeringHighlight: 'Defensive NLP · Transformer Representation Study',
       filterCategories: ['AI / ML', 'Research'],
       visual: {
         type: 'srdc',

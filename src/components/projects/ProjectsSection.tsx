@@ -5,7 +5,7 @@ import { portfolioData } from '../../data/portfolioData';
 import { Project, ProjectFilterCategory } from '../../types/portfolio';
 import { ProjectFilters } from './ProjectFilters';
 import { CinematicProjectCard } from './CinematicProjectCard';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { useMotionPreference } from '../../context/MotionContext';
 
 const ProjectModal = lazy(() =>
   import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
@@ -39,8 +39,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>('All');
   const [hasFiltered, setHasFiltered] = useState(false);
   const [enableStickyStack, setEnableStickyStack] = useState(false);
-  const [motionPaused, setMotionPaused] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const { reducedMotion, motionPaused, toggleMotionPaused } = useMotionPreference();
 
   const savedScrollYRef = useRef<number>(0);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
@@ -201,9 +200,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <button
                 type="button"
                 aria-pressed={motionPaused}
-                onClick={() => setMotionPaused((p) => !p)}
+                onClick={toggleMotionPaused}
                 className="projects-motion-toggle h-9 px-3.5 rounded-full border border-white/15 bg-transparent hover:border-white/35 text-slate-300 hover:text-white font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                title={motionPaused ? 'Resume decorative card motion' : 'Pause decorative card motion'}
+                title={motionPaused ? 'Resume decorative motion' : 'Pause decorative motion'}
               >
                 {motionPaused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
                 <span>{motionPaused ? 'Resume motion' : 'Pause motion'}</span>
@@ -230,6 +229,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               isFiltered={hasFiltered}
               onViewCaseStudy={openCaseStudy}
               onExpandPreview={openPreview}
+              onOpenResearch={onOpenResearch}
             />
           ))}
         </motion.div>
