@@ -858,7 +858,7 @@ export const portfolioData: PortfolioConfig = {
       cardDescription:
         'A solar-powered LED wound-care prototype developed for an academic engineering exhibition and subsequently extended into computational research on optical delivery, thermal behaviour and energy efficiency.',
       cardStatus: 'Completed',
-      engineeringHighlight: 'Working Hardware Prototype · Prakalp Consolation Prize · Research Manuscript Submitted',
+      engineeringHighlight: 'Working Hardware Prototype · Prakalp 3rd Prize · Research Manuscript Submitted',
       filterCategories: ['Research', 'Engineering'],
       visual: {
         type: 'lumovita',
@@ -893,9 +893,9 @@ export const portfolioData: PortfolioConfig = {
       shortDescription:
         'A solar-powered LED wound-care prototype developed for an academic engineering exhibition and subsequently extended into computational research on optical delivery, thermal behaviour and energy efficiency.',
       overview:
-        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received a consolation prize at the exhibition. Two years later, I revisited the original engineering concept through computational research. With the original prototype unavailable for further experimentation, I developed a simulation-based framework to investigate optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems. The project connects practical hardware development with computational engineering and academic research.',
+        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received 3rd prize at the exhibition. Two years later, I revisited the original engineering concept through computational research. With the original prototype unavailable for further experimentation, I developed a simulation-based framework to investigate optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems. The project connects practical hardware development with computational engineering and academic research.',
       overviewParagraphs: [
-        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received a consolation prize at the exhibition.',
+        'LUMOVITA began as a working solar-powered LED wound-care prototype developed for the Prakalp Project Expo at KMIT. The project explored the integration of solar charging with LED-based wound-care technology and received 3rd prize at the exhibition.',
         'Two years later, I revisited the original engineering concept through computational research. With the original prototype unavailable for further experimentation, I developed a simulation-based framework to investigate optical delivery, thermal behaviour and energy consumption in multi-wavelength LED systems.',
         'The project connects practical hardware development with computational engineering and academic research.',
       ],
@@ -910,7 +910,7 @@ export const portfolioData: PortfolioConfig = {
           step: '02',
           title: 'Working Hardware Prototype',
           description: 'Developed and demonstrated a functional physical prototype at the Prakalp Project Expo.',
-          detail: 'Consolation Prize — KMIT',
+          detail: '3rd Prize — KMIT',
           icon: 'Cpu',
         },
         {
@@ -929,7 +929,7 @@ export const portfolioData: PortfolioConfig = {
       ],
       physicalHardwareView: {
         summary:
-          'Confirmed functional hardware elements from the original Prakalp Project Expo prototype demonstrated at Keshav Memorial Institute of Technology (Consolation Prize).',
+          'Confirmed functional hardware elements from the original Prakalp Project Expo prototype demonstrated at Keshav Memorial Institute of Technology (3rd Prize).',
         note:
           'Only confirmed hardware functions are listed below. Specific battery capacities, controller part numbers, exact LED wavelengths, and circuit measurements are intentionally omitted where documentation is unavailable.',
         components: [
@@ -951,7 +951,7 @@ export const portfolioData: PortfolioConfig = {
           },
           {
             component: 'Functional Demonstration',
-            function: 'Demonstrated live at the KMIT Prakalp Project Expo, earning a Consolation Prize.',
+            function: 'Demonstrated live at the KMIT Prakalp Project Expo, earning 3rd Prize.',
           },
         ],
       },
@@ -960,7 +960,7 @@ export const portfolioData: PortfolioConfig = {
           'Working physical prototype developed.',
           'Solar charging incorporated.',
           'Demonstrated at the Prakalp Project Expo.',
-          'Received a Consolation Prize.',
+          'Received 3rd Prize.',
         ],
         computational: [
           'Computational multiphysics framework developed.',
@@ -1071,7 +1071,7 @@ export const portfolioData: PortfolioConfig = {
         'Streamlit',
       ],
       keyFeatures: [
-        'Working solar-powered LED wound-care hardware prototype demonstrated at KMIT Prakalp Project Expo (Consolation Prize)',
+        'Working solar-powered LED wound-care hardware prototype demonstrated at KMIT Prakalp Project Expo (3rd Prize)',
         'Subsequent computational multiphysics study with 122 documented parameters',
         'Solar energy, electrical power and battery behaviour modelling',
         'Multi-wavelength LED optical power distribution and dosimetry simulation',
@@ -1079,7 +1079,7 @@ export const portfolioData: PortfolioConfig = {
         'Interactive Streamlit virtual laboratory for reproducible parameterized simulation runs',
       ],
       swaranContribution: [
-        'Contributed to the working solar-powered LED wound-care prototype demonstrated at the KMIT Prakalp Project Expo (Consolation Prize)',
+        'Contributed to the working solar-powered LED wound-care prototype demonstrated at the KMIT Prakalp Project Expo (3rd Prize)',
         'Approximately two years later, formulated the coupled computational multiphysics study and centralized 122-parameter registry',
         'Coordinated the Python simulation modules, Streamlit virtual laboratory and manuscript submission to Health and Technology',
       ],
@@ -1106,7 +1106,7 @@ export const portfolioData: PortfolioConfig = {
       ],
       implementationNotes: {
         implemented: [
-          'Working solar-powered LED wound-care hardware prototype (Prakalp Project Expo · Consolation Prize)',
+          'Working solar-powered LED wound-care hardware prototype (Prakalp Project Expo · 3rd Prize)',
           'Centralized 122-parameter Python computational multiphysics framework and Streamlit virtual laboratory',
           'Research manuscript submitted to Health and Technology (17 December 2026)',
         ],
@@ -1117,7 +1117,7 @@ export const portfolioData: PortfolioConfig = {
       },
       evaluationSummary: {
         metrics: [
-          { label: 'Hardware Prototype', value: 'Completed', note: 'Prakalp Expo · Consolation' },
+          { label: 'Hardware Prototype', value: 'Completed', note: 'Prakalp Expo · 3rd Prize' },
           { label: 'Parameter Registry', value: '122 Parameters', note: 'Computational framework' },
           { label: 'Solar Input Series', value: '8,784 Hours', note: 'Simulation time series' },
           { label: 'Manuscript', value: 'Submitted', note: 'Health & Technology · Dec 2026' },
@@ -1137,7 +1137,7 @@ export const portfolioData: PortfolioConfig = {
         'Upload verified original exhibition prototype photographs to the project gallery if recovered',
       ],
       metricsOrHighlights: [
-        { label: 'Hardware', value: 'Prakalp Consolation' },
+        { label: 'Hardware', value: 'Prakalp 3rd Prize' },
         { label: 'Parameters', value: '122 Documented' },
         { label: 'Status', value: 'Completed' },
         { label: 'Manuscript', value: 'Submitted Dec 2026' },
@@ -1417,8 +1417,8 @@ export const portfolioData: PortfolioConfig = {
       organization: 'Keshav Memorial Institute of Technology',
       location: 'Hyderabad, India',
       description:
-        'Developed a working solar-powered LED wound-care prototype that received a consolation prize at the Prakalp Project Expo. Subsequently extended the concept through computational research into optical delivery, thermal management and energy optimisation.',
-      nestedAchievement: 'Consolation Prize — Prakalp Project Expo',
+        'Developed a working solar-powered LED wound-care prototype that received 3rd prize at the Prakalp Project Expo. Subsequently extended the concept through computational research into optical delivery, thermal management and energy optimisation.',
+      nestedAchievement: '3rd Prize — Prakalp Project Expo',
       researchMilestone: {
         summary: 'Manuscript submitted to Health and Technology, December 2026.',
         editorialStatus: 'With Editor · 20 December 2026',
